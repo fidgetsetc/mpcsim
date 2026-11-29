@@ -319,7 +319,7 @@ const DEFAULT_APPS = [
     url: '',
     icon: 'gear',
     cat: 'System',
-    iconUrl: 'https://static.wikia.nocookie.net/logopedia/images/4/46/Settings_Windows_8.svg/',
+    iconUrl: './settings/index.png',
     resolution: 100
   },
   {
@@ -375,7 +375,7 @@ const DEFAULT_APPS = [
     url: './clock/index.html',
     icon: 'clock',
     cat: 'Tools',
-    iconUrl: '',
+    iconUrl: './clock/index.png',
     resolution: 100
   },
 
