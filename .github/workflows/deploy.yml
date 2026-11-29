@@ -18,6 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Debug domains.txt
+        run: |
+          echo "First 10 lines:"
+          sed -n '1,10l' domains.txt
+
       - name: Parse domains.txt into account batches
         id: parse
         run: |
@@ -37,28 +42,36 @@ jobs:
           accounts = {}
           current_account = None
 
-          with open("domains.txt", encoding="utf-8") as f:
+          with open("domains.txt", encoding="utf-8-sig") as f:
               for line_number, raw in enumerate(f, 1):
                   line = raw.strip()
 
                   if not line:
                       continue
 
-                  # Recognize account headers such as # Account1
-                  match = re.match(r"^#\s*(Account\d+)\s*$", line, re.I)
+                  # Match account headers, tolerating whitespace and capitalization.
+                  match = re.fullmatch(
+                      r"#\s*(account\s*\d+)\s*",
+                      line,
+                      re.IGNORECASE
+                  )
 
                   if match:
-                      current_account = match.group(1)
+                      current_account = re.sub(
+                          r"\s+", "", match.group(1)
+                      ).capitalize()
+
                       accounts.setdefault(current_account, [])
+                      print(f"Found account: {current_account}", file=__import__("sys").stderr)
                       continue
 
-                  # Ignore other comments
+                  # Ignore other comments.
                   if line.startswith("#"):
                       continue
 
                   if current_account is None:
                       raise SystemExit(
-                          f"Line {line_number}: Domain appears before an account marker"
+                          f"Line {line_number}: No account header found before domain: {line!r}"
                       )
 
                   url = line if "://" in line else "https://" + line
@@ -188,7 +201,7 @@ jobs:
           while :; do
             attempt=$((attempt + 1))
 
-            echo "[$DOMAIN] Deploying (attempt $attempt)..."
+            echo "[$DOMAIN] Deploying using $SURGE_LOGIN (attempt $attempt)..."
 
             if surge --project . --domain "$DOMAIN" > "$log" 2>&1; then
               status=0
