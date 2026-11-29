@@ -8,7 +8,9 @@ const TILE_COLORS = ['#0078d4','#107c10','#e81123','#744da9','#e3008c','#ff8c00'
 const PATTERNS = ['None','Waves','Dots','Lines','Squares','Cross'];
 // Hardcoded preset wallpapers — edit/add entries here to customize the gallery shown in Personalize.
 const WALLPAPER_PRESETS = [
-  {name:'MPCSim (1, default)',   url:'./wp/image1.jpg'},
+  {name:'MPCSim (0, default)',   url:'./wp/def0.png'},
+  {name:'MPCSim Holiday',   url:'./wp/holiday.png'},
+  {name:'MPCSim (1)',   url:'./wp/image1.jpg'},
   {name:'MPCSim (2)',   url:'./wp/image2.jpg'},
   {name:'MPCSim (3)',   url:'./wp/image3.jpg'},
   {name:'MPCSim (4)',   url:'./wp/image4.jpg'},
@@ -182,6 +184,8 @@ const THEMES={
   mac:{name:'macOS',previews:['./preview/macosdesktop.png','./preview/macosstart.png'],orb:'fa-solid fa-rocket',panel:false,alias:['macos','osx','apple']},
   gnome:{name:'GNOME',previews:['./preview/gnomedesktop.png','./preview/gnomestart.png'],orb:'fa-solid fa-circle',panel:false,alias:['linux']},
   chromeos:{name:'ChromeOS',previews:['./preview/chromeos.png'],orb:'fa-solid fa-circle',panel:true,alias:['chrome','chromebook']},
+  android:{name:'Android',previews:["./preview/androidstart.png","./preview/androidesktop.png"],orb:'fa-solid fa-grip',panel:false,alias:['and','aosp','a16']},
+  ipados:{name:'iPadOS',alias:['ipados','ipad','ios'],orb:'fa-solid fa-grip',panel:false,startBg:false,previews:["./preview/ipadosdesktop.png", "./preview/ipadosstart.png"]},
 };
 const DEFAULT_APPS = [
   /* ── Web ── */
@@ -362,6 +366,15 @@ const DEFAULT_APPS = [
     url: '__physics__',
     icon: 'bolt',
     cat: 'Fun',
+    iconUrl: '',
+    resolution: 100
+  },
+  {
+    id: 'app-clock',
+    name: 'Clock',
+    url: './clock/index.html',
+    icon: 'clock',
+    cat: 'Tools',
     iconUrl: '',
     resolution: 100
   },

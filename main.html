@@ -1377,6 +1377,10 @@ body.lite .pv img.pv-b{animation-duration:6s!important;animation-timing-function
 </style>
 <script src="./plugins/builtin.js"></script>
 <script src="./constants.js"></script>
+<script>
+/* Android theme: registered here so it sits alongside the themes defined in constants.js */
+(function(){try{if(typeof THEMES!=='undefined'&&THEMES&&!THEMES.android){THEMES.android={name:'Android',alias:['android','and','aosp','a16'],orb:'fa-solid fa-grip',panel:false,startBg:false,previews:[]};}}catch(e){console.warn('Android theme not registered',e);}})();
+</script>
 
 <style id="battery-ac-style">
 /* ── Battery indicator (only shown when the Battery API exists) ── */
@@ -1466,6 +1470,136 @@ body.dnd #notifs{display:none}
 .cl-act button:hover{opacity:1;background:rgba(128,128,128,.3)}
 .cl-item.pin .cl-act .cl-pin{opacity:1;color:var(--accent,#0078d4)}
 .cl-hint{font-size:10px;opacity:.5;text-align:center}
+</style>
+
+<style id="android-theme-style">
+/* ═══════════════════════════════════════════════════════════════
+   ANDROID THEME
+   Android 16 desktop windowing: status bar, centred taskbar with
+   3-button nav, rounded windows with tinted caption bars.
+   Android 14: app-drawer sheet + quick-settings pills.
+   Tonal colours follow the accent colour (Material You style).
+   ═══════════════════════════════════════════════════════════════ */
+body[data-theme="android"]{
+  --font:'Google Sans','Google Sans Text','Roboto','Segoe UI',sans-serif;
+  --off-top:24px;--off-bot:48px;--fs-top:24px;--fs-bot:48px;--tb-h:48px;--tc:4;--tile-r:20px;--st-r:24px;
+  --and-sheet:#171718;--and-pill:#2b2b2d;--and-txt:#e3e3e3;--and-sub:#a9abac;--and-bar:rgba(23,25,27,.94);
+  --and-cap:#27323a;--and-capfg:#e3e8ec;--and-hov:rgba(255,255,255,.1);--and-ind:#a8c7fa;
+  --and-qs:#111314;--and-qoff:#2b2d2f;--and-qon:#d3e3fd;--and-qonfg:#041e49;
+  --ui-bg:#2a2c2f;--ui-head:#2a2c2f;--ui-hbd:transparent;--ui-fg:#e3e3e3;--ui-sub:#c4c7c5;--ui-inp:#1d1f21;--ui-bd:#444746;--ui-hov:#383b3e;
+  --ui-sb:#383b3e;--ui-sbf:#e3e3e3;--ui-sbb:transparent;--ui-r:28px;--ui-ir:12px;--ui-br:20px;--ui-bt:0px;--ui-btc:transparent;--ui-border:none;--ui-sh:0 8px 32px rgba(0,0,0,.5);
+  --ctx-bg:#2b2d30;--ctx-fg:#e3e3e3;--ctx-hov:rgba(255,255,255,.1);--ctx-hfg:#fff;--ctx-r:16px;--ctx-pad:8px;--ctx-ip:10px 16px;--ctx-ir:10px;--ctx-fs:14px;--ctx-sep:rgba(255,255,255,.12);--ctx-bd:none;--ctx-bt:0px;--ctx-btc:transparent;--ctx-sh:0 6px 24px rgba(0,0,0,.5);--ctx-bf:none;
+  --nt-bg:#2b2d30;--nt-fg:#e3e3e3;--nt-r:24px;--nt-bl:0px;
+  --st-bg:var(--and-sheet);--st-blur:0px;--ap-bg:var(--and-sheet);
+}
+body[data-color-mode="light"][data-theme="android"]{
+  --and-sheet:#dedcd9;--and-pill:#efeeec;--and-txt:#1b1b1d;--and-sub:#505254;--and-bar:rgba(234,240,244,.95);
+  --and-cap:#d3e5f1;--and-capfg:#1b1b1d;--and-hov:rgba(0,0,0,.08);--and-ind:var(--accent,#0078d4);
+  --and-qs:#e2e2e2;--and-qoff:#fafafa;--and-qon:#00639b;--and-qonfg:#fff;
+  --ui-bg:#f1f0ed;--ui-head:#f1f0ed;--ui-hbd:transparent;--ui-fg:#1b1b1d;--ui-sub:#444746;--ui-inp:#fff;--ui-bd:#c4c7c5;--ui-hov:#e2e0dc;
+  --ui-sb:#e2e0dc;--ui-sbf:#1b1b1d;--ui-sbb:transparent;--ui-btc:transparent;--ui-border:none;--ui-sh:0 8px 32px rgba(0,0,0,.25);
+  --ctx-bg:#f3f2ef;--ctx-fg:#1b1b1d;--ctx-hov:rgba(0,0,0,.07);--ctx-hfg:#1b1b1d;--ctx-sep:rgba(0,0,0,.12);--ctx-bd:none;--ctx-bt:0px;--ctx-btc:transparent;--ctx-sh:0 6px 24px rgba(0,0,0,.25);
+  --nt-bg:#f6f5f2;--nt-fg:#1b1b1d;
+  --st-bg:var(--and-sheet);--ap-bg:var(--and-sheet);
+}
+@supports (color:color-mix(in srgb,red,blue)){
+  body[data-theme="android"]{--and-cap:color-mix(in srgb,var(--accent,#0078d4) 12%,#1f2123);--and-ind:color-mix(in srgb,var(--accent,#0078d4) 55%,#fff);--and-qon:color-mix(in srgb,var(--accent,#0078d4) 24%,#fff)}
+  body[data-color-mode="light"][data-theme="android"]{--and-cap:color-mix(in srgb,var(--accent,#0078d4) 16%,#fff);--and-ind:var(--accent,#0078d4);--and-qon:color-mix(in srgb,var(--accent,#0078d4) 70%,#000)}
+}
+body[data-theme="android"] #notifs{bottom:auto;top:32px;right:10px}
+body[data-theme="android"] #desktop-icons-area{margin-top:24px}
+
+/* status bar */
+#and-status{display:none;position:absolute;top:0;left:0;right:0;height:24px;z-index:100001;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-size:13px;font-weight:500;font-family:var(--font);text-shadow:0 1px 3px rgba(0,0,0,.55);background:linear-gradient(rgba(0,0,0,.3),transparent);cursor:default}
+body[data-theme="android"] #and-status{display:flex}
+#and-status .as-l,#and-status .as-r{display:flex;align-items:center;gap:10px}
+#and-status i{font-size:12px}
+#and-bat{display:inline-flex;align-items:center;gap:4px}
+#and-bat.low i{color:#ff6b5e}#and-bat.charging i{color:#6fdc7b}
+#and-bat span{font-size:12px}
+
+/* taskbar: centred app launcher + apps, nav buttons on the right */
+body[data-theme="android"] #taskbar{height:var(--tb-h);background:var(--and-bar);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:0;padding:0 8px;gap:0}
+body[data-theme="android"] #taskbar::before{content:'';flex:1}
+body[data-theme="android"] #tb-apps{flex:0 1 auto;gap:4px;padding:0 2px}
+body[data-theme="android"] #tb-right{flex:1;justify-content:flex-end;gap:6px;padding:0 4px;color:var(--and-txt)}
+body[data-theme="android"] #tb-clock,body[data-theme="android"] #tray-battery{display:none!important}
+body[data-theme="android"] #start-orb{position:relative;width:44px;height:calc(var(--tb-h) - 8px);border-radius:14px;font-size:0;margin-right:12px}
+body[data-theme="android"] #start-orb i{display:none}
+body[data-theme="android"] #start-orb::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='13.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='5.5' cy='13.5' r='2.4'/%3E%3Ccircle cx='15' cy='15' r='3.3' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M17.6 17.6L21.5 21.5' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='13.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='5.5' cy='13.5' r='2.4'/%3E%3Ccircle cx='15' cy='15' r='3.3' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M17.6 17.6L21.5 21.5' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-theme="android"] #start-orb::after{content:'';position:absolute;right:-7px;top:10px;bottom:10px;width:1px;background:currentColor;opacity:.25}
+body[data-theme="android"] #start-orb:hover{background:var(--and-hov)}
+body[data-theme="android"] .tb-btn{position:relative;min-width:44px;width:44px;height:calc(var(--tb-h) - 8px);padding:0;justify-content:center;border:0;border-radius:14px;background:transparent;color:var(--and-txt)}
+body[data-theme="android"] .tb-btn.tb-pinned{opacity:1}
+body[data-theme="android"] .tb-btn:hover,body[data-theme="android"] .tb-btn.active{background:var(--and-hov)}
+body[data-theme="android"] .tb-btn .tbi{font-size:22px!important}
+body[data-theme="android"] .tb-btn img.tbi{width:26px!important;height:26px!important}
+body[data-theme="android"] .tb-btn::after{content:'';position:absolute;left:50%;bottom:2px;width:0;height:4px;border-radius:2px;background:var(--and-ind);transform:translateX(-50%);transition:width .15s}
+body[data-theme="android"] .tb-btn:not(.tb-pinned)::after{width:6px}
+body[data-theme="android"] .tb-btn.active::after{width:18px}
+
+/* 3-button navigation */
+#and-nav{display:none;align-items:center;gap:2px}
+body[data-theme="android"] #and-nav{display:flex}
+body.oneapp #and-nav{display:none!important}
+#and-nav button{width:40px;height:36px;border:0;background:transparent;border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--and-txt)}
+#and-nav button:hover{background:var(--and-hov)}
+#and-nav i{display:block;background:currentColor}
+#and-nav .an-back{width:13px;height:14px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+#and-nav .an-home{width:14px;height:14px;border-radius:50%}
+#and-nav .an-rec{width:13px;height:13px;border-radius:3px}
+
+/* windows: rounded, tinted caption bar */
+body[data-theme="android"] .app-win{border:0;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.14)}
+body[data-theme="android"] .win-tb{height:40px;background:var(--and-cap);padding:0 8px 0 14px;gap:10px}
+body[data-theme="android"] .win-ico-wrap{width:20px;height:20px}
+body[data-theme="android"] .win-ico-wrap i{font-size:16px;color:var(--and-capfg)}
+body[data-theme="android"] .win-ico-wrap img{width:20px;height:20px}
+body[data-theme="android"] .win-title{color:var(--and-capfg);font-size:14px;font-weight:500}
+body[data-theme="android"] .win-title::after{content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;font-size:9px;margin-left:8px;opacity:.7}
+body[data-theme="android"] .win-ctrl{width:32px;height:32px;border-radius:50%;margin:0 1px;font-size:13px;color:var(--and-capfg)}
+body[data-theme="android"] .win-ctrl:hover{background:var(--and-hov);color:var(--and-capfg)}
+body[data-theme="android"] .win-ctrl.wc-close:hover{background:#d93025;color:#fff}
+
+/* app drawer: bottom sheet with grab handle, search pill, icon grid */
+body[data-theme="android"] #start,body[data-theme="android"] #apps-screen{inset:auto;left:max(0px,calc((100% - 780px)/2));right:max(0px,calc((100% - 780px)/2));top:calc(var(--off-top) + 6px);bottom:var(--off-bot);width:auto;height:auto;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -2px 28px rgba(0,0,0,.4)}
+body[data-theme="android"] #start::before{content:'';position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--and-sub);opacity:.6;z-index:6}
+body[data-theme="android"] #apps-btn{display:none}
+body[data-theme="android"] #start-logo,body[data-theme="android"] #start-username{display:none}
+body[data-theme="android"] #start-topbar{position:relative;height:auto;padding:24px 20px 10px;justify-content:center}
+body[data-theme="android"] #start-topbar::before{content:'\f002';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;left:38px;top:24px;line-height:48px;font-size:15px;color:var(--and-sub);pointer-events:none;z-index:1}
+body[data-theme="android"] #start-search{margin:0;flex:1;width:100%;max-width:none;height:48px;padding:0 20px 0 50px;border:0;border-radius:24px;background:var(--and-pill);color:var(--and-txt);font-size:16px;font-family:var(--font)}
+body[data-theme="android"] #start-search:focus{border:0;background:var(--and-pill);box-shadow:0 0 0 2px var(--accent,#0078d4)}
+body[data-theme="android"] #start-search::placeholder{color:var(--and-sub)}
+body[data-theme="android"] #start-tiles-scroll{display:flex;overflow-y:auto;overflow-x:hidden;align-items:flex-start;padding:14px 18px 70px}
+body[data-theme="android"] .w11-pin-panel{max-width:none}
+body[data-theme="android"] .w11-pin-grid{grid-template-columns:repeat(6,1fr);gap:20px 4px}
+body[data-theme="android"] .w11-pin-item{padding:10px 2px 6px;border-radius:16px;gap:8px}
+body[data-theme="android"] .w11-pin-item:hover{background:var(--and-hov)}
+body[data-theme="android"] .w11-pin-icon{width:52px;height:52px;border-radius:14px}
+body[data-theme="android"] .w11-pin-icon i.tile-fa{width:40px;height:40px;font-size:30px!important}
+body[data-theme="android"] .w11-pin-icon img{width:40px!important;height:40px!important}
+body[data-theme="android"] .w11-pin-name{color:var(--and-txt);font-size:12px;max-width:96px}
+body[data-theme="android"] .lg-empty{color:var(--and-sub)}
+body[data-theme="android"] #start-bottom{position:absolute;right:14px;bottom:12px;padding:0;z-index:6;background:transparent}
+body[data-theme="android"] #start-bottom button:not(.btn-power){display:none}
+body[data-theme="android"] #start-bottom .btn-power{margin:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--and-pill);color:var(--and-txt);font-size:0}
+body[data-theme="android"] #start-bottom .btn-power i{font-size:16px}
+
+/* quick settings (action center): pill tiles */
+body[data-theme="android"] #action-center{bottom:auto;top:calc(var(--off-top) + 6px);right:8px;width:400px;padding:16px;gap:14px;background:var(--and-qs);color:var(--and-txt);border:0;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+body[data-theme="android"] #action-center .ac-time{font-size:40px;font-weight:300}
+body[data-theme="android"] .ac-quick{grid-template-columns:repeat(2,1fr);gap:8px}
+body[data-theme="android"] .ac-q{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:64px;padding:0 18px;border-radius:32px;background:var(--and-qoff);color:var(--and-txt)}
+body[data-theme="android"] .ac-q:hover{background:var(--and-qoff);filter:brightness(1.12)}
+body[data-theme="android"] .ac-q i{font-size:18px;width:20px;text-align:center;flex-shrink:0}
+body[data-theme="android"] .ac-q span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500}
+body[data-theme="android"] .ac-q.on,body[data-theme="android"] .ac-q.on:hover{background:var(--and-qon);color:var(--and-qonfg)}
+body[data-theme="android"] .ac-vol,body[data-theme="android"] .ac-bat{background:var(--and-qoff);border-radius:28px;padding:14px 18px}
+body[data-theme="android"] .ac-n,body[data-theme="android"] .cl-item{background:var(--and-qoff);border-left:0;border-radius:20px;padding:12px 16px}
+body[data-theme="android"] .ac-tab,body[data-theme="android"] .cl-bar button,body[data-theme="android"] .cl-search{border-radius:20px}
+body[data-theme="android"] .ac-tab.on{background:var(--and-qon);color:var(--and-qonfg);border-bottom-color:transparent}
+body[data-theme="android"] .ac-cal span{border-radius:50%}
 </style>
 
 <style id="win10-look">
@@ -1790,6 +1924,184 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
 .s-lock-btns .btn-s,.s-lock-btns .btn-p{padding:6px 14px;font-size:12px}
 .s-lock-inp{margin-top:6px}
 </style>
+<style id="ipados-theme-style">
+/* ═══════════════════════════════════════════════════════════════
+   iPadOS THEME
+   Status bar with date, floating glass dock with an App Library
+   button, rounded windows with traffic-light dots, home-screen
+   widgets, App Library folders. Also: "maximized apps" mode
+   (shared with Android) and the floating Home button.
+   ═══════════════════════════════════════════════════════════════ */
+body[data-theme="ipados"]{
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro','Helvetica Neue','Segoe UI',sans-serif;
+  --off-top:24px;--off-bot:0px;--fs-top:24px;--fs-bot:0px;--tb-h:82px;--tc:4;--tile-r:22px;--st-r:28px;
+  --ip-dock:rgba(40,40,46,.42);--ip-dockbd:rgba(255,255,255,.2);--ip-cap:rgba(44,44,48,.94);--ip-capfg:#f2f2f7;
+  --ip-wg:rgba(38,38,42,.74);--ip-wgfg:#fff;--ip-wgsub:rgba(255,255,255,.62);--ip-cc:rgba(36,36,40,.74);
+  --ui-bg:#1c1c1e;--ui-head:#2c2c2e;--ui-hbd:transparent;--ui-fg:#f2f2f7;--ui-sub:#aeaeb2;--ui-inp:#2c2c2e;--ui-bd:#3a3a3c;--ui-hov:#3a3a3c;
+  --ui-sb:#3a3a3c;--ui-sbf:#f2f2f7;--ui-sbb:transparent;--ui-r:26px;--ui-ir:12px;--ui-br:14px;--ui-bt:0px;--ui-btc:transparent;--ui-border:none;--ui-sh:0 18px 60px rgba(0,0,0,.55);
+  --ctx-bg:rgba(44,44,48,.88);--ctx-fg:#f2f2f7;--ctx-hov:rgba(255,255,255,.12);--ctx-hfg:#fff;--ctx-r:16px;--ctx-pad:6px;--ctx-ip:10px 14px;--ctx-ir:10px;--ctx-fs:14px;--ctx-sep:rgba(255,255,255,.14);--ctx-bd:none;--ctx-bt:0px;--ctx-btc:transparent;--ctx-sh:0 10px 36px rgba(0,0,0,.5);--ctx-bf:blur(30px);
+  --nt-bg:rgba(44,44,48,.9);--nt-fg:#f2f2f7;--nt-r:22px;--nt-bl:0px;
+  --st-bg:rgba(24,24,32,.34);--st-blur:40px;--ap-bg:rgba(24,24,32,.5);
+}
+body[data-color-mode="light"][data-theme="ipados"]{
+  --ip-dock:rgba(255,255,255,.42);--ip-dockbd:rgba(255,255,255,.6);--ip-cap:rgba(247,247,250,.95);--ip-capfg:#1c1c1e;
+  --ip-wg:rgba(255,255,255,.78);--ip-wgfg:#1c1c1e;--ip-wgsub:rgba(60,60,67,.62);--ip-cc:rgba(246,246,250,.8);
+  --ui-bg:#f2f2f7;--ui-head:#ffffff;--ui-hbd:transparent;--ui-fg:#1c1c1e;--ui-sub:#6c6c70;--ui-inp:#ffffff;--ui-bd:#d1d1d6;--ui-hov:#e5e5ea;
+  --ui-sb:#e5e5ea;--ui-sbf:#1c1c1e;--ui-sbb:transparent;--ui-sh:0 18px 60px rgba(0,0,0,.28);
+  --ctx-bg:rgba(246,246,250,.9);--ctx-fg:#1c1c1e;--ctx-hov:rgba(0,0,0,.07);--ctx-hfg:#1c1c1e;--ctx-sep:rgba(0,0,0,.12);--ctx-sh:0 10px 36px rgba(0,0,0,.25);
+  --nt-bg:rgba(250,250,252,.92);--nt-fg:#1c1c1e;
+}
+body[data-theme="ipados"] #notifs{bottom:auto;top:34px;right:12px}
+body[data-theme="ipados"] #desktop-icons-area{margin-top:24px}
+
+/* ── status bar ── */
+#ip-status{display:none;position:absolute;top:0;left:0;right:0;height:24px;z-index:100001;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;font:600 13px/1 var(--font);text-shadow:0 1px 3px rgba(0,0,0,.5);cursor:default;pointer-events:none}
+#ip-status>*{pointer-events:auto}
+body[data-theme="ipados"] #ip-status{display:flex}
+#ip-status .ip-l,#ip-status .ip-r{display:flex;align-items:center;gap:8px;height:100%;cursor:pointer}
+#ip-status .ip-l span{font-weight:500;opacity:.92}
+#ip-status .ip-r i{font-size:12px}
+#ip-bat{display:inline-flex;align-items:center;gap:5px}
+#ip-bat span{font-size:12px;font-weight:500}
+#ip-bat.low i{color:#ff6b5e}#ip-bat.charging i{color:#6fdc7b}
+#ip-status .ip-c{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);display:none;align-items:center;gap:2px;font-weight:500;pointer-events:none}
+#ip-status .ip-c b{font-weight:700;padding:0 8px}
+#ip-status .ip-c span{padding:0 8px}
+body.ip-has-win #ip-status .ip-c{display:flex}
+
+/* ── dock ── */
+body[data-theme="ipados"] #taskbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);height:var(--tb-h);width:auto;max-width:calc(100% - 24px);border-radius:34px;padding:0 14px;gap:0;border:0;
+  background:var(--ip-dock);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);
+  box-shadow:inset 0 0 0 1px var(--ip-dockbd),0 10px 36px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s}
+body[data-theme="ipados"] #tb-apps{order:1;flex:0 1 auto;gap:14px;overflow:visible;padding:0}
+body[data-theme="ipados"] #tb-right{order:3;padding:0;gap:0}
+body[data-theme="ipados"] #tb-clock,body[data-theme="ipados"] #tray-battery,body[data-theme="ipados"] .w10-tray,body[data-theme="ipados"] #tray-notif,body[data-theme="ipados"] #and-nav,body[data-theme="ipados"] #w7-showdesk{display:none!important}
+body[data-theme="ipados"] #start-orb{order:2;position:relative;flex-shrink:0;width:calc(var(--tb-h) - 22px);height:calc(var(--tb-h) - 22px);margin-left:22px;border-radius:22.5%;font-size:0;
+  background:rgba(255,255,255,.84) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='9' y='9' width='20' height='20' rx='5.5' fill='%23ff453a'/%3E%3Crect x='35' y='9' width='20' height='20' rx='5.5' fill='%2330d158'/%3E%3Crect x='9' y='35' width='20' height='20' rx='5.5' fill='%230a84ff'/%3E%3Crect x='35' y='35' width='20' height='20' rx='5.5' fill='%23ff9f0a'/%3E%3C/svg%3E") center/100% no-repeat;
+  box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .15s}
+body[data-theme="ipados"] #start-orb i{display:none}
+body[data-theme="ipados"] #start-orb::before{content:'';position:absolute;left:-12px;top:8%;bottom:8%;width:1px;background:rgba(255,255,255,.4)}
+body[data-theme="ipados"] #taskbar:has(#tb-apps:empty) #start-orb{margin-left:0}
+body[data-theme="ipados"] #taskbar:has(#tb-apps:empty) #start-orb::before{display:none}
+body[data-theme="ipados"] #start-orb:hover,body[data-theme="ipados"] #start-orb:active{background-color:#fff}
+body[data-theme="ipados"] .tb-btn{position:relative;overflow:visible;flex-shrink:0;width:calc(var(--tb-h) - 22px);height:calc(var(--tb-h) - 22px);min-width:0;max-width:none;padding:0;justify-content:center;border:0!important;border-radius:22.5%;background:rgba(255,255,255,.2);opacity:1;transition:transform .15s,background .15s}
+body[data-theme="ipados"] .tb-btn:hover{background:rgba(255,255,255,.3)}
+body[data-theme="ipados"] .tb-btn:active,body[data-theme="ipados"] #start-orb:active{transform:scale(.92)}
+body[data-theme="ipados"] .tb-btn .tbt{display:none}
+body[data-theme="ipados"] .tb-btn .tbi{font-size:calc((var(--tb-h) - 22px)*.5)!important}
+body[data-theme="ipados"] .tb-btn img.tbi{width:calc((var(--tb-h) - 22px)*.72)!important;height:calc((var(--tb-h) - 22px)*.72)!important}
+body[data-theme="ipados"] .tb-btn:has(img.tbi),body[data-theme="ipados"] .tb-btn:has(img.tbi):hover{background:transparent}
+body[data-theme="ipados"] .tb-btn:has(i.tbi),body[data-theme="ipados"] .tb-btn:has(i.tbi):hover{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--accent,#0a84ff);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+body[data-theme="ipados"] .tb-btn:not(.tb-pinned)::after{content:'';position:absolute;bottom:-10px;left:50%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.5);transform:translateX(-50%);opacity:.55}
+body[data-theme="ipados"] .tb-btn.active::after{opacity:1}
+/* the dock slides away while an app is fullscreen; hover the bottom edge to bring it back (not in maximized-apps mode) */
+body[data-theme="ipados"].ip-fs #taskbar{transform:translate(-50%,calc(100% + 24px));opacity:0}
+body[data-theme="ipados"].ip-fs:not(.app-max) #dock-hot{display:block}
+body[data-theme="ipados"].ip-fs:not(.app-max) #dock-hot:hover~#taskbar,body[data-theme="ipados"].ip-fs:not(.app-max) #taskbar:hover{transform:translateX(-50%);opacity:1}
+
+/* ── windows ── */
+body[data-theme="ipados"] .app-win{border:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.2)}
+body[data-theme="ipados"] .win-tb{height:34px;background:var(--ip-cap);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:0 14px}
+body[data-theme="ipados"] .win-tb::after{content:'';width:52px;flex-shrink:0}
+body[data-theme="ipados"] .win-ico-wrap{display:none}
+body[data-theme="ipados"] .win-title{flex:1;text-align:center;color:var(--ip-capfg);font-weight:600;font-size:13px}
+body[data-theme="ipados"] .win-ctrl{width:12px;height:12px;min-width:0;padding:0;border-radius:50%;font-size:0;margin-right:8px;background:#999;color:transparent;transition:filter .12s}
+body[data-theme="ipados"] .win-ctrl:hover{filter:brightness(1.12)}
+body[data-theme="ipados"] .win-ctrl.wc-close,body[data-theme="ipados"] .win-ctrl.wc-close:hover{order:-3;background:#ff6259}
+body[data-theme="ipados"] .win-ctrl[title="Minimize"],body[data-theme="ipados"] .win-ctrl[title="Minimize"]:hover{order:-2;background:#ffbd2e}
+body[data-theme="ipados"] .win-ctrl[title="Maximize"],body[data-theme="ipados"] .win-ctrl[title="Maximize"]:hover{order:-1;background:#2ac940}
+/* the curved resize handle in the bottom-right corner */
+body[data-theme="ipados"] .rh{width:26px;height:26px}
+body[data-theme="ipados"] .rh::after{right:7px;bottom:7px;width:12px;height:12px;border:0;border-right:3px solid rgba(128,128,128,.85);border-bottom:3px solid rgba(128,128,128,.85);border-radius:0 0 12px 0}
+body[data-theme="ipados"] .app-win.win-fs .rh{display:none}
+
+/* ── home screen: icons ── */
+body[data-theme="ipados"] .desktop-icon{width:108px;height:104px;padding:4px;border:0;border-radius:18px;justify-content:flex-start}
+body[data-theme="ipados"] .desktop-icon:hover{background:transparent;border:0}
+body[data-theme="ipados"] .desktop-icon.selected{background:rgba(255,255,255,.16);border:0}
+body[data-theme="ipados"] .desktop-icon .di-icon-wrap{width:64px;height:64px;border-radius:22.5%!important;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+body[data-theme="ipados"] .desktop-icon .di-icon-wrap:has(img){box-shadow:none}
+body[data-theme="ipados"] .desktop-icon .di-icon-wrap img{width:84%!important;height:84%!important}
+body[data-theme="ipados"] .desktop-icon .di-icon-wrap i{font-size:30px}
+body[data-theme="ipados"] .desktop-icon .di-label{font-size:12px;font-weight:500;margin-top:7px;max-width:100%}
+
+/* ── home screen: widgets ── */
+#ip-widgets{display:none;position:absolute;top:38px;left:30px;z-index:2;gap:20px;align-items:flex-start;pointer-events:none}
+body[data-theme="ipados"].ip-widgets-on #ip-widgets{display:flex}
+.ipw{pointer-events:auto;box-sizing:border-box;height:156px;border-radius:30px;background:var(--ip-wg);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);color:var(--ip-wgfg);font-family:var(--font);overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.22),inset 0 0 0 .5px rgba(255,255,255,.16)}
+.ipw-s{width:156px;padding:10px}
+.ipw-m{width:340px;display:flex;gap:16px;padding:16px 18px}
+.ipw svg{width:100%;height:100%;display:block}
+.ipc-l{width:92px;flex-shrink:0;display:flex;flex-direction:column}
+.ipc-wd{font-size:14px;font-weight:600;color:#ff453a}
+.ipc-day{font-size:50px;font-weight:300;line-height:1.05;letter-spacing:-1px}
+.ipc-mon{font-size:12px;color:var(--ip-wgsub);margin-top:2px}
+.ipc-g{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;align-items:center;font-size:11px;text-align:center}
+.ipc-g .h{color:var(--ip-wgsub);font-weight:600}
+.ipc-g .t{width:19px;height:19px;line-height:19px;margin:0 auto;border-radius:50%;background:var(--accent,#ff453a);color:#fff;font-weight:600}
+
+/* ── App Library (launcher) ── */
+body[data-theme="ipados"] #start{background:none;transform-origin:center}
+body[data-theme="ipados"] #start #start-bg-layer{background:var(--st-bg)!important;background-image:none!important;backdrop-filter:blur(34px) saturate(1.4);-webkit-backdrop-filter:blur(34px) saturate(1.4)}
+body[data-theme="ipados"] #start-pattern-canvas,body[data-theme="ipados"] #start-accent-bar,body[data-theme="ipados"] #start-logo,body[data-theme="ipados"] #start-username,body[data-theme="ipados"] #start-bottom,body[data-theme="ipados"] #apps-btn{display:none!important}
+body[data-theme="ipados"] #start.start-entering{animation:lp-in .26s cubic-bezier(.2,.8,.3,1) both}
+body[data-theme="ipados"] #start.start-leaving{animation:lp-out .2s ease both}
+body[data-theme="ipados"] #start-topbar{position:relative;height:auto;padding:calc(var(--off-top) + 22px) 20px 6px;justify-content:center;flex-shrink:0}
+body[data-theme="ipados"] #start-search,body[data-color-mode="light"][data-theme="ipados"] #start-search{margin:0;flex:none;width:min(420px,70vw);max-width:none;height:38px;padding:0 16px 0 42px;border:0;border-radius:19px;color:#fff;font:16px var(--font);
+  background:rgba(255,255,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.6' fill='none' stroke='white' stroke-opacity='.7' stroke-width='1.6'/%3E%3Cpath d='M10 10l4 4' stroke='white' stroke-opacity='.7' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 14px 50%/16px no-repeat}
+body[data-theme="ipados"] #start-search::placeholder{color:rgba(255,255,255,.65)}
+body[data-theme="ipados"] #start-search:focus{outline:0;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+body[data-theme="ipados"] #start-tiles-scroll{display:flex;overflow-y:auto;overflow-x:hidden;align-items:flex-start;justify-content:center;padding:22px 30px calc(var(--tb-h) + 44px)}
+.ip-lib{width:100%;max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,150px));gap:30px 36px;justify-content:center;align-content:start}
+.ip-fold{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;animation:ip-pop .22s cubic-bezier(.2,.8,.3,1) both}
+.ip-fold-card{width:100%;aspect-ratio:1;box-sizing:border-box;padding:12px;border-radius:30px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;cursor:pointer;transition:transform .12s}
+.ip-fold-card:active{transform:scale(.97)}
+.ip-fi{min-width:0;min-height:0;cursor:pointer}
+.ip-mini{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:0;min-height:0;align-content:center}
+.ip-mini .ip-ico{border-radius:24%;box-shadow:none}
+.ip-ico{width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:22.5%;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:inline-size;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ip-ico.ip-img{box-shadow:none}
+.ip-ico img{width:84%!important;height:84%!important;object-fit:contain}
+.ip-ico i{color:#fff;font-size:24px;font-size:52cqw;width:auto;height:auto}
+.ip-fold-name,.ip-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:500 12px var(--font);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ip-open{grid-column:1/-1;justify-self:center;width:min(580px,100%);box-sizing:border-box;padding:20px 22px 28px;border-radius:34px;background:rgba(255,255,255,.2);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 20px 60px rgba(0,0,0,.3);animation:ip-pop .22s cubic-bezier(.2,.8,.3,1) both}
+.ip-open h3{margin:0 0 18px;text-align:center;color:#fff;font:600 16px var(--font)}
+.ip-open-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:22px 12px}
+.ip-item{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;cursor:pointer}
+.ip-item .ip-ico{width:68px}
+.ip-list{grid-column:1/-1;justify-self:center;width:min(520px,100%);display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:26px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ip-row{display:flex;align-items:center;gap:14px;padding:8px 12px;border-radius:18px;cursor:pointer}
+.ip-row:hover{background:rgba(255,255,255,.16)}
+.ip-row .ip-ico{width:44px;flex-shrink:0}
+.ip-row span{color:#fff;font:500 15px var(--font)}
+.ip-empty{grid-column:1/-1;text-align:center;padding:26px 0;color:rgba(255,255,255,.8);font:15px var(--font)}
+@keyframes ip-pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* ── Control Center (the status-bar panel) ── */
+body[data-theme="ipados"] #action-center{bottom:auto;top:calc(var(--off-top) + 8px);right:12px;width:380px;padding:18px;gap:14px;background:var(--ip-cc);backdrop-filter:blur(40px) saturate(1.5);-webkit-backdrop-filter:blur(40px) saturate(1.5);color:var(--ip-capfg);border:0;border-radius:34px;box-shadow:0 14px 50px rgba(0,0,0,.45)}
+body[data-theme="ipados"] #action-center .ac-time{font-weight:300}
+body[data-theme="ipados"] .ac-quick{grid-template-columns:repeat(3,1fr);gap:10px}
+body[data-theme="ipados"] .ac-q{align-items:center;justify-content:center;gap:6px;min-height:84px;border-radius:24px;text-align:center}
+body[data-theme="ipados"] .ac-q.on,body[data-theme="ipados"] .ac-q.on:hover{background:var(--accent,#0a84ff);color:#fff}
+body[data-theme="ipados"] .ac-vol,body[data-theme="ipados"] .ac-bat,body[data-theme="ipados"] .ac-n,body[data-theme="ipados"] .cl-item{border-radius:22px;border-left:0}
+body[data-theme="ipados"] .ac-tab,body[data-theme="ipados"] .cl-bar button,body[data-theme="ipados"] .cl-search{border-radius:16px}
+body[data-theme="ipados"] .ac-cal span{border-radius:50%}
+
+/* ── Maximized apps mode (Android + iPadOS): apps fill the screen with no title bar ── */
+body.app-max[data-theme="android"] .app-win.app-win,body.app-max[data-theme="ipados"] .app-win.app-win{top:var(--fs-top,0px)!important;left:0!important;width:100%!important;height:calc(var(--vh,100vh) - var(--fs-top,0px) - var(--fs-bot,0px))!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.app-max[data-theme="android"] .win-tb,body.app-max[data-theme="android"] .rh,body.app-max[data-theme="ipados"] .win-tb,body.app-max[data-theme="ipados"] .rh{display:none!important}
+
+/* ── Floating Home button (iPadOS, maximized apps mode) ── */
+#ip-fab{display:none;position:absolute;z-index:100001;width:54px;height:54px;border-radius:17px;background:rgba(28,28,32,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 22px rgba(0,0,0,.4);opacity:.6;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;outline:0;transition:opacity .2s,left .24s cubic-bezier(.3,.8,.3,1),top .24s cubic-bezier(.3,.8,.3,1),transform .15s}
+#ip-fab::before{content:'';position:absolute;inset:9px;border-radius:50%;border:3px solid rgba(255,255,255,.9)}
+#ip-fab::after{content:'';position:absolute;inset:20px;border-radius:50%;background:#fff}
+#ip-fab:hover,#ip-fab:focus-visible,#ip-fab.drag{opacity:1}
+#ip-fab:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px var(--accent,#0a84ff)}
+#ip-fab:active{transform:scale(.94)}
+#ip-fab.drag{transition:opacity .2s,transform .15s;transform:scale(1.06)}
+body.ip-fab-on #ip-fab{display:block}
+@media (prefers-reduced-motion:reduce){#ip-fab,body[data-theme="ipados"] #taskbar,.ip-fold,.ip-open{transition:none;animation:none}}
+</style>
 </head>
 <body>
 
@@ -1842,6 +2154,7 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
       <div id="setup-body"></div>
       <div id="setup-foot">
         <span id="setup-exit" onclick="setupExit()">Exit setup</span>
+        <span id="setup-gate-hint" style="visibility:hidden;margin-right:4px;font-size:12px;opacity:.6;align-self:center">Choose an option to continue</span>
         <button class="sbtn" id="setup-back" onclick="setupBack()">Back</button>
         <button class="sbtn primary" id="setup-next" onclick="setupNext()">Next</button>
       </div>
@@ -1986,6 +2299,19 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
     <span class="mb-st"><i class="fa-solid fa-sliders"></i></span>
     <span id="mb-battery" onclick="toggleActionCenter(event)" style="display:none"></span><span id="mb-clock" onclick="toggleActionCenter(event)"></span>
   </div>
+  <!-- Android theme: status bar (time left; wifi + battery right; tap for quick settings) -->
+  <div id="and-status" onclick="toggleActionCenter(event)">
+    <div class="as-l"><span id="and-clock"></span></div>
+    <div class="as-r"><i class="fa-solid fa-wifi"></i><span id="and-bat"><i class="fa-solid fa-battery-full"></i></span></div>
+  </div>
+  <!-- iPadOS theme: status bar (time + date, app name when an app is open, wifi + battery), widgets, floating Home button -->
+  <div id="ip-status">
+    <div class="ip-l" onclick="toggleActionCenter(event)"><b id="ip-clock"></b><span id="ip-date"></span></div>
+    <div class="ip-c"><b id="ip-app"></b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></div>
+    <div class="ip-r" onclick="toggleActionCenter(event)"><i class="fa-solid fa-wifi"></i><span id="ip-bat"><i class="fa-solid fa-battery-full"></i></span></div>
+  </div>
+  <div id="ip-widgets"></div>
+  <div id="ip-fab" role="button" tabindex="0" aria-label="Home" title="Home"></div>
   <!-- Default (new) theme: All apps panel + Menu panel -->
   <div id="dn-all">
     <div class="dn-all-head">ALL APPS</div>
@@ -2004,7 +2330,7 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
   <div id="taskbar">
     <div id="start-orb" onclick="toggleStart()" title="Menu"><i class="fa-solid fa-grip"></i></div>
     <input id="tb-search" placeholder="Type here to search" autocomplete="off" spellcheck="false"><div id="tb-cortana" title="Cortana"></div><div id="tb-taskview" title="Task View" onclick="toggleActionCenter(event)"><i class="fa-regular fa-clone"></i></div><div id="tb-apps"></div>
-    <div id="tb-right"><div id="tray-fs" title="Back to Fullscreen" onclick="goFullscreen()"><i class="fa-solid fa-expand"></i><span>Back to Fullscreen</span></div><div id="tray-crash" title="Stop Window Avalanche" onclick="stopWindowCrash()"><i class="fa-solid fa-bolt"></i></div><div class="w10-tray" id="tray-chev"><i class="fa-solid fa-chevron-up"></i></div><div class="w10-tray"><i class="fa-solid fa-cloud"></i></div><div class="w10-tray"><i class="fa-solid fa-desktop"></i></div><div class="w10-tray" onclick="toggleActionCenter(event)"><i class="fa-solid fa-volume-high"></i></div><div id="tray-battery" title="Battery" onclick="toggleActionCenter(event)"><i class="fa-solid fa-battery-full"></i><span></span></div><div id="tb-clock" onclick="toggleActionCenter(event)"></div><div class="w10-tray" id="tray-notif" title="Action center" onclick="toggleActionCenter(event)"><i class="fa-regular fa-message"></i></div><div id="w7-showdesk" title="Show desktop" onclick="w7ShowDesktop(event)"></div></div>
+    <div id="tb-right"><div id="tray-fs" title="Back to Fullscreen" onclick="goFullscreen()"><i class="fa-solid fa-expand"></i><span>Back to Fullscreen</span></div><div id="tray-crash" title="Stop Window Avalanche" onclick="stopWindowCrash()"><i class="fa-solid fa-bolt"></i></div><div class="w10-tray" id="tray-chev"><i class="fa-solid fa-chevron-up"></i></div><div class="w10-tray"><i class="fa-solid fa-cloud"></i></div><div class="w10-tray"><i class="fa-solid fa-desktop"></i></div><div class="w10-tray" onclick="toggleActionCenter(event)"><i class="fa-solid fa-volume-high"></i></div><div id="tray-battery" title="Battery" onclick="toggleActionCenter(event)"><i class="fa-solid fa-battery-full"></i><span></span></div><div id="tb-clock" onclick="toggleActionCenter(event)"></div><div class="w10-tray" id="tray-notif" title="Action center" onclick="toggleActionCenter(event)"><i class="fa-regular fa-message"></i></div><div id="and-nav"><button title="Back" onclick="andBack(event)"><i class="an-back"></i></button><button title="Home" onclick="andHome(event)"><i class="an-home"></i></button><button title="Recents" onclick="andRecents(event)"><i class="an-rec"></i></button></div><div id="w7-showdesk" title="Show desktop" onclick="w7ShowDesktop(event)"></div></div>
   </div>
 
   <!-- Action center -->
@@ -2033,11 +2359,22 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
       <span class="f-label">Start pattern</span>
       <div class="pat-grid" id="g-pattern"></div>
       <span class="f-label">Theme</span>
-      <select class="f-sel" id="s-theme" onchange="document.getElementById('gnome-dock-row').style.display=this.value==='gnome'?'block':'none'"></select>
+      <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
       <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
       <div id="gnome-dock-row" style="display:none">
         <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
           <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
+        </label>
+      </div>
+      <div id="maxapps-row" style="display:none">
+        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="s-maxapps" style="width:auto;"> Open apps maximized, without a title bar
+        </label>
+        <div class="wp-hint" id="maxapps-hint"></div>
+      </div>
+      <div id="ipw-row" style="display:none">
+        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="s-ipw" style="width:auto;"> Show widgets on the home screen
         </label>
       </div>
       <span class="f-label">Preset wallpapers</span>
@@ -2048,7 +2385,7 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
       <input class="f-inp" type="url" id="s-startimg" placeholder="https://example.com/image.jpg">
       <span class="f-label">Desktop background image URL</span>
       <input class="f-inp" type="url" id="s-deskimg" placeholder="https://example.com/image.jpg">
-      <span class="f-label">Screen resolution (forces a virtual resolution and stretches it to fill the screen)</span>
+      <span class="f-label">Screen resolution (forces a virtual resolution; choose below whether it stretches or fits)</span>
       <select class="f-sel" id="s-viewport" onchange="document.getElementById('s-viewport-custom').style.display=this.value==='custom'?'block':'none'">
         <option value="auto">Auto (match window)</option>
         <option value="640x360">640 × 360</option>
@@ -2063,6 +2400,11 @@ body[data-color-mode="light"] #pad-err{color:#c62828;text-shadow:none}
         <option value="custom">Custom…</option>
       </select>
       <input class="f-inp" type="text" id="s-viewport-custom" placeholder="e.g. 1152x648" style="display:none;margin-top:6px">
+      <span class="f-label">Resolution scaling</span>
+      <select class="f-sel" id="s-vpfit">
+        <option value="stretch">Stretch to fill the screen</option>
+        <option value="fit">Fit to screen (keep proportions, black bars)</option>
+      </select>
       <span class="f-label">Time format</span>
       <select class="f-sel" id="s-clock">
         <option value="12">12-hour (default)</option>
@@ -2572,8 +2914,8 @@ try{ // default boot options chosen in the boot menu for future boots
   if(_bd&&typeof _bd==='object'){BOOT.plugins=_bd.plugins!==false;BOOT.guest=!!_bd.guest;BOOT.oneApp=typeof _bd.oneApp==='string'?_bd.oneApp:null;BOOT.quick=!!_bd.quick;BOOT.quickVideo=typeof _bd.quickVideo==='boolean'?_bd.quickVideo:null;}
 }catch(e){}
 let S = {
-  accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false,
-  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnew', clock24:false, viewport:'auto', lite:false, lockHash:'',
+  accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false, maxApps:false, ipWidgets:true, ipFab:null,
+  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnew', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
   titlebarHeight:32, panelSize:0, cursor:'default', cursorHue:0, cursorSize:32,
   menuW:0, menuH:0, colorMode:'dark',
   apps: JSON.parse(JSON.stringify(DEFAULT_APPS)),
@@ -2627,7 +2969,7 @@ const SOUND_VOL={ /* e.g. click:.4, unlock:.8 */ };
    All services run at boot. Stopping one only lasts until the next boot or until it is started again.
 ══════════════════════════════════ */
 const SVC={
-  on:{plugins:true,wall:true,panel:true,wm:true,icons:true,video:true,sound:true},
+  on:{plugins:true,wall:true,panel:true,wm:true,icons:true,video:true,sound:true,alarm:true},
   subs:new Set(),
   defs:[
     {id:'plugins',lim:'plugins may run, but cannot launch other apps',name:'Plugin Runtime',ico:'fa-solid fa-puzzle-piece',desc:'Runs plugins and the bridge the Plugins app talks to.',
@@ -2644,6 +2986,8 @@ const SVC={
       warn:['Stopping Video Player gets rid of the startup, shutdown and setup videos.','The setup wizard uses its built-in animation instead, and shutting down skips the outro.']},
     {id:'sound',name:'Sound Player',ico:'fa-solid fa-volume-high',desc:'System sounds (clicks, windows, notifications).',
       warn:['Stopping Sound Player gets rid of all system sounds.','Apps with their own audio are not affected.']},
+    {id:'alarm',name:'Alarm Service',ico:'fa-solid fa-bell',desc:'Rings Clock alarms and timers, even when the Clock app is closed.',
+      warn:['Stopping Alarm Service means alarms and timers will not ring, even though they stay saved in the Clock app.','Alarms that come due while it is stopped are skipped.']},
   ],
   fx:{
     plugins:{
@@ -2683,6 +3027,7 @@ const SVC={
     },
     video:{stop(){},start(){}},
     sound:{stop(){try{SFX.stopAll();}catch(e){}},start(){}},
+    alarm:{stop(){try{CLK.endRing();}catch(e){}},start(){}},
   },
   def(id){return SVC.defs.find(d=>d.id===id);},
   stop(id){if(!SVC.on[id])return;SVC.on[id]=false;try{SVC.fx[id].stop();}catch(e){console.error(e);}SVC.changed();},
@@ -3059,7 +3404,7 @@ function loadS(){
   try{
     const d=localStorage.getItem('win81');
     if(d){const p=JSON.parse(d);
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
       if(p.tiles&&p.tiles.length)S.tiles=p.tiles;
       if(p.dicons&&p.dicons.length)S.dicons=p.dicons;
       if(p.groups&&p.groups.length)S.groups=p.groups;
@@ -3170,6 +3515,8 @@ function applyThemeLook(){
   document.body.dataset.theme=th;
   document.body.classList.toggle('menu-panel',!!cfg.panel);
   document.body.classList.toggle('gnome-dock-on',th==='gnome'&&!!S.gnomeDock);
+  document.body.classList.toggle('app-max',!!S.maxApps&&(th==='android'||th==='ipados'));
+  document.body.classList.toggle('ip-widgets-on',th==='ipados'&&S.ipWidgets!==false);
   // Light / dark mode: a separate layer on top of themes so themes still apply their own look
   let cm=S.colorMode||'dark';
   if(cm==='system'){
@@ -3177,9 +3524,9 @@ function applyThemeLook(){
   }
   document.body.dataset.colorMode=cm;
   {const st=document.getElementById('start'),dk=document.getElementById('desktop');
-   if(th==='mac'){if(st.parentNode!==dk)dk.insertBefore(st,document.getElementById('menubar'));}
+   if(th==='mac'||th==='android'||th==='ipados'){if(st.parentNode!==dk)dk.insertBefore(st,document.getElementById('menubar'));}
    else if(st.parentNode===dk)document.body.insertBefore(st,document.getElementById('apps-screen'));
-   const sp=document.getElementById('start-search');if(sp)sp.placeholder=th==='mac'?'Search Applications':'Search everything…';}
+   const sp=document.getElementById('start-search');if(sp)sp.placeholder=th==='mac'?'Search Applications':th==='android'?'Search apps':th==='ipados'?'App Library':'Search everything…';}
   updateDockHide();updateGnomeDockHide();if(th!=='mac')dockZoomReset();
   if(themeChanged)dnSetMenu(false);
   const o=document.getElementById('start-orb');if(o)o.innerHTML=`<i class="${cfg.orb}"></i>`;
@@ -3190,7 +3537,7 @@ function applyThemeLook(){
   if(themeChanged){renderTiles();renderDesktopIcons();renderTaskbar();}
 }
 /* Panel (taskbar / shelf / dock / top bar) size. 0 = theme default. Drives the panel height and the space windows leave for it. */
-const PANEL_DEF={default:40,defaultnew:46,win11:48,win10:40,win7:40,mac:84,gnome:26,chromeos:48};
+const PANEL_DEF={default:40,defaultnew:46,win11:48,win10:40,win7:40,mac:84,gnome:26,chromeos:48,android:48,ipados:82};
 function applyPanelSize(){
   const th=S.theme,b=document.body,def=PANEL_DEF[th]||40;
   const h=S.panelSize>0?Math.max(20,Math.min(200,S.panelSize|0)):def;
@@ -3204,6 +3551,7 @@ function applyPanelSize(){
   const base=n=>parseInt(getComputedStyle(b).getPropertyValue(n))||0;
   if(th==='gnome'){b.style.setProperty('--off-top',h+'px');b.style.setProperty('--fs-top',h+'px');}
   else if(th==='mac'){b.style.setProperty('--off-bot',(h+4)+'px');}
+  else if(th==='ipados'){/* the dock floats over the home screen */}
   else if(th==='defaultnew'){b.style.setProperty('--dn-tb-h',h+'px');b.style.setProperty('--off-bot',h+'px');b.style.setProperty('--fs-bot',(h+11)+'px');}
   else{b.style.setProperty('--off-bot',h+'px');b.style.setProperty('--fs-bot',h+'px');}
 }
@@ -3283,9 +3631,9 @@ function cr(c,w,h){c.strokeStyle='#fff';c.lineWidth=.7;for(let x=0;x<w;x+=26)for
 
 /* ══════════════════════════════════
    VIRTUAL VIEWPORT
-   Forces the desktop to lay out at a fixed resolution and stretches it to the window.
+   Forces the desktop to lay out at a fixed resolution and either stretches it to the window or fits it (S.vpFit).
 ══════════════════════════════════ */
-const VP={w:0,h:0};
+const VP={w:0,h:0,sx:1,sy:1,ox:0,oy:0};
 let vpReady=false; // the forced resolution only applies once the boot/loading screen is gone
 function parseViewport(v){
   const pc=/^(\d{2,3})%$/.exec(v||'');   // a scale such as 125% (bigger % = bigger UI), worked out from the window size
@@ -3297,18 +3645,28 @@ function parseViewport(v){
 }
 function vw(){return VP.w||window.innerWidth;}
 function vh(){return VP.h||window.innerHeight;}
-function vsx(){return VP.w?window.innerWidth/VP.w:1;}
-function vsy(){return VP.h?window.innerHeight/VP.h:1;}
-function cx(e){return e.clientX/vsx();}
-function cy(e){return e.clientY/vsy();}
-function scaleRect(r){const a=vsx(),b=vsy();return {left:r.left/a,top:r.top/b,width:r.width/a,height:r.height/b,right:r.right/a,bottom:r.bottom/b};}
+function vsx(){return VP.w?VP.sx:1;}
+function vsy(){return VP.h?VP.sy:1;}
+function cx(e){return (e.clientX-VP.ox)/vsx();}
+function cy(e){return (e.clientY-VP.oy)/vsy();}
+function scaleRect(r){const a=vsx(),b=vsy();const ox=VP.ox,oy=VP.oy;return {left:(r.left-ox)/a,top:(r.top-oy)/b,width:r.width/a,height:r.height/b,right:(r.right-ox)/a,bottom:(r.bottom-oy)/b};}
 function applyViewport(){
   const b=document.body,root=document.documentElement,v=vpReady?parseViewport(S.viewport):null;
-  if(v){VP.w=v.w;VP.h=v.h;}else{VP.w=0;VP.h=0;}
+  if(v){
+    VP.w=v.w;VP.h=v.h;
+    const fit=S.vpFit==='fit';
+    if(fit){
+      const k=Math.min(window.innerWidth/v.w,window.innerHeight/v.h);
+      VP.sx=VP.sy=k;
+      VP.ox=(window.innerWidth-v.w*k)/2;VP.oy=(window.innerHeight-v.h*k)/2;
+    }else{
+      VP.sx=window.innerWidth/v.w;VP.sy=window.innerHeight/v.h;VP.ox=0;VP.oy=0;
+    }
+  }else{VP.w=0;VP.h=0;VP.sx=VP.sy=1;VP.ox=VP.oy=0;}
   if(v){
     b.style.width=v.w+'px';b.style.height=v.h+'px';
     b.style.transformOrigin='0 0';
-    b.style.transform=`scale(${window.innerWidth/v.w},${window.innerHeight/v.h})`;
+    b.style.transform=`translate(${VP.ox}px,${VP.oy}px) scale(${VP.sx},${VP.sy})`;
     root.style.setProperty('--vw',v.w+'px');root.style.setProperty('--vh',v.h+'px');
   }else{
     b.style.width='';b.style.height='';b.style.transformOrigin='';b.style.transform='';
@@ -3350,6 +3708,7 @@ function tickClock(){
   }
   document.getElementById('lock-time').textContent=`${h}:${m}${apm}`;
   document.getElementById('lock-date').textContent=`${days[n.getDay()]}, ${mons[n.getMonth()]} ${n.getDate()}`;
+  const andc=document.getElementById('and-clock');if(andc)andc.textContent=`${h}:${m}`;
   const mbc=document.getElementById('mb-clock');
   if(mbc){mbc.textContent=`${days[n.getDay()].slice(0,3)} ${mons[n.getMonth()].slice(0,3)} ${n.getDate()}  ${h}:${m}${apm}`;}
 }
@@ -3527,7 +3886,7 @@ function showStart(){
     if(S.theme==='win10')renderW10Left();
   }
   
-  if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'){document.getElementById('start-search').value='';LP.page=0;renderLauncherGrid();}
+  if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'||S.theme==='android'||S.theme==='ipados'){document.getElementById('start-search').value='';LP.page=0;if(typeof AL!=='undefined')AL.open=null;renderLauncherGrid();}
   setTimeout(()=>s.classList.remove('start-entering'),230);
   hideApps();updateDockHide();
 }
@@ -3637,7 +3996,7 @@ function hideAppsWin7(){
 const GRID_LAUNCHER_THEMES=['win11','chromeos','gnome'];
 function renderTiles(){
   if(S.theme==='defaultnew'){renderDnMenu();return;}
-  if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'){renderLauncherGrid();return;}
+  if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'||S.theme==='android'||S.theme==='ipados'){renderLauncherGrid();return;}
   if(GRID_LAUNCHER_THEMES.includes(S.theme)){renderPinnedGrid();return;}
   _tileIdx=0;
   const area=document.getElementById('start-tiles-scroll');
@@ -3789,6 +4148,10 @@ function lgDropTarget(el,onDrop){
   el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('lg-over');const d=_lgDrag;_lgDrag=null;if(d)onDrop(d);});
 }
 function renderLauncherGrid(){
+  if(S.theme==='ipados'){   // the iPadOS script loads after this one, so on first paint ipRenderLibrary may not exist yet
+    if(typeof ipRenderLibrary==='function')ipRenderLibrary();
+    return;
+  }
   const area=document.getElementById('start-tiles-scroll');
   area.innerHTML='';
   const gnome=S.theme==='gnome';
@@ -3901,7 +4264,7 @@ function renderGnomeDock(){
     dk.ondrop=e=>{e.preventDefault();const d=_lgDrag;_lgDrag=null;if(!d)return;lgDockMove(d.id,null);lgRefresh();};
   });
 }
-document.getElementById('start-search').addEventListener('input',()=>{if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'){LP.page=0;renderLauncherGrid();}});
+document.getElementById('start-search').addEventListener('input',()=>{if(S.theme==='gnome'||S.theme==='chromeos'||S.theme==='mac'||S.theme==='android'||S.theme==='ipados'){LP.page=0;renderLauncherGrid();}});
 
 /* Windows 11 style: flat centered "Pinned" icon grid instead of live tiles */
 function renderPinnedGrid(){
@@ -4030,13 +4393,18 @@ document.addEventListener('dragend',()=>{
    DESKTOP ICONS
 ══════════════════════════════════ */
 const ICON_W=82,ICON_H=92;
-function iconKeys(){return S.theme==='defaultnew'?['dx','dy']:['x','y'];}
-function iconH(){return S.theme==='defaultnew'?107:ICON_H;}
+function iconKeys(){return S.theme==='defaultnew'?['dx','dy']:S.theme==='ipados'?['ix','iy']:['x','y'];}
+function iconH(){return S.theme==='defaultnew'?107:S.theme==='ipados'?104:ICON_H;}
 function defaultIconPos(idx){
   if(S.theme==='defaultnew'){
     // column down the left side, 105px pitch, first icon at (54,58) like the design
     const rows=Math.max(1,Math.floor((vh()-58-46-10)/105));
     return {x:47+Math.floor(idx/rows)*88,y:58+(idx%rows)*105};
+  }
+  if(S.theme==='ipados'){
+    // home-screen grid: rows left to right, below the widgets when they are on
+    const top=S.ipWidgets!==false?176:12,cols=Math.max(1,Math.floor((vw()-60)/118));
+    return {x:30+(idx%cols)*118,y:top+Math.floor(idx/cols)*112};
   }
   // stack top-to-bottom in a column, then wrap to the next column — like classic Windows auto-arrange
   const rowsPerCol=Math.max(1,Math.floor((vh()-120)/ICON_H));
@@ -4063,6 +4431,7 @@ function renderDesktopIcons(){
       if(BOOT.oneApp&&app.id!==BOOT.oneApp){const chosen=getApp(BOOT.oneApp);notify('1-app mode: only '+(chosen?chosen.name:'the selected app')+' can be opened.');return;}
       launchApp(app,false);
     };
+    el.onclick=()=>{if(S.theme==='ipados'&&Date.now()-(window._icoMovedAt||0)>350)el.ondblclick();};
     el.oncontextmenu=e=>{e.preventDefault();showIconCtx(e,di);};
     el.addEventListener('mousedown',e=>startIconDrag(e,di,el));
     area.appendChild(el);
@@ -4103,6 +4472,7 @@ document.addEventListener('mouseup',()=>{
     iconDrag.di[kx]=iconDrag.el.offsetLeft;
     iconDrag.di[ky]=iconDrag.el.offsetTop;
     iconDrag.el.classList.remove('icon-dragging');
+    window._icoMovedAt=Date.now();
     saveS();
   }
   iconDrag=null;
@@ -4644,7 +5014,7 @@ function runTerminalCmd(raw,winId){
         '  accent <hex>         change accent color, e.g. accent #e74856',
         '  wallpaper <name|url> set desktop wallpaper (see: wallpapers)',
         '  wallpapers           list hardcoded wallpaper presets',
-        '  theme [name]         switch theme (default, win11, win10, win7, mac, gnome, chromeos)',
+        '  theme [name]         switch theme (default, win11, win10, win7, mac, gnome, chromeos, android)',
         '  shutdown             play the outro and close the tab (alias: poweroff)',
         '  settings             open Personalize',
         '  desktop              jump to the desktop',
@@ -4932,7 +5302,7 @@ function showAppCtx(e,app){
   ]);
 }
 function tbDockLabel(prefix){
-  const names={chromeos:'shelf',gnome:'dock',mac:'dock'};
+  const names={chromeos:'shelf',gnome:'dock',mac:'dock',ipados:'dock'};
   return `${prefix} ${names[S.theme]||'taskbar'}`;
 }
 document.addEventListener('click',e=>{
@@ -4946,8 +5316,8 @@ document.addEventListener('mousedown',e=>{
   if(S.theme==='default')return;
   const s=document.getElementById('start');
   if(s.style.display!=='flex'||s.classList.contains('start-leaving'))return;
-  if(THEMES[S.theme].panel){
-    if(!e.target.closest('#start,#start-win7-layout,#apps-screen,#start-orb,#ctx,#overlay,#notifs'))goDesktop();
+  if(THEMES[S.theme].panel||S.theme==='android'||S.theme==='ipados'){
+    if(!e.target.closest('#ip-status,#start,#start-win7-layout,#apps-screen,#start-orb,#ctx,#overlay,#notifs,#and-status,#and-nav,#action-center'))goDesktop();
   }else if(['start','start-bg-layer','start-tiles-scroll','start-pattern-canvas'].includes(e.target.id)
     ||(S.theme==='mac'&&e.target.closest('.w11-pin-panel')&&!e.target.closest('.w11-pin-item,.lp-dots'))){
     goDesktop();
@@ -5249,7 +5619,9 @@ function populateSettingsModal(){
   const ts=document.getElementById('s-theme');ts.innerHTML='';
   Object.keys(THEMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=THEMES[k].name;o.selected=k===S.theme;ts.appendChild(o);});
   document.getElementById('s-gnome-dock').checked=!!S.gnomeDock;
-  document.getElementById('gnome-dock-row').style.display=S.theme==='gnome'?'block':'none';
+  document.getElementById('s-maxapps').checked=!!S.maxApps;
+  document.getElementById('s-ipw').checked=S.ipWidgets!==false;
+  themeRowsUpdate(S.theme);
   renderColorGrid('g-accent',ACCENT_COLORS,S.accent);
   renderColorGrid('g-startbg',BG_COLORS,S.startBgColor);
   const pg=document.getElementById('g-pattern');pg.innerHTML='';
@@ -5260,7 +5632,8 @@ function populateSettingsModal(){
   {const vs=document.getElementById('s-viewport'),vc=document.getElementById('s-viewport-custom');
    const known=[...vs.options].some(o=>o.value===(S.viewport||'auto'));
    vs.value=known?(S.viewport||'auto'):'custom';
-   vc.value=known?'':S.viewport;vc.style.display=known?'none':'block';}
+   vc.value=known?'':S.viewport;vc.style.display=known?'none':'block';
+   const vf=document.getElementById('s-vpfit');if(vf)vf.value=S.vpFit==='fit'?'fit':'stretch';}
   {const ps=document.getElementById('s-panel-size');if(ps)ps.value=S.panelSize||'';}
   {const mw=document.getElementById('s-menu-w');mw.value=S.menuW||'';}
   {const mh=document.getElementById('s-menu-h');mh.value=S.menuH||'';}
@@ -5317,6 +5690,8 @@ async function lockRemovePassword(){
 function saveSettings(){
   S.theme=document.getElementById('s-theme').value||'default';
   S.gnomeDock=document.getElementById('s-gnome-dock').checked;
+  S.maxApps=document.getElementById('s-maxapps').checked;
+  S.ipWidgets=document.getElementById('s-ipw').checked;
   S.accent=document.querySelector('#g-accent .sel')?.dataset.color||S.accent;
   S.startBgColor=document.querySelector('#g-startbg .sel')?.dataset.color||S.startBgColor;
   S.pattern=parseInt(document.querySelector('#g-pattern .sel')?.dataset.idx??S.pattern);
@@ -5325,7 +5700,8 @@ function saveSettings(){
   S.clock24=document.getElementById('s-clock').value==='24';
   {let v=document.getElementById('s-viewport').value;
    if(v==='custom'){v=document.getElementById('s-viewport-custom').value.trim().toLowerCase().replace(/[×x*,\s]+/,'x');}
-   S.viewport=parseViewport(v)?v:'auto';}
+   S.viewport=parseViewport(v)?v:'auto';
+   S.vpFit=document.getElementById('s-vpfit').value==='fit'?'fit':'stretch';}
   S.username=document.getElementById('s-user').value.trim()||'User';
   S.profilePic=document.getElementById('s-profile-pic').value.trim();
   S.showCredit=document.getElementById('s-showcredit').checked;
@@ -6108,7 +6484,7 @@ const SETUP_STEPS=[
 const SETUP_GREETINGS=['Hello','Hola','Bonjour','こんにちは','Hallo','Ciao','안녕하세요'];
 const SETUP_RES=['640x360','800x600','1024x576','1024x768','1280x720','1366x768','1600x900','1920x1080','2560x1440','3840x2160'];
 const SETUP_SCALES=[100,110,125,150,175,200];
-const SETUP={step:0,src:'wp',running:false,xwp:null,xwpLoading:false,xwpErr:'',grp:'All',q:'',alsoStart:false,resMode:'res',appQ:'',timers:[],revealed:false,_vpOnResize:false};
+const SETUP={step:0,src:'wp',running:false,xwp:null,xwpLoading:false,xwpErr:'',grp:'All',q:'',alsoStart:false,resMode:'res',appQ:'',timers:[],revealed:false,_vpOnResize:false,picked:{}};
 const sGet=id=>document.getElementById(id);
 function sEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function setupIsDone(){try{return localStorage.getItem(SETUP_KEY)==='1';}catch(e){return true;}}
@@ -6124,7 +6500,7 @@ function maybeStartSetup(){
 }
 function runSetupAgain(){SETUP.running=false;startSetup();}
 function startSetup(){
-  SETUP.running=true;SETUP.step=0;SETUP.revealed=false;SETUP.timers.forEach(clearTimeout);SETUP.timers=[];
+  SETUP.running=true;SETUP.step=0;SETUP.revealed=false;SETUP.timers.forEach(clearTimeout);SETUP.timers=[];SETUP.picked={};
   const root=sGet('setup');
   root.className='on welcome';root.style.display='';
   sGet('setup-done').style.removeProperty('display');
@@ -6194,10 +6570,40 @@ function setupRender(){
   body.className='';body.innerHTML='';body.style.animation='none';void body.offsetWidth;body.style.animation='';
   setupBuildSteps();
   SETUP_R[st.id](body);
+  setupWatchPicks(body,st.id);
   const last=SETUP.step===SETUP_STEPS.length-1;
   sGet('setup-back').style.visibility=SETUP.step<=1?'hidden':'visible';
   sGet('setup-next').textContent=last?'Finish':'Next';
   sGet('setup-body').scrollTop=0;
+  setupGate();
+}
+/* Steps 1-6 must have an option chosen before Next unlocks (steps 7+ are free to skip). */
+const SETUP_REQUIRED=['owner','perf','wpsrc','wp','theme','accent'];
+const SETUP_PICK_SEL={perf:'.s-choice',wpsrc:'.s-choice',wp:'.swp',theme:'.sth',accent:'.sac,.sac-custom,.spat,.cur-opt'};
+function setupStepOk(){
+  const id=SETUP_STEPS[SETUP.step].id;
+  if(!SETUP_REQUIRED.includes(id))return true;
+  if(id==='owner'){const n=sGet('so-name');return !!((n&&n.value.trim())||S.profilePic);}
+  if(id==='wp'&&SETUP.src==='xwp'&&SETUP.xwpErr)return true;   // extra wallpapers failed to load: don't trap the person here
+  return !!SETUP.picked[id];
+}
+function setupGate(){
+  const b=sGet('setup-next');if(!b)return;
+  const ok=setupStepOk();
+  b.disabled=!ok;
+  b.title=ok?'':'Choose an option to continue';
+  const h=sGet('setup-gate-hint');if(h)h.style.visibility=ok?'hidden':'visible';
+}
+function setupPick(id){SETUP.picked[id]=true;setupGate();}
+function setupWatchPicks(body,id){
+  const sel=SETUP_PICK_SEL[id];
+  body.onclick=e=>{if(sel&&e.target.closest&&e.target.closest(sel)){SETUP.picked[id]=true;}setupGate();};
+  body.oninput=e=>{
+    if(id==='accent'&&e.target&&e.target.type==='color')SETUP.picked[id]=true;
+    if(id==='owner'&&e.target&&e.target.id==='so-name')S.username=e.target.value.trim()||'User';
+    setupGate();
+  };
+  body.onchange=()=>setupGate();
 }
 function setupBuildSteps(){
   const ol=sGet('setup-steps');ol.innerHTML='';
@@ -6218,7 +6624,7 @@ function setupLeave(){
   const id=SETUP_STEPS[SETUP.step].id;
   if(id==='owner'){const n=sGet('so-name');if(n)S.username=n.value.trim()||'User';}
 }
-function setupNext(){if(SETUP.step>=SETUP_STEPS.length-1)setupFinish();else setupGo(SETUP.step+1);}
+function setupNext(){if(!setupStepOk()){setupGate();return;}if(SETUP.step>=SETUP_STEPS.length-1)setupFinish();else setupGo(SETUP.step+1);}
 function setupBack(){if(SETUP.step>1)setupGo(SETUP.step-1);}
 function setupExit(){
   if(!confirm('Exit setup? Your choices so far are kept and setup will not show again. You can run it from Personalize > Setup.'))return;
@@ -6256,7 +6662,7 @@ function setupImportFile(f){
     try{
       const d=JSON.parse(e.target.result);
       if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad');
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock','maxApps','ipWidgets','ipFab'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
       ['tiles','dicons','groups','tbPins'].forEach(k=>{if(Array.isArray(d[k])&&d[k].length)S[k]=d[k];});
       if(Array.isArray(d.apps)&&d.apps.length)S.apps=d.apps;
       setupPaintBg();
@@ -6284,7 +6690,7 @@ SETUP_R.owner=function(body){
   const up=sEl('button','sbtn','Upload picture');up.onclick=()=>file.click();
   const rm=sEl('button','sbtn','Remove');rm.onclick=()=>{S.profilePic='';url.value='';paint();};
   const url=sEl('input','sinp');url.type='url';url.placeholder='https://example.com/me.png';url.value=(S.profilePic||'').startsWith('data:')?'':(S.profilePic||'');
-  file.onchange=()=>{const f=file.files[0];if(!f)return;setupResizeImage(f,d=>{if(d){S.profilePic=d;url.value='';paint();}});};
+  file.onchange=()=>{const f=file.files[0];if(!f)return;setupResizeImage(f,d=>{if(d){S.profilePic=d;url.value='';paint();}setupGate();});};
   url.oninput=()=>{S.profilePic=url.value.trim();paint();};
   pic.appendChild(av);pic.appendChild(up);pic.appendChild(rm);pic.appendChild(file);
   const form=sEl('div','so-form');
@@ -6302,7 +6708,7 @@ SETUP_R.owner=function(body){
 SETUP_R.perf=function(body){
   const cards=sEl('div','s-cards');
   const mk=(on,ico,title,desc)=>{
-    const b=sEl('button','s-choice'+(!!S.lite===on?' sel':''));
+    const b=sEl('button','s-choice'+(SETUP.picked.perf&&!!S.lite===on?' sel':''));
     b.innerHTML=`<i class="${ico}"></i>`;b.appendChild(sEl('b',null,title));b.appendChild(sEl('span',null,desc));
     b.onclick=()=>{S.lite=on;try{document.body.classList.toggle('lite',on);}catch(e){}cards.querySelectorAll('.s-choice').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
     cards.appendChild(b);
@@ -6317,7 +6723,7 @@ SETUP_R.perf=function(body){
 SETUP_R.wpsrc=function(body){
   const cards=sEl('div','s-cards');
   const mk=(key,ico,title,desc)=>{
-    const b=sEl('button','s-choice'+(SETUP.src===key?' sel':''));
+    const b=sEl('button','s-choice'+(SETUP.picked.wpsrc&&SETUP.src===key?' sel':''));
     b.innerHTML=`<i class="${ico}"></i>`;b.appendChild(sEl('b',null,title));b.appendChild(sEl('span',null,desc));
     b.onclick=()=>{SETUP.src=key;SETUP.grp='All';SETUP.q='';cards.querySelectorAll('.s-choice').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
     cards.appendChild(b);
@@ -6371,7 +6777,7 @@ function setupWpGrid(host,list){
   host.innerHTML='';
   if(!list.length){host.appendChild(sEl('div','s-msg','No wallpapers match.'));return;}
   list.forEach(p=>{
-    const c=sEl('button','swp'+(p.url===S.desktopBgImage?' sel':''));c.title=p.name;
+    const c=sEl('button','swp'+(SETUP.picked.wp&&p.url===S.desktopBgImage?' sel':''));c.title=p.name;
     const im=document.createElement('img');im.loading='lazy';im.alt='';im.src=getCachedAsset(p.url);im.onerror=()=>c.classList.add('bad');
     c.appendChild(im);c.appendChild(sEl('span',null,p.name));
     c.onclick=()=>{
@@ -6430,6 +6836,12 @@ function setupPreviewHTML(k){
     case 'win7':return win(40,14,46,42,'5px')+R(0,89,100,11,'linear-gradient(#5b86c6,#1d3d78)')+R(1,86.5,9,14,'radial-gradient(circle at 40% 35%,#9ad8ff,#1a5cb3)','50%')+R(2,36,40,50,'linear-gradient(90deg,rgba(248,250,255,.97) 58%,rgba(86,116,168,.97) 58%)','4px');
     case 'mac':return R(0,0,100,6,'rgba(255,255,255,.55)')+R(2,1.8,3,2.4,'#222','50%')+win(20,16,46,44,'7px')+R(22,84,56,13,'rgba(255,255,255,.35)','7px')+['#ff5f57','#febc2e','#28c840','#4aa8ff','#c77dff','#fff'].map((c,j)=>R(25+j*8.4,86,6.2,9,c,'2px')).join('');
     case 'gnome':return R(0,0,100,7,'#111')+R(40,1.6,20,3.8,'rgba(255,255,255,.22)','3px')+R(2,1.4,10,4,'rgba(255,255,255,.3)','3px')+R(20,18,56,58,'#2b2b31','5px')+R(20,18,56,9,'#3b3b42','5px 5px 0 0')+R(24,32,30,3,'rgba(255,255,255,.25)')+R(24,39,40,3,'rgba(255,255,255,.18)');
+    case 'android':return R(4,1.5,7,3,'rgba(255,255,255,.85)','2px')+R(84,1.5,4,3,'rgba(255,255,255,.7)','50%')+R(90,1.5,6,3,'rgba(255,255,255,.7)','2px')+R(18,12,56,60,'rgba(245,245,248,.96)','9px')+R(18,12,56,11,'#cfe3f0','9px 9px 0 0')+R(21,15,12,5,'#56636d','3px')+R(58,15,3.5,5,'#56636d','50%')+R(63,15,3.5,5,'#56636d','50%')+R(68,15,3.5,5,'#56636d','50%')+R(0,89,100,11,'rgba(26,28,31,.94)')+R(36,91.5,5,6,'#e3e3e3','2px')+['#4285f4','#ea4335','#34a853'].map((c,j)=>R(45+j*6,91.5,4.5,6,c,'30%')).join('')+R(81,92,2.4,5,'#e3e3e3','1px')+R(86,92,3,5,'#e3e3e3','50%')+R(91,92,3,5,'#e3e3e3','1px');
+    case 'ipados':return R(4,1.5,9,3,'rgba(255,255,255,.85)','2px')+R(86,1.5,10,3,'rgba(255,255,255,.7)','2px')
+      +R(5,10,17,24,'rgba(255,255,255,.75)','7px')+R(25,10,36,24,'rgba(255,255,255,.6)','7px')
+      +[0,1,2,3,4,5].map(j=>R(7+j*13.5,42,9,13,['#ff453a','#30d158','#0a84ff','#ff9f0a','#bf5af2','#64d2ff'][j],'28%')).join('')
+      +[0,1,2,3,4,5].map(j=>R(7+j*13.5,62,9,13,['#ffd60a','#5e5ce6','#ff375f','#32d74b','#0a84ff','#ac8e68'][j],'28%')).join('')
+      +R(18,85,64,12,'rgba(255,255,255,.35)','9px')+[0,1,2,3,4].map(j=>R(22+j*9.5,87,7,8,['#0a84ff','#30d158','#ff9f0a','#ff453a','#bf5af2'][j],'28%')).join('')+R(74,87,6,8,'rgba(255,255,255,.85)','28%');
     case 'chromeos':return win(24,14,52,44,'6px')+R(0,90,100,10,'rgba(32,33,38,.88)')+R(2,92,6,6,'#fff','50%')+[0,1,2,3].map(j=>R(12+j*6,92,5,6,['#4285f4','#ea4335','#fbbc04','#34a853'][j],'50%')).join('')+R(86,92,11,6,'rgba(255,255,255,.25)','4px');
     default:return win(30,16,44,40)+R(0,90,100,10,'rgba(12,12,16,.9)')+R(2,92,6,6,A,'2px');
   }
@@ -6446,9 +6858,20 @@ SETUP_R.theme=function(body){
   dockLbl.appendChild(document.createTextNode('Show the dock on the desktop (like the Dash to Dock extension)'));
   dockRow.appendChild(dockLbl);
   body.appendChild(dockRow);
+  const maxRow=sEl('div','s-maxapps-row');
+  maxRow.style.cssText='display:'+(S.theme==='android'||S.theme==='ipados'?'flex':'none')+';align-items:center;gap:8px;margin-bottom:14px;';
+  const maxLbl=sEl('label','f-label');
+  maxLbl.style.cssText='display:flex;align-items:center;gap:8px;cursor:pointer;';
+  const maxCb=document.createElement('input');maxCb.type='checkbox';maxCb.style.width='auto';
+  maxCb.checked=!!S.maxApps;
+  maxCb.onchange=()=>{S.maxApps=maxCb.checked;};
+  maxLbl.appendChild(maxCb);
+  maxLbl.appendChild(document.createTextNode('Open apps maximized, without a title bar'));
+  maxRow.appendChild(maxLbl);
+  body.appendChild(maxRow);
   const grid=sEl('div','sth-grid');
   Object.keys(THEMES).forEach(k=>{
-    const b=sEl('button','sth'+(S.theme===k?' sel':''));
+    const b=sEl('button','sth'+(SETUP.picked.theme&&S.theme===k?' sel':''));
     const pv=sEl('div','pv');
     const srcs=THEMES[k].previews||[];
     let failed=0;
@@ -6473,7 +6896,7 @@ SETUP_R.theme=function(body){
       pv.appendChild(im);
     });
     b.appendChild(pv);b.appendChild(sEl('span',null,THEMES[k].name));
-    b.onclick=()=>{S.theme=k;grid.querySelectorAll('.sth').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dockRow.style.display=k==='gnome'?'flex':'none';};
+    b.onclick=()=>{S.theme=k;grid.querySelectorAll('.sth').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dockRow.style.display=k==='gnome'?'flex':'none';maxRow.style.display=(k==='android'||k==='ipados')?'flex':'none';};
     grid.appendChild(b);
   });
   body.appendChild(grid);
@@ -6484,8 +6907,8 @@ SETUP_R.accent=function(body){
   body.appendChild(sEl('div','s-lbl','Accent color'));
   const g=sEl('div','sac-grid');
   const custom=document.createElement('input');custom.type='color';
-  const markSel=()=>{g.querySelectorAll('.sac').forEach(x=>x.classList.toggle('sel',x.dataset.c.toLowerCase()===String(S.accent).toLowerCase()));};
-  const setAcc=c=>{S.accent=c;setupPaintBg();markSel();try{custom.value=/^#[0-9a-f]{6}$/i.test(c)?c:'#0078d4';}catch(e){}};
+  const markSel=()=>{g.querySelectorAll('.sac').forEach(x=>x.classList.toggle('sel',!!SETUP.picked.accent&&x.dataset.c.toLowerCase()===String(S.accent).toLowerCase()));};
+  const setAcc=c=>{SETUP.picked.accent=true;S.accent=c;setupPaintBg();markSel();try{custom.value=/^#[0-9a-f]{6}$/i.test(c)?c:'#0078d4';}catch(e){}};
   ACCENT_COLORS.forEach(c=>{const b=sEl('button','sac');b.style.background=c;b.dataset.c=c;b.title=c;b.onclick=()=>setAcc(c);g.appendChild(b);});
   body.appendChild(g);
   const cu=sEl('label','sac-custom');custom.value=/^#[0-9a-f]{6}$/i.test(S.accent)?S.accent:'#0078d4';
@@ -6556,6 +6979,11 @@ SETUP_R.res=function(body){
   t1.onclick=()=>{SETUP.resMode='res';setupRender();};t2.onclick=()=>{SETUP.resMode='scale';setupRender();};
   tabs.appendChild(t1);tabs.appendChild(t2);body.appendChild(tabs);
   const info=sEl('div','sr-hint');info.textContent='Your window is '+window.innerWidth+' × '+window.innerHeight+' pixels.';
+  {const fs=sEl('div','s-seg sr-tabs');
+   const f1=sEl('button',S.vpFit!=='fit'?'sel':'','Stretch'),f2=sEl('button',S.vpFit==='fit'?'sel':'','Fit (keep proportions)');
+   const setFit=m=>{S.vpFit=m;f1.classList.toggle('sel',m!=='fit');f2.classList.toggle('sel',m==='fit');applyViewport();setupFit();};
+   f1.onclick=()=>setFit('stretch');f2.onclick=()=>setFit('fit');
+   fs.appendChild(f1);fs.appendChild(f2);body.appendChild(fs);}
   if(SETUP.resMode==='res'){
     const cur=SETUP_RES.indexOf(S.viewport);
     const big=sEl('div','sr-big');
@@ -6717,9 +7145,37 @@ function powerFromCtx(){
   const m=document.getElementById('ctx'),l=parseFloat(m.style.left)||0,t=parseFloat(m.style.top)||0;
   setTimeout(()=>showPowerPopup({left:l,right:l,top:t,bottom:t},false),0);   // after the click finishes, so it isn't closed at once
 }
+/* A reload always drops the browser out of fullscreen (it can't be prevented), so remember it was on
+   and put it back as soon as the page is up and the person gives it a click / key press. */
+function fsRemember(){
+  try{if(document.fullscreenElement||document.webkitFullscreenElement)sessionStorage.setItem('mpc_keep_fs','1');}catch(e){}
+}
+function fsRestoreAfterReload(){
+  try{
+    if(!sessionStorage.getItem('mpc_keep_fs'))return;
+    sessionStorage.removeItem('mpc_keep_fs');
+  }catch(e){return;}
+  const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const evs=['pointerdown','mousedown','keydown','touchend'];
+  const disarm=()=>evs.forEach(ev=>window.removeEventListener(ev,onGesture,true));
+  function tryEnter(){
+    if(isFs()){disarm();return;}
+    try{
+      const de=document.documentElement,r=de.requestFullscreen||de.webkitRequestFullscreen;
+      if(!r)return disarm();
+      const pr=r.call(de);
+      if(pr&&pr.then)pr.then(disarm,()=>{});   // refused (no user gesture yet): stay armed for the next one
+      else disarm();
+    }catch(e){}
+  }
+  function onGesture(){tryEnter();}
+  evs.forEach(ev=>window.addEventListener(ev,onGesture,true));
+  tryEnter();   // works straight away where the browser allows it
+}
 function powerReboot(){
   dnSetMenu(false);
   try{saveS();}catch(e){}
+  fsRemember();
   location.reload();   // a full restart: the boot sequence runs again from the start
 }
 function powerLock(){
@@ -6738,6 +7194,7 @@ function powerLock(){
 function powerBootManager(){
   dnSetMenu(false);
   try{saveS();sessionStorage.setItem('mpc_open_boot_manager','1');}catch(e){}
+  fsRemember();
   location.reload();   // restart straight into the boot manager (no click-to-start screen)
 }
 
@@ -6898,6 +7355,69 @@ applyTheme=function(){
   _xwpApplyTheme.apply(this,arguments);
   document.querySelectorAll('iframe.win-frame').forEach(f=>{try{f.contentWindow.postMessage(xwpState(),'*')}catch(e){}});
 };
+
+/* ══════════════════════════════════
+   CLOCK HOOK (Alarm Service)
+   Rings the Clock app's alarms and timers from here, so they work even when the Clock window is closed.
+   Data is the Clock app's own localStorage entry (same origin). Sounds: ./sounds/alarm/<name>.ogg
+   The Clock app detects window.CLOCKHOOK and leaves ringing to this code while it is hosted in a window.
+══════════════════════════════════ */
+const CLK={
+  KEY:'clock_app_v1',DIR:'./sounds/alarm/',APP:'app-clock',ring:null,aud:null,bIv:null,ctx:null,
+  load(){try{return JSON.parse(localStorage.getItem(CLK.KEY));}catch(e){return null;}},
+  store(st){try{localStorage.setItem(CLK.KEY,JSON.stringify(st));}catch(e){}},
+  beep(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{CLK.ctx=CLK.ctx||new AC();}catch(e){return;}
+    const once=()=>[0,.25,.5].forEach(t=>{const o=CLK.ctx.createOscillator(),g=CLK.ctx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(CLK.ctx.destination);o.start(CLK.ctx.currentTime+t);o.stop(CLK.ctx.currentTime+t+.15);});
+    once();CLK.bIv=setInterval(once,1500);},
+  play(name){CLK.stopSnd();let fb=false;const bad=()=>{if(!fb&&CLK.ring){fb=true;CLK.beep();}};
+    const a=new Audio(CLK.DIR+encodeURIComponent(name||'Oxygen')+'.ogg');a.loop=true;CLK.aud=a;a.onerror=bad;
+    const r=a.play();if(r&&r.catch)r.catch(bad);},
+  stopSnd(){if(CLK.aud){try{CLK.aud.pause();}catch(e){}CLK.aud=null;}clearInterval(CLK.bIv);CLK.bIv=null;},
+  tick(){
+    if(!SVC.on.alarm||CLK.ring)return;
+    const st=CLK.load();if(!st)return;
+    const now=new Date(),hits=[];
+    (st.alarms||[]).forEach((a,i)=>{
+      if(!a.on)return;const key=now.toDateString()+a.h+':'+a.m;
+      if(a.snz&&now>=a.snz){a.snz=0;hits.push({i,a});}
+      else if(!a.snz&&now.getHours()===a.h&&now.getMinutes()===a.m&&a.last!==key&&(!a.d.length||a.d.includes(now.getDay()))){
+        a.last=key;if(!a.d.length)a.on=false;hits.push({i,a});}
+    });
+    const t=st.timer;let timerDone=false;
+    if(t&&t.run&&Date.now()>=t.end){t.run=false;t.left=t.total*1000;timerDone=true;}
+    if(!hits.length&&!timerDone)return;
+    CLK.store(st);
+    const fmt=new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',hour12:!S.clock24});
+    if(hits.length)CLK.show(hits.map(h=>h.a.l||'Alarm').join(' · '),fmt,hits[0].a.s,hits.map(h=>h.i));
+    else CLK.show('Time’s up','Timer finished',t.snd,null);
+  },
+  show(title,sub,snd,snoozeIdx){
+    CLK.ring={snoozeIdx};CLK.play(snd);
+    if(!document.getElementById('clk-ring-css')){const c=document.createElement('style');c.id='clk-ring-css';
+      c.textContent='#clk-ring{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:grid;place-items:center;font-family:Roboto,"Segoe UI",system-ui,sans-serif}'+
+      '#clk-ring .cr{background:#383838;color:rgba(255,255,255,.87);border-radius:4px;width:min(360px,90vw);display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14),0 9px 46px 8px rgba(0,0,0,.12)}'+
+      '#clk-ring svg{width:48px;height:48px;fill:var(--ac,#0078d4);margin-top:24px;animation:clkshake .5s infinite}@keyframes clkshake{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}'+
+      '#clk-ring .cs{font-size:20px;font-weight:500;line-height:32px;padding:16px 24px 0}#clk-ring .ct{font-size:48px;font-weight:300;line-height:56px;padding:4px 24px 12px;word-break:break-word}'+
+      '#clk-ring .cx{display:flex;gap:8px;padding:8px;justify-content:flex-end;width:100%}'+
+      '#clk-ring button{height:36px;min-width:64px;padding:0 16px;border:0;border-radius:4px;background:none;color:var(--ac,#0078d4);font:500 14px Roboto,"Segoe UI",system-ui,sans-serif;letter-spacing:.0892857em;text-transform:uppercase;cursor:pointer}#clk-ring button:hover{background:rgba(255,255,255,.08)}';
+      document.head.appendChild(c);}
+    const o=document.createElement('div');o.id='clk-ring';
+    const card=document.createElement('div');card.className='cr';
+    card.innerHTML='<svg viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>';
+    const add=(cls,txt)=>{const e=document.createElement('div');e.className=cls;e.textContent=txt;card.appendChild(e);};
+    add('cs',sub);add('ct',title);
+    const row=document.createElement('div');row.className='cx';
+    const btn=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;row.appendChild(b);};
+    if(snoozeIdx)btn('Snooze 10 min',()=>{const st=CLK.load();if(st){snoozeIdx.forEach(i=>{const a=(st.alarms||[])[i];if(a){a.on=true;a.snz=Date.now()+600000;}});CLK.store(st);}CLK.endRing();});
+    if(!BOOT.oneApp&&getApp(CLK.APP))btn('Open Clock',()=>{CLK.endRing();try{launchApp(getApp(CLK.APP),false);}catch(e){}});
+    btn('Dismiss',()=>CLK.endRing());
+    card.appendChild(row);o.appendChild(card);document.body.appendChild(o);
+  },
+  endRing(){CLK.stopSnd();CLK.ring=null;const o=document.getElementById('clk-ring');if(o)o.remove();},
+};
+window.CLOCKHOOK=CLK;
+setInterval(()=>{try{CLK.tick();}catch(e){console.error(e);}},1000);
+fsRestoreAfterReload();   // came back from a reboot while fullscreen: re-enter fullscreen on the first click / key press
 // restarted via Power > Enter Boot Manager: skip the click-to-start screen and open the boot manager
 try{
   if(sessionStorage.getItem('mpc_open_boot_manager')){
@@ -6955,6 +7475,8 @@ const BAT={b:null,supported:false,warned:{20:false,10:false,5:false},ready:false
     mb.className=(b.charging?'charging ':'')+(low?'low':'');
     mb.innerHTML=`<i class="${BAT.icon()}"></i>${p}%`;
     mb.title=tr.title;
+    const ib=document.getElementById('ip-bat');if(ib){ib.className=(b.charging?'charging ':'')+(low?'low':'');ib.innerHTML=`<i class="${BAT.icon()}"></i><span>${p}%</span>`;}
+    const ab=document.getElementById('and-bat');if(ab){ab.className=(b.charging?'charging ':'')+(low?'low':'');ab.innerHTML=`<i class="${BAT.icon()}"></i><span>${p}%</span>`;}
     if(typeof AC!=='undefined')AC.renderBattery();
   },
   onCharging(){
@@ -7150,6 +7672,18 @@ const AC={open:false,calOff:0,
   close(){AC.el().classList.remove('on');AC.open=false;},
 };
 window.AC=AC;
+/* Android theme: 3-button navigation (Back / Home / Recents) */
+function andBack(e){
+  if(e)e.stopPropagation();
+  if(AC.open){AC.close();return;}
+  if(currentView==='start'){goDesktop();return;}
+  let top=null,z=-1;
+  S.openWins.forEach(w=>{if(w.minimized)return;const el=document.getElementById(w.id);if(!el)return;const zi=parseInt(el.style.zIndex)||1;if(zi>=z){z=zi;top=w;}});
+  if(top)minWin(top.id);   // closest non-destructive 'back out of the app'
+}
+function andHome(e){if(e)e.stopPropagation();if(AC.open)AC.close();if(document.body.classList.contains('app-max'))minAllWins();goDesktop();}
+function andRecents(e){if(e)e.stopPropagation();if(AC.open)AC.close();openTaskManager();}
+window.andBack=andBack;window.andHome=andHome;window.andRecents=andRecents;
 function toggleActionCenter(e){
   if(e)e.stopPropagation();
   if(AC.open)AC.close();
@@ -7158,7 +7692,7 @@ function toggleActionCenter(e){
 window.toggleActionCenter=toggleActionCenter;
 document.addEventListener('mousedown',e=>{
   if(!AC.open)return;
-  if(e.target.closest('#action-center,#tray-battery,#tb-clock,#mb-battery,#mb-clock,#ctx,#overlay'))return;
+  if(e.target.closest('#action-center,#tray-battery,#tb-clock,#mb-battery,#mb-clock,#and-status,#ctx,#overlay'))return;
   AC.close();
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AC.open)AC.close();});
@@ -7325,6 +7859,266 @@ function renderW10Left(filter){
   });
   document.getElementById('tb-search').closest('#taskbar').addEventListener('mousedown',e=>{if(e.target!==inp&&inp.value){inp.value='';}});
 })();
+</script>
+<script id="ipados-theme-script">
+/* ═══════════════════════════════════════════════════════════════
+   iPadOS theme + maximized-apps mode
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── helpers shared by the Android and iPadOS "maximized apps" mode ── */
+function minAllWins(){S.openWins.filter(w=>!w.minimized).forEach(w=>minWin(w.id));}
+window.minAllWins=minAllWins;
+function ipTopWin(){
+  let top=null,z=-1;
+  S.openWins.forEach(w=>{
+    if(w.minimized)return;
+    const e=document.getElementById(w.id);if(!e||e.classList.contains('win-closing'))return;
+    const zi=parseInt(e.style.zIndex)||1;
+    if(zi>=z){z=zi;top=w;}
+  });
+  return top;
+}
+function ipHome(e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  if(typeof AC!=='undefined'&&AC.open)AC.close();
+  minAllWins();goDesktop();
+}
+window.ipHome=ipHome;
+
+/* ── App Library ── */
+const AL={open:null};
+function ipIcon(app){
+  const w=document.createElement('div');w.className='ip-ico'+(app.iconUrl?' ip-img':'');
+  w.style.background=app.iconUrl?'transparent':S.accent;
+  const ico=makeIconEl(app,'medium',()=>{w.style.background=S.accent;w.classList.remove('ip-img');});
+  if(!app.iconUrl)ico.className+=' tile-fa';
+  w.appendChild(ico);return w;
+}
+function ipSuggest(all){
+  const ids=[];
+  S.openWins.forEach(w=>{if(w.appId&&!ids.includes(w.appId))ids.push(w.appId);});
+  (S.tbPins||[]).forEach(i=>{if(!ids.includes(i))ids.push(i);});
+  return ids.map(getApp).filter(Boolean).slice(0,8);
+}
+function ipFolderApps(key,all){
+  if(key==='__sugg')return ipSuggest(all);
+  if(key==='__recent')return all.slice(-8).reverse();
+  return all.filter(a=>(a.cat||'Other')===key);
+}
+function ipFolderTitle(key){return key==='__sugg'?'Suggestions':key==='__recent'?'Recently Added':key;}
+function ipBindApp(el,app){
+  el.title=app.name;
+  el.onclick=e=>{e.stopPropagation();launchApp(app);};
+  el.oncontextmenu=e=>lgCtx(e,app);
+}
+function ipFolder(f){
+  const el=document.createElement('div');el.className='ip-fold';
+  const card=document.createElement('div');card.className='ip-fold-card';
+  const many=f.apps.length>4;
+  (many?f.apps.slice(0,3):f.apps.slice(0,4)).forEach(app=>{
+    const c=document.createElement('div');c.className='ip-fi';c.appendChild(ipIcon(app));ipBindApp(c,app);card.appendChild(c);
+  });
+  if(many){
+    const m=document.createElement('div');m.className='ip-mini';
+    f.apps.slice(3,7).forEach(app=>{const c=document.createElement('div');c.className='ip-fi';c.appendChild(ipIcon(app));ipBindApp(c,app);m.appendChild(c);});
+    card.appendChild(m);
+  }
+  card.onclick=()=>{AL.open=f.key;ipRenderLibrary();};
+  const nm=document.createElement('div');nm.className='ip-fold-name';nm.textContent=f.name;
+  el.appendChild(card);el.appendChild(nm);return el;
+}
+function ipRenderLibrary(){
+  const area=document.getElementById('start-tiles-scroll');area.innerHTML='';
+  const q=(document.getElementById('start-search').value||'').toLowerCase().trim();
+  const all=lgFullOrder().map(getApp).filter(Boolean);
+  const wrap=document.createElement('div');wrap.className='ip-lib';
+  area.appendChild(wrap);
+  if(q){
+    const res=all.filter(a=>a.name.toLowerCase().includes(q));
+    if(!res.length){const em=document.createElement('div');em.className='ip-empty';em.textContent='No apps match your search.';wrap.appendChild(em);return;}
+    const list=document.createElement('div');list.className='ip-list';
+    res.forEach(app=>{
+      const r=document.createElement('div');r.className='ip-row';
+      r.appendChild(ipIcon(app));const s=document.createElement('span');s.textContent=app.name;r.appendChild(s);
+      ipBindApp(r,app);list.appendChild(r);
+    });
+    wrap.appendChild(list);return;
+  }
+  if(AL.open){
+    const apps=ipFolderApps(AL.open,all);
+    if(apps.length){
+      const o=document.createElement('div');o.className='ip-open';
+      const h=document.createElement('h3');h.textContent=ipFolderTitle(AL.open);o.appendChild(h);
+      const g=document.createElement('div');g.className='ip-open-grid';
+      apps.forEach(app=>{
+        const it=document.createElement('div');it.className='ip-item';
+        it.appendChild(ipIcon(app));const s=document.createElement('span');s.textContent=app.name;it.appendChild(s);
+        ipBindApp(it,app);g.appendChild(it);
+      });
+      o.appendChild(g);wrap.appendChild(o);return;
+    }
+    AL.open=null;
+  }
+  const folders=[];
+  const sugg=ipSuggest(all);
+  if(sugg.length)folders.push({key:'__sugg',name:'Suggestions',apps:sugg});
+  if(all.length>4)folders.push({key:'__recent',name:'Recently Added',apps:all.slice(-8).reverse()});
+  const cats=new Map();
+  all.forEach(a=>{const c=a.cat||'Other';if(!cats.has(c))cats.set(c,[]);cats.get(c).push(a);});
+  [...cats.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([c,apps])=>folders.push({key:c,name:c,apps}));
+  if(!folders.length){const em=document.createElement('div');em.className='ip-empty';em.textContent='No apps yet.';wrap.appendChild(em);return;}
+  folders.forEach((f,i)=>{const el=ipFolder(f);el.style.animationDelay=Math.min(i*30,300)+'ms';wrap.appendChild(el);});
+}
+window.ipRenderLibrary=ipRenderLibrary;
+setTimeout(()=>{try{if(S.theme==='ipados')renderLauncherGrid();}catch(e){console.error(e);}},0);   // draw the App Library skipped during the first paint
+// tapping empty space closes an open folder, then the library itself
+document.getElementById('start-tiles-scroll').addEventListener('click',e=>{
+  if(S.theme!=='ipados')return;
+  if(e.target.closest('.ip-fold-card,.ip-row,.ip-open,.ip-fi,.ip-fold-name'))return;
+  if(AL.open){AL.open=null;ipRenderLibrary();}else goDesktop();
+});
+// Enter in the search box opens the first match
+document.getElementById('start-search').addEventListener('keydown',e=>{
+  if(S.theme!=='ipados'||e.key!=='Enter')return;
+  const q=(e.target.value||'').toLowerCase().trim();if(!q)return;
+  const a=lgFullOrder().map(getApp).find(x=>x&&x.name.toLowerCase().includes(q));
+  if(a)launchApp(a);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&S.theme==='ipados'&&AL.open&&document.body.classList.contains('start-open')){AL.open=null;ipRenderLibrary();}
+});
+
+/* ── widgets (clock + calendar) ── */
+function ipWidgetsBuild(){
+  const el=document.getElementById('ip-widgets');if(!el||el.dataset.built)return;el.dataset.built='1';
+  let ticks='';
+  for(let i=0;i<60;i++){
+    const a=i*6*Math.PI/180,major=i%5===0,r1=47,r2=major?41:44.5;
+    ticks+=`<line x1="${(50+r1*Math.sin(a)).toFixed(2)}" y1="${(50-r1*Math.cos(a)).toFixed(2)}" x2="${(50+r2*Math.sin(a)).toFixed(2)}" y2="${(50-r2*Math.cos(a)).toFixed(2)}" stroke="currentColor" stroke-width="${major?1.4:.6}" opacity="${major?.9:.45}"/>`;
+  }
+  el.innerHTML=
+   `<div class="ipw ipw-s" id="ipw-clock" aria-label="Clock"><svg viewBox="0 0 100 100">${ticks}
+      <text x="50" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">12</text>
+      <text x="71" y="53.3" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">3</text>
+      <text x="50" y="72" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">6</text>
+      <text x="29" y="53.3" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">9</text>
+      <line id="ipw-hh" x1="50" y1="54" x2="50" y2="30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+      <line id="ipw-mh" x1="50" y1="56" x2="50" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <line id="ipw-sh" x1="50" y1="58" x2="50" y2="14" stroke="#ff9f0a" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="2.6" fill="#ff9f0a"/></svg></div>
+    <div class="ipw ipw-m" id="ipw-cal" aria-label="Calendar"></div>`;
+}
+function ipWidgetsTick(){
+  if(!document.body.classList.contains('ip-widgets-on'))return;
+  ipWidgetsBuild();
+  const n=new Date(),s=n.getSeconds(),m=n.getMinutes()+s/60,h=(n.getHours()%12)+m/60;
+  const set=(id,deg)=>{const e=document.getElementById(id);if(e)e.setAttribute('transform','rotate('+deg.toFixed(1)+' 50 50)');};
+  set('ipw-hh',h*30);set('ipw-mh',m*6);set('ipw-sh',s*6);
+  const cal=document.getElementById('ipw-cal'),key=n.getFullYear()+'-'+n.getMonth()+'-'+n.getDate();
+  if(!cal||cal.dataset.k===key)return;cal.dataset.k=key;
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const mons=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const first=new Date(n.getFullYear(),n.getMonth(),1).getDay(),len=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+  let g=['S','M','T','W','T','F','S'].map(d=>`<span class="h">${d}</span>`).join('');
+  for(let i=0;i<first;i++)g+='<span></span>';
+  for(let d=1;d<=len;d++)g+=d===n.getDate()?`<span><div class="t">${d}</div></span>`:`<span>${d}</span>`;
+  cal.innerHTML=`<div class="ipc-l"><div class="ipc-wd">${days[n.getDay()]}</div><div class="ipc-day">${n.getDate()}</div><div class="ipc-mon">${mons[n.getMonth()]} ${n.getFullYear()}</div></div><div class="ipc-g">${g}</div>`;
+}
+
+/* ── status bar + dock/fab state ── */
+function ipClock(){
+  const n=new Date(),m=String(n.getMinutes()).padStart(2,'0');
+  let h,apm='';
+  if(S.clock24)h=String(n.getHours()).padStart(2,'0');
+  else{h=String(n.getHours()%12||12);apm=n.getHours()>=12?' PM':' AM';}
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getDay()]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getDate();
+  const c=document.getElementById('ip-clock'),dt=document.getElementById('ip-date');
+  if(c)c.textContent=h+':'+m+apm;if(dt)dt.textContent=d;
+}
+function ipSync(){
+  const b=document.body,on=S.theme==='ipados';
+  if(!on){b.classList.remove('ip-has-win','ip-fs','ip-fab-on');return;}
+  const vis=S.openWins.filter(w=>{
+    if(w.minimized)return false;
+    const e=document.getElementById(w.id);
+    return !!e&&!e.classList.contains('win-closing');
+  });
+  const max=b.classList.contains('app-max');
+  const fsWin=vis.some(w=>document.getElementById(w.id).classList.contains('win-fs'));
+  const startOpen=b.classList.contains('start-open');
+  b.classList.toggle('ip-has-win',vis.length>0);
+  b.classList.toggle('ip-fs',vis.length>0&&!startOpen&&(max||fsWin));
+  b.classList.toggle('ip-fab-on',max&&vis.length>0&&!startOpen);
+  const t=ipTopWin(),ap=document.getElementById('ip-app');
+  if(ap&&ap.textContent!==(t?t.name:''))ap.textContent=t?t.name:'';
+  ipClock();ipWidgetsTick();
+}
+setInterval(ipSync,250);
+
+/* ── floating Home button ── */
+(function(){
+  const fab=document.getElementById('ip-fab');if(!fab)return;
+  const SZ=54,EDGE=10;
+  function place(){
+    const f=S.ipFab||{side:'r',y:Math.round(vh()*.62)};
+    const x=f.side==='l'?EDGE:vw()-SZ-EDGE;
+    const y=Math.max(30,Math.min(vh()-SZ-EDGE,f.y));
+    fab.style.left=x+'px';fab.style.top=y+'px';
+  }
+  place();window.addEventListener('resize',place);
+  function menu(e){
+    showCtx(e,[
+      {label:'Home',ico:'fa-solid fa-house',fn:()=>ipHome()},
+      {label:'App Library',ico:'fa-solid fa-grip',fn:()=>{minAllWins();showStart();}},
+      '-',
+      {label:'Close app',ico:'fa-solid fa-xmark',fn:()=>{const t=ipTopWin();if(t)closeWin(t.id);}},
+    ]);
+  }
+  let st=null;
+  fab.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    st={sx:cx(e),sy:cy(e),ox:fab.offsetLeft,oy:fab.offsetTop,moved:false,long:false};
+    try{fab.setPointerCapture(e.pointerId);}catch(_){}
+    const ev=e;
+    st.t=setTimeout(()=>{if(st&&!st.moved){st.long=true;menu(ev);}},550);
+  });
+  fab.addEventListener('pointermove',e=>{
+    if(!st)return;
+    const dx=cx(e)-st.sx,dy=cy(e)-st.sy;
+    if(!st.moved&&Math.hypot(dx,dy)>6){st.moved=true;clearTimeout(st.t);fab.classList.add('drag');document.getElementById('ctx').style.display='none';}
+    if(!st.moved)return;
+    fab.style.left=Math.max(0,Math.min(vw()-SZ,st.ox+dx))+'px';
+    fab.style.top=Math.max(26,Math.min(vh()-SZ,st.oy+dy))+'px';
+  });
+  function end(e,cancel){
+    if(!st)return;clearTimeout(st.t);
+    const s=st;st=null;
+    try{fab.releasePointerCapture(e.pointerId);}catch(_){}
+    if(s.moved){
+      fab.classList.remove('drag');
+      S.ipFab={side:(fab.offsetLeft+SZ/2<vw()/2)?'l':'r',y:fab.offsetTop};
+      saveS();place();
+    }else if(!s.long&&!cancel)ipHome();
+  }
+  fab.addEventListener('pointerup',e=>end(e,false));
+  fab.addEventListener('pointercancel',e=>end(e,true));
+  fab.addEventListener('contextmenu',e=>{e.preventDefault();menu(e);});
+  fab.addEventListener('click',e=>e.stopPropagation());   // keep the long-press menu open after release
+  fab.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ipHome();}});
+})();
+
+/* ── Personalize: rows that only apply to some themes ── */
+function themeRowsUpdate(v){
+  const set=(id,show)=>{const e=document.getElementById(id);if(e)e.style.display=show?'block':'none';};
+  set('gnome-dock-row',v==='gnome');
+  set('maxapps-row',v==='android'||v==='ipados');
+  set('ipw-row',v==='ipados');
+  const h=document.getElementById('maxapps-hint');
+  if(h)h.textContent=v==='ipados'
+    ?'Apps fill the screen and the dock hides. A floating Home button appears so you can leave an app: tap it to go home, drag it to move it, touch and hold for more options.'
+    :'Apps fill the area between the status bar and the navigation bar. Use Back and Home in the navigation bar to leave an app.';
+}
+window.themeRowsUpdate=themeRowsUpdate;
 </script>
 </body>
 </html>
