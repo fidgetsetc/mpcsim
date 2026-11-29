@@ -10,7 +10,6 @@ env:
   BATCH_SIZE: 10
 
 jobs:
-  # Parse domains.txt and create account-specific batches.
   read-domains:
     runs-on: ubuntu-latest
     outputs:
@@ -45,11 +44,16 @@ jobs:
                   if not line:
                       continue
 
+                  # Recognize account headers such as # Account1
+                  match = re.match(r"^#\s*(Account\d+)\s*$", line, re.I)
+
+                  if match:
+                      current_account = match.group(1)
+                      accounts.setdefault(current_account, [])
+                      continue
+
+                  # Ignore other comments
                   if line.startswith("#"):
-                      match = re.fullmatch(r"#\s*(Account\d+)\s*", line, re.I)
-                      if match:
-                          current_account = match.group(1)
-                          accounts.setdefault(current_account, [])
                       continue
 
                   if current_account is None:
@@ -95,8 +99,6 @@ jobs:
           echo "Batches: $batches"
           echo "batches=$batches" >> "$GITHUB_OUTPUT"
 
-  # One job per batch, strictly sequential.
-  # Domains within each batch deploy in parallel.
   deploy:
     name: Batch ${{ matrix.batch.n }} (${{ matrix.batch.account }})
     needs: read-domains
@@ -112,7 +114,6 @@ jobs:
     env:
       DOMAINS_JSON: ${{ toJson(matrix.batch.domains) }}
 
-      # Automatically select the correct Surge account.
       SURGE_LOGIN: ${{ matrix.batch.account == 'Account1' && secrets.ACCOUNT1_SURGE_LOGIN || secrets.ACCOUNT2_SURGE_LOGIN }}
       SURGE_TOKEN: ${{ matrix.batch.account == 'Account1' && secrets.ACCOUNT1_SURGE_TOKEN || secrets.ACCOUNT2_SURGE_TOKEN }}
 
@@ -187,7 +188,7 @@ jobs:
           while :; do
             attempt=$((attempt + 1))
 
-            echo "[$DOMAIN] Deploying using account $SURGE_LOGIN (attempt $attempt)..."
+            echo "[$DOMAIN] Deploying (attempt $attempt)..."
 
             if surge --project . --domain "$DOMAIN" > "$log" 2>&1; then
               status=0
