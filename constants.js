@@ -213,7 +213,7 @@ const DEFAULT_APPS = [
     url: './browse/index.html',
     icon: 'edge',
     cat: 'Web',
-    iconUrl: 'https://static.wikia.nocookie.net/logopedia/images/b/ba/MicrosoftEdge_2015appIcon.svg',
+    iconUrl: './browse/index.png',
     resolution: 100
   },
 

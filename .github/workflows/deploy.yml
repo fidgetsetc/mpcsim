@@ -1,3 +1,4 @@
+
 name: Deploy to Surge
 
 on:
@@ -9,54 +10,118 @@ env:
   BATCH_SIZE: 10
 
 jobs:
-  # Reads domains.txt (skipping blank lines and # comments) and splits it into batches
+  # Parse domains.txt and create account-specific batches.
   read-domains:
     runs-on: ubuntu-latest
     outputs:
       batches: ${{ steps.parse.outputs.batches }}
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Parse domains.txt into batches
+      - name: Parse domains.txt into account batches
         id: parse
         run: |
           if [ ! -f domains.txt ]; then
-            echo "❌ Error: domains.txt not found in repo root"
+            echo "Error: domains.txt not found"
             exit 1
           fi
-          batches=$(tr -d '\r' < domains.txt \
-            | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
-            | grep -vE '^(#|$)' \
-            | jq -R . | jq -sc --argjson size "$BATCH_SIZE" '
-                . as $d
-                | [range(0; length; $size) as $i
-                   | {n: ($i / $size + 1), domains: $d[$i:$i + $size]}]')
-          if [ "$batches" = "[]" ]; then
-            echo "❌ Error: no domains found in domains.txt"
-            exit 1
-          fi
+
+          python3 - <<'PY' > "$RUNNER_TEMP/batches.json"
+          import json
+          import os
+          import re
+          from urllib.parse import urlsplit
+
+          batch_size = int(os.environ["BATCH_SIZE"])
+
+          accounts = {}
+          current_account = None
+
+          with open("domains.txt", encoding="utf-8") as f:
+              for line_number, raw in enumerate(f, 1):
+                  line = raw.strip()
+
+                  if not line:
+                      continue
+
+                  if line.startswith("#"):
+                      match = re.fullmatch(r"#\s*(Account\d+)\s*", line, re.I)
+                      if match:
+                          current_account = match.group(1)
+                          accounts.setdefault(current_account, [])
+                      continue
+
+                  if current_account is None:
+                      raise SystemExit(
+                          f"Line {line_number}: Domain appears before an account marker"
+                      )
+
+                  url = line if "://" in line else "https://" + line
+                  parsed = urlsplit(url)
+
+                  if parsed.scheme not in ("http", "https") or not parsed.hostname:
+                      raise SystemExit(
+                          f"Line {line_number}: Invalid domain: {line}"
+                      )
+
+                  if parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+                      raise SystemExit(
+                          f"Line {line_number}: Only domain URLs are supported: {line}"
+                      )
+
+                  accounts[current_account].append(parsed.hostname)
+
+          batches = []
+          batch_number = 1
+
+          for account, domains in accounts.items():
+              for start in range(0, len(domains), batch_size):
+                  batches.append({
+                      "n": batch_number,
+                      "account": account,
+                      "domains": domains[start:start + batch_size]
+                  })
+                  batch_number += 1
+
+          if not batches:
+              raise SystemExit("Error: No domains found")
+
+          print(json.dumps(batches, separators=(",", ":")))
+          PY
+
+          batches=$(cat "$RUNNER_TEMP/batches.json")
+
           echo "Batches: $batches"
           echo "batches=$batches" >> "$GITHUB_OUTPUT"
 
-  # One job per batch, run strictly one after another.
-  # Within a batch, all domains deploy in parallel.
+  # One job per batch, strictly sequential.
+  # Domains within each batch deploy in parallel.
   deploy:
-    name: Batch ${{ matrix.batch.n }}
+    name: Batch ${{ matrix.batch.n }} (${{ matrix.batch.account }})
     needs: read-domains
     runs-on: ubuntu-latest
+
     strategy:
-      fail-fast: false   # a failed batch doesn't cancel later batches
-      max-parallel: 1    # next batch starts only after the previous finishes
+      fail-fast: false
+      max-parallel: 1
+
       matrix:
         batch: ${{ fromJson(needs.read-domains.outputs.batches) }}
+
     env:
       DOMAINS_JSON: ${{ toJson(matrix.batch.domains) }}
-      SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
-      SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+
+      # Automatically select the correct Surge account.
+      SURGE_LOGIN: ${{ matrix.batch.account == 'Account1' && secrets.ACCOUNT1_SURGE_LOGIN || secrets.ACCOUNT2_SURGE_LOGIN }}
+      SURGE_TOKEN: ${{ matrix.batch.account == 'Account1' && secrets.ACCOUNT1_SURGE_TOKEN || secrets.ACCOUNT2_SURGE_TOKEN }}
+
       WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
-      MAX_RETRIES: 5        # rate-limit retries per domain
-      DEFAULT_WAIT: 60      # seconds to wait if no wait time can be parsed
-      MAX_WAIT: 1800        # give up if the requested wait exceeds this (seconds)
+
+      MAX_RETRIES: 5
+      DEFAULT_WAIT: 60
+      MAX_WAIT: 1800
+
     steps:
       - uses: actions/checkout@v4
 
@@ -73,74 +138,105 @@ jobs:
         run: |
           cat > "$RUNNER_TEMP/deploy_one.sh" <<'EOF'
           #!/usr/bin/env bash
+
           DOMAIN="$1"
           log=$(mktemp)
 
           notify() {
             [ -z "$WEBHOOK_URL" ] && return 0
-            curl -sS -H "Content-Type: application/json" -X POST \
+
+            curl -sS \
+              -H "Content-Type: application/json" \
+              -X POST \
               -d "$(jq -n --arg c "$1" '{content: $c}')" \
               "$WEBHOOK_URL" > /dev/null || true
           }
 
-          # Prints seconds to wait, parsed from surge's output
           parse_wait() {
             local text="$1" m n unit
-            # "Retry-After: 120" style
-            m=$(grep -oiE 'retry-after:? *[0-9]+' <<<"$text" | grep -oE '[0-9]+' | head -1)
-            if [ -n "$m" ]; then echo "$m"; return; fi
-            # "try again in 5 minutes" / "30 seconds" / "1 hour" style
-            m=$(grep -oiE '[0-9]+ *(hours?|hrs?|minutes?|mins?|seconds?|secs?)\b' <<<"$text" | head -1)
+
+            m=$(grep -oiE 'retry-after:? *[0-9]+' <<<"$text" \
+              | grep -oE '[0-9]+' | head -1)
+
+            if [ -n "$m" ]; then
+              echo "$m"
+              return
+            fi
+
+            m=$(grep -oiE '[0-9]+ *(hours?|hrs?|minutes?|mins?|seconds?|secs?)\b' \
+              <<<"$text" | head -1)
+
             if [ -n "$m" ]; then
               n=$(grep -oE '^[0-9]+' <<<"$m")
               unit=$(grep -oiE '[a-z]+$' <<<"$m" | tr 'A-Z' 'a-z')
+
               case "$unit" in
-                h*)  echo $((n * 3600)) ;;
-                m*)  echo $((n * 60)) ;;
-                *)   echo "$n" ;;
+                h*) echo $((n * 3600)) ;;
+                m*) echo $((n * 60)) ;;
+                *) echo "$n" ;;
               esac
+
               return
             fi
+
             echo "$DEFAULT_WAIT"
           }
 
           attempt=0
+
           while :; do
             attempt=$((attempt + 1))
-            echo "[$DOMAIN] Deploying (attempt $attempt)..."
-            if surge --project . --domain "$DOMAIN" > "$log" 2>&1; then status=0; else status=$?; fi
+
+            echo "[$DOMAIN] Deploying using account $SURGE_LOGIN (attempt $attempt)..."
+
+            if surge --project . --domain "$DOMAIN" > "$log" 2>&1; then
+              status=0
+            else
+              status=$?
+            fi
+
             sed 's/\x1b\[[0-9;]*[A-Za-z]//g' "$log" > "$log.clean"
             sed "s|^|[$DOMAIN] |" "$log.clean"
 
             if [ "$status" -eq 0 ]; then
               notify "Deployed latest commit to $DOMAIN"
+              rm -f "$log" "$log.clean"
               exit 0
             fi
 
             if grep -qiE 'rate.?limit|too many requests|\b429\b' "$log.clean" \
                && [ "$attempt" -le "$MAX_RETRIES" ]; then
+
               wait_s=$(( $(parse_wait "$(cat "$log.clean")") + 5 ))
+
               if [ "$wait_s" -gt "$MAX_WAIT" ]; then
-                echo "[$DOMAIN] ⚠️ Rate limited, requested wait (${wait_s}s) exceeds MAX_WAIT (${MAX_WAIT}s). Giving up."
+                echo "[$DOMAIN] Rate-limit wait exceeds MAX_WAIT. Giving up."
                 break
               fi
-              echo "[$DOMAIN] ⏳ Rate limited. Waiting ${wait_s}s before retrying..."
+
+              echo "[$DOMAIN] Rate limited. Waiting ${wait_s}s..."
               sleep "$wait_s"
               continue
             fi
+
             break
           done
 
-          echo "[$DOMAIN] ❌ Deploy failed"
+          echo "[$DOMAIN] Deploy failed"
           notify "Couldn't deploy latest commit to $DOMAIN"
+
+          rm -f "$log" "$log.clean"
           exit 1
           EOF
+
           chmod +x "$RUNNER_TEMP/deploy_one.sh"
 
       - name: Deploy batch ${{ matrix.batch.n }}
         run: |
           rc=0
+
           jq -r '.[]' <<<"$DOMAINS_JSON" \
-            | xargs -P "$BATCH_SIZE" -n 1 "$RUNNER_TEMP/deploy_one.sh" || rc=$?
-          # xargs exits 123 if any invocation failed
-          exit $rc
+            | xargs -P "$BATCH_SIZE" -n 1 \
+                "$RUNNER_TEMP/deploy_one.sh" || rc=$?
+
+          exit "$rc"
