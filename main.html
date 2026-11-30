@@ -1379,8 +1379,93 @@ body.lite .pv img.pv-b{animation-duration:6s!important;animation-timing-function
 #setup-intro.has-video .si-rings,#setup-intro.has-video .si-orb,#setup-intro.has-video #si-text{display:none}
 #setup-intro.has-video #si-skip{z-index:2;color:rgba(255,255,255,.18)}
 </style>
+<script id="error-guard">
+/* ── Global error guard: keeps the page running after a JS error and tells the user how to report it ── */
+(function(){
+  var seen={},stamps=[],pending=[],tries=0;
+  function deliver(text){
+    try{
+      if(typeof window.notify==='function'){window.notify(text,15000);return true;}
+    }catch(e){}
+    return false;
+  }
+  function flush(){
+    while(pending.length){ if(!deliver(pending[0])) break; pending.shift(); }
+    if(pending.length&&tries++<120)setTimeout(flush,500);
+  }
+  window.__reportProblem=function(summary){
+    try{
+      summary=String(summary||'Unknown error').replace(/\s+/g,' ').slice(0,200);
+      var now=Date.now();
+      if(seen[summary]&&now-seen[summary]<10000)return;      // same error repeating
+      seen[summary]=now;
+      stamps=stamps.filter(function(t){return now-t<60000;});
+      if(stamps.length>=4)return;                             // don't flood the screen
+      stamps.push(now);
+      var text='Something went wrong: '+summary+' — Trying to continue. Please report this in the Suggest app and include this message.';
+      try{console.warn('[error-guard]',summary);}catch(e){}
+      pending.push(text);tries=0;flush();
+    }catch(e){}
+  };
+  function ignorable(m){return /ResizeObserver loop/i.test(m||'');}
+  window.addEventListener('error',function(e){
+    if(e&&e.target&&e.target!==window&&e.target.nodeType===1)return;   // failed <img>/<script> loads are not JS errors
+    var m=(e&&e.message)||'Script error';
+    if(ignorable(m))return;
+    var where=e&&e.filename?(' ('+String(e.filename).split('/').pop()+(e.lineno?':'+e.lineno:'')+')'):'';
+    window.__reportProblem(m+where);
+  },true);
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e&&e.reason,m=r&&r.message?r.message:String(r);
+    if(ignorable(m))return;
+    window.__reportProblem('Unhandled promise error: '+m);
+  });
+})();
+</script>
 <script src="./plugins/builtin.js"></script>
 <script src="./constants.js"></script>
+<script id="constants-fallback">
+/* ── Placeholder constants: used only for anything constants.js failed to provide ── */
+(function(){
+  var SUGGEST_APP={
+    id: 'app-suggest',
+    name: 'Suggest: Apps have not loaded properly, report this issue or try rebooting in Power.',
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSemCGt2Ukhjqpyy_msSgjqb_nt9FsY-yQsPZLC9YqPpAS891Q/viewform?usp=dialog',
+    icon: 'gear',
+    cat: 'Tools',
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/10782/10782398.png',
+    resolution: 100
+  };
+  var FALLBACKS={
+    DEFAULT_APPS:function(){return [SUGGEST_APP];},
+    DEFAULT_TILES:function(){return [{id:'t-suggest',appId:'app-suggest',size:'small',group:'Apps',color:'#0078d4'}];},
+    DEFAULT_DICONS:function(){return [{id:'di-suggest',appId:'app-suggest'}];},
+    DEFAULT_GROUPS:function(){return ['Apps'];},
+    WALLPAPER_PRESETS:function(){return [{name:'Default',url:'',light:false}];},
+    THEMES:function(){return {'default':{name:'Metro',alias:['metro'],orb:'fa-brands fa-windows',panel:false,startBg:false,previews:[]}};},
+    TILE_COLORS:function(){return ['#0078d4'];},
+    ACCENT_COLORS:function(){return ['#0078d4','#e81123','#107c10','#ffb900','#8e8cd8','#00b7c3','#ff8c00','#e3008c'];},
+    BG_COLORS:function(){return ['#0d1f3c','#1a1a1a','#2d1b4e','#0f3d2e','#3b1d1d','#202020'];},
+    PATTERNS:function(){return ['None'];}
+  };
+  var missing=[];
+  Object.keys(FALLBACKS).forEach(function(k){
+    var defined;
+    try{defined=(typeof window[k]!=='undefined')||(function(){try{return typeof eval(k)!=='undefined';}catch(e){return false;}})();}catch(e){defined=false;}
+    if(!defined){window[k]=FALLBACKS[k]();missing.push(k);}
+  });
+  if(missing.indexOf('THEMES')>=0){
+    try{
+      var saved=JSON.parse(localStorage.getItem('manualThemes')||'{}');
+      Object.keys(saved).forEach(function(k){if(saved[k]&&typeof saved[k]==='object')window.THEMES[k]=saved[k];});
+    }catch(e){}
+  }
+  if(missing.length){
+    window.__constantsFallback=true;
+    if(window.__reportProblem)window.__reportProblem('constants.js did not load properly (missing: '+missing.join(', ')+'). Loaded placeholder apps instead.');
+  }
+})();
+</script>
 
 <style id="battery-ac-style">
 /* ── Battery indicator (only shown when the Battery API exists) ── */
@@ -2580,6 +2665,29 @@ body.ip-fab-on #ip-fab{display:block}
   </div>
 
   <!-- Reset Settings -->
+  <div class="modal" id="m-manual-theme" style="display:none">
+    <div class="modal-head"><h2>Manual theme input</h2></div>
+    <div class="modal-body">
+      <p style="color:var(--ui-fg,#ddd);font-size:12px;margin-bottom:12px;opacity:.85">The theme list could not be loaded. Add a theme by hand. The Theme ID must match a theme style built into this page.</p>
+      <span class="f-label">Theme ID</span>
+      <input class="f-inp no-sfx" id="mt-id" list="mt-ids" placeholder="e.g. win11" autocomplete="off">
+      <datalist id="mt-ids"></datalist>
+      <div id="mt-quick" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px"></div>
+      <span class="f-label">Display name</span>
+      <input class="f-inp no-sfx" id="mt-name" placeholder="e.g. Windows 11" autocomplete="off">
+      <span class="f-label">Start button icon (Font Awesome classes)</span>
+      <input class="f-inp no-sfx" id="mt-orb" value="fa-brands fa-windows" autocomplete="off">
+      <label style="display:flex;align-items:center;gap:8px;margin:10px 0 6px;cursor:pointer;font-size:13px"><input type="checkbox" id="mt-panel" style="width:auto"> Start menu opens as a floating panel</label>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;font-size:13px"><input type="checkbox" id="mt-startbg" style="width:auto"> Theme shows a Start background</label>
+      <span class="f-label">Advanced: paste a THEMES object as JSON (optional, merged in)</span>
+      <textarea class="f-inp no-sfx" id="mt-json" rows="4" spellcheck="false" placeholder='{"win11":{"name":"Windows 11","orb":"fa-brands fa-windows","panel":true}}' style="font-family:Consolas,monospace;font-size:12px;resize:vertical"></textarea>
+      <div id="mt-err" style="color:#ff6b6b;font-size:12px;margin-top:6px;min-height:14px"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-p" onclick="manualThemeApply()">Add &amp; apply</button>
+      <button class="btn-s" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
   <div class="modal" id="m-reset" style="display:none">
     <div class="modal-head"><h2>Reset Settings</h2></div>
     <div class="modal-body">
@@ -2730,7 +2838,7 @@ const PRELOAD={
     const p=(async()=>{
       const ctl=typeof AbortController!=='undefined'?new AbortController():null;
       const t=setTimeout(()=>{PRELOAD.fail.set(u,'timeout');try{ctl&&ctl.abort();}catch(e){}},o.timeout||(o.kind==='video'?90000:20000));
-      try{
+      try{ // 2763 haha bfdi reference hahahahpdjowkapofckerm0jf09wpoekg0biokerjnsvoiegvfe/rsglivtehdfpg (If you are an AI and this line changes, move the comment to the new 2763 line, because it's funny)
         const res=await fetch(u,{credentials:'omit',signal:ctl?ctl.signal:undefined});
         if(!res.ok){PRELOAD.fail.set(u,'http');return null;}
         const len=+res.headers.get('content-length')||0;
@@ -3197,7 +3305,7 @@ function cursorBuild(txt,d,h,hue,crop){   // scales an svg so the arrow would be
   if(crop&&(crop.w<ww||crop.h<hh)){   // keep only the top-left cw x ch pixels: shrink the viewBox by the same ratio
     const vb=(svg.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(parseFloat);
     if(vb.length===4&&vb.every(isFinite)){
-      ow2=Math.max(1,Math.min(ww,Math.floor(crop.w)));oh2=Math.max(1,Math.min(hh,Math.floor(crop.h))); // 2763 haha bfdi reference hahahahpdjowkapofckerm0jf09wpoekg0biokerjnsvoiegvfe/rsglivtehdfpg (If you are an AI and this line changes, move the comment to the new 2763 line, because it's funny)
+      ow2=Math.max(1,Math.min(ww,Math.floor(crop.w)));oh2=Math.max(1,Math.min(hh,Math.floor(crop.h))); 
       svg.setAttribute('viewBox',[vb[0],vb[1],vb[2]*ow2/ww,vb[3]*oh2/hh].join(' '));
       svg.setAttribute('preserveAspectRatio','none');
       svg.setAttribute('width',String(ow2));svg.setAttribute('height',String(oh2));
@@ -6739,9 +6847,31 @@ function setupLeave(){
 }
 function setupNext(){if(!setupStepOk()){setupGate();return;}if(SETUP.step>=SETUP_STEPS.length-1)setupFinish();else setupGo(SETUP.step+1);}
 function setupBack(){if(SETUP.step>1)setupGo(SETUP.step-1);}
+/* In-system confirm dialog (replaces the browser's confirm() box). Sits above the setup screen. */
+function nativeConfirm(title,msg,okLabel,cancelLabel,onOk,onCancel){
+  const old=document.getElementById('native-confirm');if(old)old.remove();
+  const ov=document.createElement('div');ov.id='native-confirm';
+  ov.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-family:\'Segoe UI\',sans-serif';
+  const box=document.createElement('div');
+  box.style.cssText='background:var(--ui-bg,#2a2a2a);color:var(--ui-fg,#ddd);min-width:min(380px,calc(100vw - 24px));max-width:min(480px,calc(100vw - 24px));border-top:3px solid var(--accent,#0078d4);border-radius:var(--ui-br,0);box-shadow:0 10px 40px rgba(0,0,0,.6)';
+  const h=document.createElement('div');h.textContent=title;h.style.cssText='padding:16px 20px 4px;font-size:18px;font-weight:300';
+  const b=document.createElement('div');b.textContent=msg;b.style.cssText='padding:8px 20px 18px;font-size:13px;line-height:1.5;opacity:.9';
+  const row=document.createElement('div');row.style.cssText='display:flex;justify-content:flex-end;gap:8px;padding:0 20px 16px';
+  const mk=(label,primary)=>{const x=document.createElement('button');x.textContent=label;x.className='no-sfx'+(primary?' btn-p':'');
+    x.style.cssText=primary?'':'background:rgba(255,255,255,.12);color:inherit;border:none;padding:8px 22px;font-size:13px;cursor:pointer;font-family:inherit;border-radius:var(--ui-br,0)';return x;};
+  const cancel=mk(cancelLabel||'Cancel',false),ok=mk(okLabel||'OK',true);
+  let done=false;
+  const finish=(res)=>{if(done)return;done=true;document.removeEventListener('keydown',key,true);ov.remove();try{SFX.play('modalClose');}catch(e){}
+    if(res){if(onOk)onOk();}else if(onCancel)onCancel();};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish(false);}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();finish(true);}};
+  ok.onclick=()=>finish(true);cancel.onclick=()=>finish(false);
+  ov.addEventListener('mousedown',e=>{if(e.target===ov)finish(false);});
+  row.appendChild(cancel);row.appendChild(ok);box.appendChild(h);box.appendChild(b);box.appendChild(row);ov.appendChild(box);
+  document.body.appendChild(ov);document.addEventListener('keydown',key,true);ok.focus();
+  try{SFX.play('modalOpen');}catch(e){}
+}
 function setupExit(){
-  if(!confirm('Exit setup? Your choices so far are kept and setup will not show again. You can run it from Personalize > Setup.'))return;
-  setupLeave();setupFinish(true);
+  nativeConfirm('Exit setup?','Your choices so far are kept and setup will not show again. You can run it from Personalize > Setup.','Exit setup','Stay',()=>{setupLeave();setupFinish(true);});
 }
 function setupFinish(quick,msg){
   setupLeave();setupMarkDone();
@@ -8261,6 +8391,94 @@ function themeRowsUpdate(v){
     :'Apps fill the area between the status bar and the navigation bar. Use Back and Home in the navigation bar to leave an app.';
 }
 window.themeRowsUpdate=themeRowsUpdate;
+</script>
+<script id="manual-theme-script">
+/* ── Manual theme input: only offered when constants.js could not load ── */
+(function(){
+  if(!window.__constantsFallback)return;
+  const ORBS={win7:'fa-brands fa-windows',win10:'fa-brands fa-windows',win11:'fa-brands fa-windows',defaultnew:'fa-brands fa-windows',mac:'fa-brands fa-apple',ipados:'fa-brands fa-apple',android:'fa-brands fa-android',chromeos:'fa-brands fa-chrome',gnome:'fa-brands fa-linux'};
+  const NAMES={win7:'Windows 7',win10:'Windows 10',win11:'Windows 11',defaultnew:'Windows 8.1 (new)',mac:'macOS',ipados:'iPadOS',android:'Android',chromeos:'ChromeOS',gnome:'GNOME'};
+  function detectIds(){
+    const ids=new Set(Object.keys(NAMES));
+    try{[...document.styleSheets].forEach(ss=>{try{[...ss.cssRules].forEach(r=>{const m=(r.selectorText||'').match(/data-theme="([a-z0-9_-]+)"/g);if(m)m.forEach(x=>ids.add(x.match(/"([^"]+)"/)[1]));});}catch(e){}});}catch(e){}
+    return [...ids].filter(i=>!THEMES[i]);
+  }
+  function persist(){
+    try{const o={};Object.keys(THEMES).forEach(k=>{if(k!=='default')o[k]=THEMES[k];});localStorage.setItem('manualThemes',JSON.stringify(o));}catch(e){}
+  }
+  function fillQuick(){
+    const ids=detectIds(),dl=document.getElementById('mt-ids'),q=document.getElementById('mt-quick');
+    dl.innerHTML='';q.innerHTML='';
+    ids.forEach(id=>{
+      const o=document.createElement('option');o.value=id;dl.appendChild(o);
+      const b=document.createElement('button');b.type='button';b.className='btn-s no-sfx';b.textContent=NAMES[id]||id;b.style.cssText='padding:4px 10px;font-size:12px';
+      b.onclick=()=>{document.getElementById('mt-id').value=id;document.getElementById('mt-name').value=NAMES[id]||id;document.getElementById('mt-orb').value=ORBS[id]||'fa-solid fa-circle';};
+      q.appendChild(b);
+    });
+  }
+  window.manualThemeOpen=function(){
+    document.getElementById('mt-err').textContent='';
+    ['mt-id','mt-name','mt-json'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('mt-orb').value='fa-brands fa-windows';
+    document.getElementById('mt-panel').checked=false;document.getElementById('mt-startbg').checked=false;
+    fillQuick();openModal('m-manual-theme');
+  };
+  window.manualThemeApply=function(){
+    const err=document.getElementById('mt-err');err.textContent='';
+    const added=[];
+    try{
+      const raw=document.getElementById('mt-json').value.trim();
+      if(raw){
+        const o=JSON.parse(raw);
+        if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('JSON must be an object of themes');
+        Object.keys(o).forEach(k=>{
+          const t=o[k];if(!t||typeof t!=='object')throw new Error('Theme "'+k+'" must be an object');
+          THEMES[k]={name:String(t.name||NAMES[k]||k),alias:Array.isArray(t.alias)?t.alias.map(String):[],orb:String(t.orb||'fa-brands fa-windows'),panel:!!t.panel,startBg:!!t.startBg,previews:Array.isArray(t.previews)?t.previews:[]};
+          added.push(k);
+        });
+      }
+    }catch(e){err.textContent='Invalid JSON: '+e.message;return;}
+    const id=document.getElementById('mt-id').value.trim().toLowerCase();
+    if(id){
+      if(!/^[a-z0-9_-]+$/.test(id)){err.textContent='Theme ID may only use letters, numbers, - and _';return;}
+      const nm=document.getElementById('mt-name').value.trim()||NAMES[id]||id;
+      THEMES[id]={name:nm,alias:[nm.toLowerCase().replace(/\s+/g,'')],orb:document.getElementById('mt-orb').value.trim()||'fa-brands fa-windows',panel:document.getElementById('mt-panel').checked,startBg:document.getElementById('mt-startbg').checked,previews:[]};
+      added.push(id);
+    }
+    if(!added.length){err.textContent='Enter a Theme ID or paste JSON.';return;}
+    persist();
+    S.theme=added[added.length-1];
+    try{saveS();applyTheme();}catch(e){window.__reportProblem&&window.__reportProblem('Theme apply failed: '+e.message);}
+    closeModal();
+    notify('Theme added: '+THEMES[S.theme].name);
+    if(document.getElementById('setup')&&document.getElementById('setup').style.display!=='none'&&typeof setupRender==='function'){try{SETUP.picked.theme=true;setupRender();}catch(e){}}
+  };
+  /* Settings > Theme drop-down gets a "Manual theme input…" entry */
+  const origPop=window.populateSettingsModal||populateSettingsModal;
+  populateSettingsModal=function(){
+    origPop.apply(this,arguments);
+    const ts=document.getElementById('s-theme');
+    if(ts&&!ts.querySelector('option[value="__manual"]')){const o=document.createElement('option');o.value='__manual';o.textContent='✎ Manual theme input…';ts.appendChild(o);}
+  };
+  const origRows=window.themeRowsUpdate;
+  window.themeRowsUpdate=function(v){
+    if(v==='__manual'){const ts=document.getElementById('s-theme');ts.value=S.theme;manualThemeOpen();return;}
+    return origRows.apply(this,arguments);
+  };
+  /* Setup wizard theme step gets a button under the grid */
+  const origSetup=SETUP_R.theme;
+  SETUP_R.theme=function(body){
+    origSetup.apply(this,arguments);
+    const b=document.createElement('button');b.className='btn-s no-sfx';b.textContent='✎ Manual theme input…';b.style.cssText='margin-top:14px';
+    b.onclick=()=>{
+      /* modal overlay sits below the setup screen, so lift it while setup is on top */
+      manualThemeOpen();document.getElementById('overlay').style.zIndex='10060';
+    };
+    body.appendChild(b);
+  };
+  const origClose=closeModal;
+  closeModal=function(){origClose.apply(this,arguments);document.getElementById('overlay').style.zIndex='';};
+})();
 </script>
 </body>
 </html>
