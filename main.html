@@ -1164,7 +1164,11 @@ body[data-theme="mac"].mac-fs #dock-hot:hover+#taskbar,body[data-theme="mac"].ma
 #setup{position:fixed;inset:0;z-index:10003;display:none;background:#000;color:#fff;font-family:'Segoe UI',sans-serif;--sa:#0078d4;overflow:hidden}
 #setup.on{display:block}
 #setup input,#setup button,#setup select{font-family:inherit}
-#setup input[type=text],#setup input[type=url],#setup input[type=search]{user-select:text;-webkit-user-select:text}
+#setup input[type=text],#setup input[type=url],#setup input[type=search],#setup input[type=password]{user-select:text;-webkit-user-select:text}
+.sp-wrap{max-width:420px}
+.sp-msg{font-size:12px;min-height:16px;margin-top:10px;color:rgba(255,255,255,.55)}
+.sp-msg.bad{color:#ff8a8a}
+.sp-msg.ok{color:#8be28b}
 #setup-bg{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(16px) brightness(.5) saturate(1.1);opacity:0;transition:opacity 1.2s,background-image .6s}
 #setup.reveal #setup-bg{opacity:1}
 
@@ -4969,6 +4973,99 @@ async function runFastfetch(winId){
   out.appendChild(line);
   out.scrollTop=out.scrollHeight;
 }
+/* ── JS console (type "console" in the terminal) ── */
+const TERM_JS={};   // winId -> true while that terminal is in JS-shell mode
+function termJsInspect(v,depth,seen){
+  depth=depth||0;seen=seen||[];
+  const t=typeof v;
+  if(v===null)return 'null';
+  if(v===undefined)return 'undefined';
+  if(t==='string')return depth?JSON.stringify(v):v;
+  if(t==='function'){
+    const src=Function.prototype.toString.call(v);
+    return src.length>200?src.slice(0,200)+'…':src;
+  }
+  if(t==='symbol'||t==='bigint')return String(v)+(t==='bigint'?'n':'');
+  if(t!=='object')return String(v);
+  if(v instanceof Error)return (v.stack||String(v));
+  if(v instanceof Node)return '<'+(v.nodeName||'node').toLowerCase()+(v.id?'#'+v.id:'')+(v.className&&typeof v.className==='string'?'.'+v.className.trim().split(/\s+/).join('.'):'')+'>';
+  if(seen.indexOf(v)>=0)return '[Circular]';
+  if(depth>=3)return Array.isArray(v)?'[Array]':'[Object]';
+  seen=seen.concat([v]);
+  try{
+    if(Array.isArray(v)){
+      if(!v.length)return '[]';
+      const items=v.slice(0,100).map(x=>termJsInspect(x,depth+1,seen));
+      if(v.length>100)items.push('… '+(v.length-100)+' more items');
+      const one='['+items.join(', ')+']';
+      return one.length<=80&&one.indexOf('\n')<0?one:'[\n'+items.map(x=>'  '.repeat(depth+1)+x).join(',\n')+'\n'+'  '.repeat(depth)+']';
+    }
+    if(v instanceof Map)return 'Map('+v.size+') {'+[...v].slice(0,20).map(([k,x])=>termJsInspect(k,depth+1,seen)+' => '+termJsInspect(x,depth+1,seen)).join(', ')+'}';
+    if(v instanceof Set)return 'Set('+v.size+') {'+[...v].slice(0,20).map(x=>termJsInspect(x,depth+1,seen)).join(', ')+'}';
+    if(v instanceof Date)return v.toISOString();
+    if(v instanceof RegExp)return String(v);
+    if(typeof Promise!=='undefined'&&v instanceof Promise)return 'Promise {<pending>}';
+    const keys=Object.keys(v);
+    const ctor=v.constructor&&v.constructor.name&&v.constructor.name!=='Object'?v.constructor.name+' ':'';
+    if(!keys.length)return ctor+'{}';
+    const items=keys.slice(0,100).map(k=>{
+      let val;try{val=termJsInspect(v[k],depth+1,seen);}catch(e){val='[Getter threw]';}
+      return (/^[A-Za-z_$][\w$]*$/.test(k)?k:JSON.stringify(k))+': '+val;
+    });
+    if(keys.length>100)items.push('… '+(keys.length-100)+' more keys');
+    const one=ctor+'{ '+items.join(', ')+' }';
+    return one.length<=80&&one.indexOf('\n')<0?one:ctor+'{\n'+items.map(x=>'  '.repeat(depth+1)+x).join(',\n')+'\n'+'  '.repeat(depth)+'}';
+  }catch(e){return '[Object]';}
+}
+function termJsSetPrompt(winId,js){
+  const el=document.getElementById(winId);if(!el)return;
+  const pr=el.querySelector('.term-prompt');if(!pr)return;
+  pr.textContent=js?'js>':`${(S.username||'User').toLowerCase()}@localhost:~$`;
+}
+function termJsEnter(winId){
+  TERM_JS[winId]=true;
+  termJsSetPrompt(winId,true);
+  termPrint(winId,'JavaScript console  —  runs in the page, so you can call things like runSetupAgain() or inspect S.','term-line-ok');
+  termPrint(winId,'Type "exit" (or press Ctrl+D) to return to the shell, "clear" to clear the screen.','term-line-dim');
+}
+function termJsExit(winId){
+  delete TERM_JS[winId];
+  termJsSetPrompt(winId,false);
+  termPrint(winId,'left JS console','term-line-dim');
+}
+async function termJsEval(code,winId){
+  // let/const at the top level would vanish after eval returns, so make them persistent globals
+  let src=code.replace(/^\s*(let|const)\s+/,'var ');
+  // route console.* into this terminal while the command runs
+  const orig={};
+  const levels={log:null,info:'term-line-ok',debug:'term-line-dim',warn:'term-line-err',error:'term-line-err'};
+  Object.keys(levels).forEach(k=>{
+    orig[k]=console[k];
+    console[k]=function(...a){
+      try{orig[k].apply(console,a);}catch(e){}
+      termPrint(winId,a.map(x=>termJsInspect(x)).join(' '),levels[k]);
+    };
+  });
+  try{
+    let result;
+    try{
+      result=(0,eval)(src);
+    }catch(e){
+      if(e instanceof SyntaxError&&/\bawait\b/.test(src)){
+        // allow top-level await
+        try{result=(0,eval)('(async()=>{return ('+src.replace(/;\s*$/,'')+')})()');}
+        catch(e2){result=(0,eval)('(async()=>{'+src+'})()');}
+      }else throw e;
+    }
+    if(result&&typeof result.then==='function')result=await result;
+    if(!TERM_JS[winId]&&!document.getElementById(winId))return;
+    termPrint(winId,'← '+termJsInspect(result),result===undefined?'term-line-dim':'term-line-ok');
+  }catch(e){
+    termPrint(winId,(e&&e.name?e.name+': ':'Uncaught ')+(e&&e.message!==undefined?e.message:String(e)),'term-line-err');
+  }finally{
+    Object.keys(orig).forEach(k=>{console[k]=orig[k];});
+  }
+}
 function initTerminal(winId){
   const out=document.getElementById('term-out-'+winId);
   const inp=document.getElementById('term-in-'+winId);
@@ -4983,8 +5080,18 @@ function initTerminal(winId){
       const raw=inp.value;inp.value='';
       if(!raw.trim())return;
       hist.push(raw);histIdx=hist.length;
+      if(TERM_JS[winId]){
+        termPrint(winId,'js> '+raw,'term-line-in');
+        const t=raw.trim();
+        if(t==='exit'||t==='.exit'||t==='exit()'||t==='quit'){termJsExit(winId);return;}
+        if(t==='clear'||t==='cls'||t==='.clear'){out.innerHTML='';return;}
+        termJsEval(raw,winId);
+        return;
+      }
       termPrint(winId,`${(S.username||'User').toLowerCase()}@win81:~$ ${raw}`,'term-line-in');
       runTerminalCmd(raw.trim(),winId);
+    } else if(e.key==='d'&&e.ctrlKey&&TERM_JS[winId]&&!inp.value){
+      e.preventDefault();termJsExit(winId);
     } else if(e.key==='ArrowUp'){
       e.preventDefault();if(histIdx>0){histIdx--;inp.value=hist[histIdx]||'';}
     } else if(e.key==='ArrowDown'){
@@ -5016,6 +5123,7 @@ function runTerminalCmd(raw,winId){
         '  desktop              jump to the desktop',
         '  fastfetch            system / theme summary (alias: neofetch)',
         '  echo <text>          print text',
+        '  console              open a JavaScript shell (e.g. runSetupAgain())',
       ].join('\n'));
       break;
     case 'apps': case 'ls':
@@ -5069,6 +5177,7 @@ function runTerminalCmd(raw,winId){
     case 'shutdown': case 'poweroff': termPrint(winId,'shutting down…','term-line-ok'); shutDown(); break;
     case 'settings': case 'personalize': openModal('m-settings'); termPrint(winId,'opening Personalize…','term-line-ok'); break;
     case 'desktop': goDesktop(); termPrint(winId,'showing desktop','term-line-ok'); break;
+    case 'console': case 'js': case 'node': termJsEnter(winId); break;
     case 'fastfetch': case 'neofetch': case 'info': {
       runFastfetch(winId);
       break;
@@ -5223,6 +5332,7 @@ function minWin(id){
 function maxWin(id){const el=document.getElementById(id);if(!el)return;const fs=el.classList.toggle('win-fs');SFX.play(fs?'windowMaximize':'windowRestore');updateDockHide();if(!fs){const r=winRect(0);el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';}}
 function closeWin(id){
   const el=document.getElementById(id);if(!el)return;
+  delete TERM_JS[id];
   SFX.play('windowClose');el.classList.remove('win-settled');wobbleKill(el);el.classList.add('win-closing');updateDockHide();
   crashBodies=crashBodies.filter(b=>b.el!==el);
   setTimeout(()=>{el.remove();S.openWins=S.openWins.filter(w=>w.id!==id);renderTaskbar();if(BOOT.oneApp&&!S.openWins.length)shutDown();},160);
@@ -6467,6 +6577,7 @@ const SETUP_XWP_URL='./extrawp/index.html';   // the wizard reads  const WALLPAP
 const SETUP_STEPS=[
   {id:'start',  title:'Welcome'},
   {id:'owner',  title:'Who owns this device?',   side:'Owner',      sub:'Choose a name and a picture for your account.'},
+  {id:'password',title:'Protect your device',    side:'Password',   sub:'Set a password for the lock screen, or skip this step to leave it open. You can change it later in Personalize.'},
   {id:'perf',   title:'Improve performance?',    side:'Performance', sub:'Make everything start and run faster by stripping out content you do not need.'},
   {id:'wpsrc',  title:'Select wallpaper source', side:'Wallpaper source', sub:'Where should your wallpaper come from?'},
   {id:'wp',     title:'Select wallpaper',        side:'Wallpaper',  sub:'Any wallpaper with "crpl" in the name is great for Creative Placement, where you can creatively place your icons anywhere to add some coolness to the desktop.'},
@@ -6480,7 +6591,7 @@ const SETUP_STEPS=[
 const SETUP_GREETINGS=['Hello','Hola','Bonjour','こんにちは','Hallo','Ciao','안녕하세요'];
 const SETUP_RES=['640x360','800x600','1024x576','1024x768','1280x720','1366x768','1600x900','1920x1080','2560x1440','3840x2160'];
 const SETUP_SCALES=[100,110,125,150,175,200];
-const SETUP={step:0,src:'wp',running:false,xwp:null,xwpLoading:false,xwpErr:'',grp:'All',q:'',alsoStart:false,resMode:'res',appQ:'',timers:[],revealed:false,_vpOnResize:false,picked:{}};
+const SETUP={step:0,src:'wp',running:false,xwp:null,xwpLoading:false,xwpErr:'',grp:'All',q:'',alsoStart:false,resMode:'res',appQ:'',timers:[],revealed:false,_vpOnResize:false,picked:{},pwHash:'',pwTyped:false};
 const sGet=id=>document.getElementById(id);
 function sEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function setupIsDone(){try{return localStorage.getItem(SETUP_KEY)==='1';}catch(e){return true;}}
@@ -6496,7 +6607,7 @@ function maybeStartSetup(){
 }
 function runSetupAgain(){SETUP.running=false;startSetup();}
 function startSetup(){
-  SETUP.running=true;SETUP.step=0;SETUP.revealed=false;SETUP.timers.forEach(clearTimeout);SETUP.timers=[];SETUP.picked={};
+  SETUP.running=true;SETUP.step=0;SETUP.revealed=false;SETUP.timers.forEach(clearTimeout);SETUP.timers=[];SETUP.picked={};SETUP.pwHash='';SETUP.pwTyped=false;
   const root=sGet('setup');
   root.className='on welcome';root.style.display='';
   sGet('setup-done').style.removeProperty('display');
@@ -6578,6 +6689,11 @@ const SETUP_REQUIRED=['owner','perf','wpsrc','wp','theme','accent'];
 const SETUP_PICK_SEL={perf:'.s-choice',wpsrc:'.s-choice',wp:'.swp',theme:'.sth',accent:'.sac,.sac-custom,.spat,.cur-opt'};
 function setupStepOk(){
   const id=SETUP_STEPS[SETUP.step].id;
+  if(id==='password'){
+    const a=sGet('sp-pw'),b=sGet('sp-pw2');
+    if(!a||!b||(!a.value&&!b.value))return true;   // blank = skip
+    return a.value===b.value&&!!SETUP.pwHash;
+  }
   if(!SETUP_REQUIRED.includes(id))return true;
   if(id==='owner'){const n=sGet('so-name');return !!((n&&n.value.trim())||S.profilePic);}
   if(id==='wp'&&SETUP.src==='xwp'&&SETUP.xwpErr)return true;   // extra wallpapers failed to load: don't trap the person here
@@ -6588,7 +6704,7 @@ function setupGate(){
   const ok=setupStepOk();
   b.disabled=!ok;
   b.title=ok?'':'Choose an option to continue';
-  const h=sGet('setup-gate-hint');if(h)h.style.visibility=ok?'hidden':'visible';
+  const h=sGet('setup-gate-hint');if(h){h.textContent=SETUP_STEPS[SETUP.step].id==='password'?'Passwords must match, or leave both blank':'Choose an option to continue';h.style.visibility=ok?'hidden':'visible';}
 }
 function setupPick(id){SETUP.picked[id]=true;setupGate();}
 function setupWatchPicks(body,id){
@@ -6619,6 +6735,7 @@ function setupGo(n){
 function setupLeave(){
   const id=SETUP_STEPS[SETUP.step].id;
   if(id==='owner'){const n=sGet('so-name');if(n)S.username=n.value.trim()||'User';}
+  if(id==='password'&&SETUP.pwHash)S.lockHash=SETUP.pwHash;
 }
 function setupNext(){if(!setupStepOk()){setupGate();return;}if(SETUP.step>=SETUP_STEPS.length-1)setupFinish();else setupGo(SETUP.step+1);}
 function setupBack(){if(SETUP.step>1)setupGo(SETUP.step-1);}
@@ -6698,6 +6815,35 @@ SETUP_R.owner=function(body){
   form.appendChild(url);
   wrap.appendChild(pic);wrap.appendChild(form);body.appendChild(wrap);
   setTimeout(()=>{try{nm.focus();}catch(e){}},400);
+};
+
+/* 1a: Password (optional) */
+SETUP_R.password=function(body){
+  const wrap=sEl('div','sp-wrap');
+  const mk=(id,label,ph)=>{
+    wrap.appendChild(sEl('label','s-lbl',label));
+    const i=sEl('input','sinp');i.id=id;i.type='password';i.placeholder=ph;i.autocomplete='new-password';i.spellcheck=false;i.maxLength=128;
+    wrap.appendChild(i);return i;
+  };
+  const a=mk('sp-pw','Password','Enter a password'),b=mk('sp-pw2','Confirm password','Enter it again');
+  const msg=sEl('div','sp-msg');msg.id='sp-msg';
+  wrap.appendChild(msg);
+  if(S.lockHash&&!SETUP.pwHash)wrap.appendChild(sEl('div','s-note','A password is already set. Leave these blank to keep it, or enter a new one to change it.'));
+  else wrap.appendChild(sEl('div','s-note','Stored as a hash in this browser only. If you forget it you can reset by clearing site data.'));
+  let tok=0;
+  const check=async()=>{
+    const my=++tok,x=a.value,y=b.value;
+    SETUP.pwHash='';
+    if(!x&&!y){msg.textContent='';msg.className='sp-msg';setupGate();return;}
+    if(x!==y){msg.textContent=y?'The passwords do not match.':'Confirm your password.';msg.className='sp-msg'+(y?' bad':'');setupGate();return;}
+    const h=await padHash(x);
+    if(my!==tok)return;
+    SETUP.pwHash=h;msg.textContent='Passwords match.';msg.className='sp-msg ok';setupGate();
+  };
+  a.oninput=check;b.oninput=check;
+  [a,b].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'&&setupStepOk())setupNext();}));
+  body.appendChild(wrap);
+  setTimeout(()=>{try{a.focus();}catch(e){}},400);
 };
 
 /* 1b: Performance */
