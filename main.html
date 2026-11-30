@@ -2537,6 +2537,10 @@ body.ip-fab-on #ip-fab{display:block}
         <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
         <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
       </div>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
+      </label>
+      <div class="wp-hint">Plays an extremely quiet, inaudible sound in the background so slower computers don't put the audio device to sleep and clip the start of sounds. Takes effect when you press Apply.</div>
       <span class="f-label">Panel size — taskbar / shelf / dock height (px, 0 = theme default)</span>
       <input class="f-inp" type="number" id="s-panel-size" placeholder="theme default" min="0" max="200" style="width:120px">
       <span class="f-label">Menu panel width (px, 0 = theme default)</span>
@@ -3189,6 +3193,52 @@ const SFX={
 };
 SFX.load();
 window.SFX=SFX;
+/* Keep-audio-awake: loops a near-inaudible noise bed so the OS/driver never suspends the audio device (stops sounds getting clipped on weak PCs) */
+const KEEPALIVE={
+  on:false,ctx:null,src:null,_armed:false,
+  load(){try{KEEPALIVE.on=localStorage.getItem('mpc_keepalive')==='1';}catch(e){}},
+  save(){try{localStorage.setItem('mpc_keepalive',KEEPALIVE.on?'1':'0');}catch(e){}},
+  set(v){KEEPALIVE.on=!!v;KEEPALIVE.save();KEEPALIVE.sync();},
+  _start(){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    try{
+      if(!KEEPALIVE.ctx)KEEPALIVE.ctx=new AC();
+      const ctx=KEEPALIVE.ctx;
+      if(!KEEPALIVE.src){
+        const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+        for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*0.002;   // about -54 dB peak: inaudible, but not digital silence
+        const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+        const g=ctx.createGain();g.gain.value=0.5;
+        src.connect(g);g.connect(ctx.destination);src.start();
+        KEEPALIVE.src=src;
+        ctx.onstatechange=()=>{if(KEEPALIVE.on&&ctx.state==='suspended')KEEPALIVE._arm();};
+      }
+      if(ctx.state==='suspended')ctx.resume().catch(()=>KEEPALIVE._arm());
+    }catch(e){}
+  },
+  _stop(){
+    try{if(KEEPALIVE.src){KEEPALIVE.src.stop();KEEPALIVE.src.disconnect();}}catch(e){}
+    KEEPALIVE.src=null;
+    try{if(KEEPALIVE.ctx){KEEPALIVE.ctx.onstatechange=null;KEEPALIVE.ctx.close();}}catch(e){}
+    KEEPALIVE.ctx=null;
+  },
+  // browsers block audio until the first click/key press, so wait for one if needed
+  _arm(){
+    if(KEEPALIVE._armed)return;KEEPALIVE._armed=true;
+    const go=()=>{
+      document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);
+      KEEPALIVE._armed=false;if(KEEPALIVE.on)KEEPALIVE._start();
+    };
+    document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true);
+  },
+  sync(){
+    if(KEEPALIVE.on){KEEPALIVE._start();if(!KEEPALIVE.ctx||KEEPALIVE.ctx.state!=='running')KEEPALIVE._arm();}
+    else KEEPALIVE._stop();
+  },
+};
+KEEPALIVE.load();KEEPALIVE.sync();
+window.KEEPALIVE=KEEPALIVE;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&KEEPALIVE.on&&KEEPALIVE.ctx&&KEEPALIVE.ctx.state!=='running')KEEPALIVE.ctx.resume().catch(()=>{});});
 // generic UI click sound (windows have their own sounds, so their buttons are skipped)
 (function(){
   const CLICKABLE='button,[onclick],.tile,.desktop-icon,.tb-btn,.app-entry,.dn-row,.popt,#ctx>div,#start-orb,select,input[type=checkbox]';
@@ -5864,6 +5914,7 @@ function populateSettingsModal(){
   document.getElementById('s-wobble-val').textContent=S.wobbleAmt??40;
   document.getElementById('wobble-amt-row').style.opacity=S.wobbly?'1':'.4';
   document.getElementById('s-sound').checked=!SFX.muted;
+  document.getElementById('s-keepalive').checked=!!KEEPALIVE.on;
   document.getElementById('s-sound-vol').value=Math.round(SFX.vol*100);
   document.getElementById('s-sound-val').textContent=Math.round(SFX.vol*100);
   document.getElementById('sound-vol-row').style.opacity=SFX.muted?'.4':'1';
@@ -5922,6 +5973,7 @@ function saveSettings(){
   S.wobbly=document.getElementById('s-wobbly').checked;
   S.wobbleAmt=parseInt(document.getElementById('s-wobble-amt').value)||0;
   S.wobbleMode=document.getElementById('s-wobble-mode').value||'compiz';
+  KEEPALIVE.set(document.getElementById('s-keepalive').checked);
   SFX.set({muted:!document.getElementById('s-sound').checked,vol:(parseInt(document.getElementById('s-sound-vol').value)||0)/100});
   if(!S.wobbly)document.querySelectorAll('.app-win.wobbling').forEach(w=>w.classList.remove('wobbling'));
   {const ps=parseInt(document.getElementById('s-panel-size').value||'');S.panelSize=isNaN(ps)||ps<0?0:ps;}
