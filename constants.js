@@ -966,11 +966,20 @@ const DEFAULT_APPS = [
   },
   {
     id: 'app-pb2d',
-    name: 'PhysicsBox2D',
+    name: 'PhysBox2D',
     url: './pb2d/index.html',
     icon: 'gear',
     cat: 'Games',
     iconUrl: '',
+    resolution: 100
+  },
+  {
+    id: 'app-x3m',
+    name: 'Moto X3M',
+    url: './dm/index.html/class/moto-x3m',
+    icon: 'gear',
+    cat: 'Games',
+    iconUrl: 'https://duckmath.com/lessons/motox3m.webp',
     resolution: 100
   },
 ];

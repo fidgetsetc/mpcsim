@@ -163,6 +163,24 @@ body.win-interacting .win-frame{pointer-events:none}
 #ctx .sep:hover{background:#303030}
 
 /* ── Modal Overlay ── */
+
+/* ── Android-style option picker (replaces the browser dropdowns in Settings) ── */
+select.pk-hidden{display:none!important}
+.pk-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;cursor:pointer}
+.pk-btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-btn::after{content:'';flex:none;border:5px solid transparent;border-top-color:currentColor;border-bottom-width:0;opacity:.7}
+.pk-overlay{position:fixed;inset:0;z-index:2600;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;user-select:none}
+.pk-dlg{width:min(340px,calc(100vw - 32px));max-height:min(540px,calc(100vh - 48px));display:flex;flex-direction:column;background:var(--ui-bg,#2a2a2a);color:var(--ui-fg,#eee);border-radius:max(var(--ui-r,0px),2px);border:var(--ui-border,none);box-shadow:0 14px 48px rgba(0,0,0,.6);overflow:hidden;font-family:inherit}
+.pk-title{padding:20px 24px 14px;font-size:20px;font-weight:500;flex:none}
+.pk-list{overflow-y:auto;flex:1;min-height:0;border-top:1px solid var(--ui-hbd,#444);border-bottom:1px solid var(--ui-hbd,#444);padding:4px 0}
+.pk-item{display:flex;align-items:center;gap:20px;padding:0 24px;min-height:48px;cursor:pointer;font-size:16px}
+.pk-item:hover{background:var(--ui-hov,#333)}
+.pk-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--ui-sub,#aaa);position:relative;box-sizing:border-box}
+.pk-item.sel .pk-radio{border-color:var(--accent,#0078d4)}
+.pk-item.sel .pk-radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent,#0078d4)}
+.pk-foot{display:flex;justify-content:flex-end;gap:4px;padding:8px;flex:none}
+.pk-foot button{background:none;border:0;color:var(--accent,#0078d4);font:inherit;font-size:14px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:10px 14px;cursor:pointer;border-radius:2px}
+.pk-foot button:hover{background:var(--ui-hov,#333)}
 #overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
 #overlay.on{display:flex}
 .modal{background:#2a2a2a;min-width:min(420px,calc(var(--vw,100vw) - 24px));max-width:min(640px,calc(var(--vw,100vw) - 24px));max-height:calc(var(--vh,100vh)*.9);display:flex;flex-direction:column;border-top:3px solid var(--accent,#0078d4)}
@@ -2446,6 +2464,12 @@ body.ip-fab-on #ip-fab{display:block}
       <span class="f-label">Theme</span>
       <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
       <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
+      <span class="f-label">Mix theme parts</span>
+      <div class="wp-hint">Keep the theme above for the taskbar, Start menu and layout, but borrow the look of individual parts from other themes.</div>
+      <span class="f-label">Windows (title bars, borders, buttons)</span>
+      <select class="f-sel" id="s-mix-win"></select>
+      <span class="f-label">Dialogs, menus &amp; notifications</span>
+      <select class="f-sel" id="s-mix-ui"></select>
       <div id="gnome-dock-row" style="display:none">
         <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
           <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
@@ -2537,6 +2561,12 @@ body.ip-fab-on #ip-fab{display:block}
         <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
         <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
       </div>
+      <span class="f-label">Notification sound</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="f-sel no-sfx" id="s-notify-sound" style="flex:1" data-pick-preview="notifyPreview"></select>
+        <button type="button" class="btn-s no-sfx" onclick="notifyPreview(document.getElementById('s-notify-sound').value)">Play</button>
+      </div>
+      <div class="wp-hint">Sound used when a notification appears. Palladium def is the default. Files are read from ./sounds/notify/.</div>
       <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
         <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
       </label>
@@ -3029,7 +3059,7 @@ let S = {
   accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false, maxApps:false, ipWidgets:true, ipFab:null,
   pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnew', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
   titlebarHeight:32, panelSize:0, cursor:'default', cursorHue:0, cursorSize:32,
-  menuW:0, menuH:0, colorMode:'dark',
+  menuW:0, menuH:0, colorMode:'dark', mix:{}, notifySound:'',
   apps: JSON.parse(JSON.stringify(DEFAULT_APPS)),
   tiles: JSON.parse(JSON.stringify(DEFAULT_TILES)),
   dicons: JSON.parse(JSON.stringify(DEFAULT_DICONS)),
@@ -3191,6 +3221,18 @@ const SFX={
   stop(name){const s=SFX._live[name];if(!s)return;s.forEach(a=>{try{a.pause();}catch(e){}});s.clear();},
   stopAll(){Object.keys(SFX._live).forEach(SFX.stop);},
 };
+/* ── Notification sound: pick one of the built-in files in ./sounds/notify/ ('' = the default, Palladium_def) ── */
+const NOTIFY_DIR='./sounds/notify/',NOTIFY_DEFAULT='Palladium_def';
+const NOTIFY_SOUNDS=['Accent','Acrux','Aidos','Altair','ANDROMEDA','Argon','Beacon','BeatPlucker','Beryllium','BirdNoloop','Bokeh','Bollywood','Capella','Castor','Ceres','Climb','cm9CyanMail','cm9CyanMessage','cm9CyanPing','cm11CyanDoink','cm11CyanMail','cm11CyanMessage','Cobalt','Coda','Critical','Deneb','Doink','Doodle','Down','Echo','Emerald','Fleuron','Fomalhaut','Gravity','IM_Me','InsertCoin','Iridium','Kratos','Naughty','NoiseyOne','Nomos','Nudge','OrganDub','Palladium_def','Palladium_ext','Phoenix','PixieDust','Pizzicato','Plastic_Pipe','Pollux','Pong','Proxima','Radon','Rang','Reflection','Rhea','Ring_old-def','Rubidium','Shimmer','ShortCircuit','Stone','Swift','Tap','Terminated','TerribleTwos','ThrillerThree','Twelve','Up','Verso','Voila','Volt','Xenon'];
+function notifySoundUrl(n){return NOTIFY_DIR+encodeURIComponent(n&&NOTIFY_SOUNDS.includes(n)?n:NOTIFY_DEFAULT)+'.ogg';}
+function applyNotifySound(){
+  const u=notifySoundUrl(S.notifySound);
+  if(SOUND_FILES.notify===u)return;
+  SOUND_FILES.notify=u;delete SFX._base.notify;delete SFX._bad.notify;SFX._get('notify');
+}
+function notifyPreview(n){
+  try{const a=new Audio(PRELOAD.url(notifySoundUrl(n)));a.volume=Math.max(0,Math.min(1,SFX.vol*(SOUND_VOL.notify!==undefined?SOUND_VOL.notify:1)));const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
 SFX.load();
 window.SFX=SFX;
 /* Keep-audio-awake: loops a near-inaudible noise bed so the OS/driver never suspends the audio device (stops sounds getting clipped on weak PCs) */
@@ -3562,7 +3604,7 @@ function loadS(){
   try{
     const d=localStorage.getItem('win81');
     if(d){const p=JSON.parse(d);
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab','mix','notifySound'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
       if(p.tiles&&p.tiles.length)S.tiles=p.tiles;
       if(p.dicons&&p.dicons.length)S.dicons=p.dicons;
       if(p.groups&&p.groups.length)S.groups=p.groups;
@@ -3664,6 +3706,96 @@ function mbApple(e){
     {label:'Power…',ico:'fa-solid fa-power-off',fn:powerFromCtx},
   ]);
 }
+/* ══════════════════════════════════
+   MIX THEME PARTS
+   Lets "Windows" and "Dialogs, menus & notifications" borrow the look of another theme while the
+   chosen theme keeps its taskbar, Start menu and layout. Every theme rule is keyed on
+   body[data-theme="x"], so on first use we walk the stylesheets once and, for each rule that styles
+   one of those parts, (a) make the original apply only when that part is not mixed and
+   (b) add a copy keyed on body[data-mix-win="x"] / body[data-mix-ui="x"] right next to it.
+══════════════════════════════════ */
+var MIX_PARTS={
+  win:{label:'Windows',re:/(^|[\s>+~)])(\.app-win|\.win-tb|\.win-title|\.win-ctrl|\.win-ico-wrap|\.win-frame-wrap|\.term-body|\.tm-body)(?![\w-])/},
+  ui:{label:'Dialogs, menus & notifications',re:/(^|[\s>+~)])(\.modal[\w-]*|\.f-inp|\.f-sel|\.f-label|\.btn-[ps]|\.popt|\.icon-picker|\.ip-opt|\.wp-none|#ctx|\.notif)(?![\w-])/}
+};
+var MIX_LAYOUT_VAR=/^--(off|fs|tc|tile|st|mn|ap|tb|font|lp|vw|vh|panel)(-|$)/;
+var MIX_THEME_ATTR=/\[data-theme="([a-z0-9_-]+)"\]/;
+var MIX={built:false,has:{win:{},ui:{}},
+  split:function(sel){var out=[],d=0,q=null,cur='';
+    for(var i=0;i<sel.length;i++){var ch=sel[i];
+      if(q){cur+=ch;if(ch===q)q=null;continue;}
+      if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue;}
+      if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;
+      if(ch===','&&d===0){out.push(cur.trim());cur='';}else cur+=ch;}
+    if(cur.trim())out.push(cur.trim());return out;},
+  classify:function(sel){
+    var m=MIX_THEME_ATTR.exec(sel);if(!m)return null;
+    if(sel.indexOf('[data-theme="',m.index+m[0].length)>=0)return null;
+    var rest=sel.slice(m.index+m[0].length);
+    var tail=rest.replace(/^(\[[^\]]*\]|\.[\w-]+|:not\([^)]*\))*/,'');
+    if(!tail.trim())return{kind:'vars',theme:m[1],m:m};
+    for(var p in MIX_PARTS)if(MIX_PARTS[p].re.test(rest))return{kind:'el',part:p,theme:m[1],m:m};
+    return null;},
+  rewrite:function(sel,c,attrFn){var a=sel.slice(0,c.m.index),b=sel.slice(c.m.index+c.m[0].length);return a+attrFn(c.theme)+b;},
+  walk:function(container){
+    var list=container.cssRules;
+    for(var i=list.length-1;i>=0;i--){var r=list[i];
+      if(r.selectorText!==undefined){if(!(r.cssRules&&r.cssRules.length))MIX.rule(i,r);}
+      else if((window.CSSMediaRule&&r instanceof CSSMediaRule)||(window.CSSSupportsRule&&r instanceof CSSSupportsRule))MIX.walk(r);}
+  },
+  rule:function(i,r){
+    var sels=MIX.split(r.selectorText),cls=sels.map(MIX.classify),k;
+    if(!cls.some(Boolean))return;
+    var allVars=cls.every(function(c){return c&&c.kind==='vars';});
+    try{
+      if(allVars){
+        var ui=[],win=[];
+        for(k=0;k<r.style.length;k++){var n=r.style[k];if(n.indexOf('--')!==0)continue;
+          var item=n+':'+r.style.getPropertyValue(n)+(r.style.getPropertyPriority(n)?' !important':'')+';';
+          if(/^--(ui|ctx|nt)-/.test(n))ui.push([n,item]);else if(!MIX_LAYOUT_VAR.test(n))win.push(item);}
+        var add=[];
+        if(ui.length){
+          var body=ui.map(function(x){return x[1];}).join('');
+          add.push(sels.map(function(s,j){return MIX.rewrite(s,cls[j],function(th){return'[data-mix-ui="'+th+'"]';});}).join(',')+'{'+body+'}');
+          cls.forEach(function(c){MIX.has.ui[c.theme]=1;});
+          ui.forEach(function(x){r.style.removeProperty(x[0]);});
+          add.unshift(sels.map(function(s,j){return MIX.rewrite(s,cls[j],function(th){return'[data-theme="'+th+'"]:not([data-mix-ui])';});}).join(',')+'{'+body+'}');
+        }
+        if(win.length){
+          add.push(sels.map(function(s,j){return MIX.rewrite(s,cls[j],function(th){return'[data-mix-win="'+th+'"]';});}).join(',')+'{'+win.join('')+'}');
+          cls.forEach(function(c){MIX.has.win[c.theme]=1;});
+        }
+        add.reverse().forEach(function(txt){try{(r.parentRule||r.parentStyleSheet).insertRule(txt,i+1);}catch(e){}});
+        return;
+      }
+      var clones={win:[],ui:[]},changed=false;
+      var out=sels.map(function(s,j){var c=cls[j];if(!c||c.kind!=='el')return s;
+        changed=true;MIX.has[c.part][c.theme]=1;
+        clones[c.part].push(MIX.rewrite(s,c,function(th){return'[data-mix-'+c.part+'="'+th+'"]';}));
+        return MIX.rewrite(s,c,function(th){return'[data-theme="'+th+'"]:not([data-mix-'+c.part+'])';});});
+      if(!changed)return;
+      var css=r.style.cssText,par=r.parentRule||r.parentStyleSheet;
+      r.selectorText=out.join(',');
+      ['ui','win'].forEach(function(p){if(clones[p].length)try{par.insertRule(clones[p].join(',')+'{'+css+'}',i+1);}catch(e){}});
+    }catch(e){console.warn('mix theme: skipped a rule',e);}
+  },
+  ensure:function(){
+    if(MIX.built)return;MIX.built=true;
+    for(var s=0;s<document.styleSheets.length;s++){var sh=document.styleSheets[s],rules;
+      try{rules=sh.cssRules;}catch(e){continue;}
+      if(!rules)continue;MIX.walk(sh);}
+  },
+  /* theme ids that can lend this part */
+  sources:function(part){MIX.ensure();return Object.keys(THEMES).filter(function(k){return MIX.has[part][k];});}
+};
+function applyThemeMix(th){
+  var mx=(S.mix&&typeof S.mix==='object')?S.mix:{},b=document.body;
+  var want=function(p){var v=mx[p];return v&&v!==th&&THEMES[v]?v:'';};
+  if(want('win')||want('ui'))MIX.ensure();
+  [['win','mixWin'],['ui','mixUi']].forEach(function(x){
+    var v=want(x[0]);
+    if(v&&MIX.has[x[0]][v])b.dataset[x[1]]=v;else delete b.dataset[x[1]];});
+}
 let _lastTheme;
 function applyThemeLook(){
   if(!THEMES[S.theme])S.theme='default';
@@ -3671,6 +3803,7 @@ function applyThemeLook(){
   const themeChanged=_lastTheme!==undefined&&_lastTheme!==th;
   _lastTheme=th;
   document.body.dataset.theme=th;
+  applyThemeMix(th);
   document.body.classList.toggle('menu-panel',!!cfg.panel);
   document.body.classList.toggle('gnome-dock-on',th==='gnome'&&!!S.gnomeDock);
   document.body.classList.toggle('app-max',!!S.maxApps&&(th==='android'||th==='ipados'));
@@ -3714,6 +3847,7 @@ function applyPanelSize(){
   else{b.style.setProperty('--off-bot',h+'px');b.style.setProperty('--fs-bot',h+'px');}
 }
 function applyTheme(){
+  try{applyNotifySound();}catch(e){}
   applyThemeLook();
   document.body.classList.toggle('lite',!!S.lite);
   document.documentElement.style.setProperty('--accent',S.accent);
@@ -5783,7 +5917,7 @@ function performReset(){
     S.wobbly=false;
     S.wobbleAmt=40;
     S.wobbleMode='compiz';
-    S.theme='defaultnew';
+    S.theme='defaultnew';S.mix={};S.notifySound='';
     S.clock24=false;
     S.viewport='auto';
     S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
@@ -5797,7 +5931,7 @@ function performReset(){
     S.startBgColor='#0d1f3c';
     S.startBgImage='';
     S.pattern=1;
-    S.theme='defaultnew';
+    S.theme='defaultnew';S.mix={};
     S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
     notify('Theme and colors reset');
   }else if(scope==='tiles'){
@@ -5882,6 +6016,17 @@ function renderWallpaperPresets(){
 function populateSettingsModal(){
   const ts=document.getElementById('s-theme');ts.innerHTML='';
   Object.keys(THEMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=THEMES[k].name;o.selected=k===S.theme;ts.appendChild(o);});
+  ['win','ui'].forEach(p=>{
+    const sel=document.getElementById('s-mix-'+p);if(!sel)return;
+    sel.innerHTML='';
+    const o0=document.createElement('option');o0.value='';o0.textContent='Same as theme';sel.appendChild(o0);
+    MIX.sources(p).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=THEMES[k].name;sel.appendChild(o);});
+    sel.value=(S.mix&&S.mix[p])||'';
+    if(sel.value!==((S.mix&&S.mix[p])||''))sel.value='';
+  });
+  {const ns=document.getElementById('s-notify-sound');ns.innerHTML='';
+   NOTIFY_SOUNDS.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n===NOTIFY_DEFAULT?'Palladium def (default)':n.replace(/_/g,' ');ns.appendChild(o);});
+   ns.value=NOTIFY_SOUNDS.includes(S.notifySound)?S.notifySound:NOTIFY_DEFAULT;}
   document.getElementById('s-gnome-dock').checked=!!S.gnomeDock;
   document.getElementById('s-maxapps').checked=!!S.maxApps;
   document.getElementById('s-ipw').checked=S.ipWidgets!==false;
@@ -5903,6 +6048,7 @@ function populateSettingsModal(){
   {const mh=document.getElementById('s-menu-h');mh.value=S.menuH||'';}
   {const cm=document.getElementById('s-color-mode');cm.value=S.colorMode||'dark';}
   cursorPopulate();
+  if(typeof pkSyncAll==='function')pkSyncAll();
   document.getElementById('s-user').value=S.username||'User';
   document.getElementById('s-profile-pic').value=S.profilePic||'';
   updateProfilePicPreview();
@@ -5954,6 +6100,12 @@ async function lockRemovePassword(){
 }
 function saveSettings(){
   S.theme=document.getElementById('s-theme').value||'default';
+  {const mw=document.getElementById('s-mix-win'),mu=document.getElementById('s-mix-ui');
+   S.mix={};
+   if(mw&&mw.value&&mw.value!==S.theme)S.mix.win=mw.value;
+   if(mu&&mu.value&&mu.value!==S.theme)S.mix.ui=mu.value;}
+  S.notifySound=document.getElementById('s-notify-sound').value;
+  if(S.notifySound===NOTIFY_DEFAULT)S.notifySound='';
   S.gnomeDock=document.getElementById('s-gnome-dock').checked;
   S.maxApps=document.getElementById('s-maxapps').checked;
   S.ipWidgets=document.getElementById('s-ipw').checked;
@@ -8442,6 +8594,65 @@ function themeRowsUpdate(v){
     ?'Apps fill the screen and the dock hides. A floating Home button appears so you can leave an app: tap it to go home, drag it to move it, touch and hold for more options.'
     :'Apps fill the area between the status bar and the navigation bar. Use Back and Home in the navigation bar to leave an app.';
 }
+/* ── Android-style option picker: Settings dropdowns open a scrollable radio list with Cancel / OK ── */
+function pkTitle(sel){
+  if(sel.dataset.pickTitle)return sel.dataset.pickTitle;
+  let el=sel;
+  for(let i=0;i<3&&el;i++){
+    let s=el.previousElementSibling;
+    while(s&&!s.classList.contains('f-label'))s=s.previousElementSibling;
+    if(s)return s.textContent.replace(/\s*[\(—–-].*$/,'').trim()||'Choose';
+    el=el.parentElement;
+  }
+  return 'Choose';
+}
+function pkSync(sel){
+  const b=sel._pk;if(!b)return;
+  const o=sel.options[sel.selectedIndex];
+  b.firstChild.textContent=o?o.textContent:'';
+}
+function pkSyncAll(){document.querySelectorAll('#m-settings select.f-sel').forEach(s=>{pkEnhance(s);pkSync(s);});}
+function pkEnhance(sel){
+  if(sel._pk)return;
+  const b=document.createElement('button');b.type='button';b.className=(sel.className+' pk-btn').replace('pk-hidden','');
+  if(sel.style.cssText)b.style.cssText=sel.style.cssText;
+  b.appendChild(document.createElement('span'));
+  b.onclick=()=>pkOpen(sel);
+  sel.parentNode.insertBefore(b,sel);sel.classList.add('pk-hidden');sel._pk=b;pkSync(sel);
+}
+function pkOpen(sel){
+  if(document.querySelector('.pk-overlay'))return;
+  const ov=document.createElement('div');ov.className='pk-overlay no-sfx';
+  const dlg=document.createElement('div');dlg.className='pk-dlg';
+  const title=document.createElement('div');title.className='pk-title';title.textContent=pkTitle(sel);
+  const list=document.createElement('div');list.className='pk-list';
+  let cur=sel.value;
+  const prev=sel.dataset.pickPreview;
+  const items=[];
+  [...sel.options].forEach(o=>{
+    const it=document.createElement('div');it.className='pk-item'+(o.value===cur?' sel':'');
+    const r=document.createElement('span');r.className='pk-radio';
+    const l=document.createElement('span');l.textContent=o.textContent;
+    it.appendChild(r);it.appendChild(l);
+    it.onclick=()=>{cur=o.value;items.forEach(x=>x.el.classList.toggle('sel',x.v===cur));if(prev&&typeof window[prev]==='function')try{window[prev](cur);}catch(e){}};
+    items.push({el:it,v:o.value});list.appendChild(it);
+  });
+  const foot=document.createElement('div');foot.className='pk-foot';
+  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';
+  const ok=document.createElement('button');ok.type='button';ok.textContent='OK';
+  foot.appendChild(cancel);foot.appendChild(ok);
+  dlg.appendChild(title);dlg.appendChild(list);dlg.appendChild(foot);ov.appendChild(dlg);document.body.appendChild(ov);
+  const close=()=>{document.removeEventListener('keydown',key,true);ov.remove();};
+  const commit=()=>{close();if(cur!==sel.value){sel.value=cur;sel.dispatchEvent(new Event('change',{bubbles:true}));}pkSync(sel);};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();commit();}};
+  document.addEventListener('keydown',key,true);
+  cancel.onclick=close;ok.onclick=commit;
+  ov.addEventListener('mousedown',e=>{if(e.target===ov)close();});
+  const s=items.find(x=>x.v===cur);
+  if(s)list.scrollTop=Math.max(0,s.el.offsetTop-list.clientHeight/2+s.el.offsetHeight/2);
+}
+pkSyncAll();
+window.pkSyncAll=pkSyncAll;
 window.themeRowsUpdate=themeRowsUpdate;
 </script>
 <script id="manual-theme-script">
