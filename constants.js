@@ -2,6 +2,7 @@
    CONSTANTS
 ══════════════════════════════════ */
 const base = 'https://fedoraproject.org/wiki/Special:FilePath/';
+const kdeBase = './wp/kde/';
 const ACCENT_COLORS = ['#0078d4','#1a6ebd','#e74856','#00b294','#00b4d8','#744da9','#e3008c','#107c10','#ff8c00','#d13438','#038387','#2d7d9a','#8e562e','#515151','#ea005e','#4a5568'];
 const BG_COLORS = ['#0d1f3c','#1a3a5c','#0f3460','#16213e','#1b4332','#2d0c57','#6d0033','#3a1f00','#1a1a2e','#2c2c2c','#000d1a','#001a00','#1a0000','#1a1700','#0a0a0a','#1e293b'];
 const TILE_COLORS = ['#0078d4','#107c10','#e81123','#744da9','#e3008c','#ff8c00','#00b294','#038387','#d13438','#515151','#2d7d9a','#1a6ebd','#00b4d8','#8e562e'];
@@ -37,6 +38,48 @@ const WALLPAPER_PRESETS = [
   {name:'Minimal',    url:'https://picsum.photos/seed/win81-minimal/1600/900'},
   {name:'Snow',       url:'https://picsum.photos/seed/win81-snow/1600/900'},
   {name:'Space',      url:'https://picsum.photos/seed/win81-space/1600/900'},
+    // KDE Plasma Wallpapers
+
+// Standard wallpapers
+    // KDE Plasma Wallpapers (local files in ./wp/kde/)
+    { name: 'KDE 1', url: kdeBase + '5120x2880_99f019.png' },
+    { name: 'KDE 2', url: kdeBase + '1622x2880.jpg' },
+    { name: 'KDE 3', url: kdeBase + '2560x1600_b02454.jpg' },
+    { name: 'KDE 4', url: kdeBase + '3840x2160.png' },
+    { name: 'KDE 5', url: kdeBase + '3840x2160_c8b794.png' },
+    { name: 'KDE 6', url: kdeBase + '3840x2160_c5909e.png' },
+    { name: 'KDE 7', url: kdeBase + '2560x1600_576370.jpg' },
+    { name: 'KDE 8', url: kdeBase + '2560x1600_d73f91.jpg' },
+    { name: 'KDE 9', url: kdeBase + '2560x1600_6b267c.jpg' },
+    { name: 'KDE 10', url: kdeBase + '2560x1600.png' },
+    { name: 'KDE 11', url: kdeBase + '2560x1600_3b5f13.jpg' },
+    { name: 'KDE 12', url: kdeBase + '2560x1600.jpg' },
+    { name: 'KDE 13', url: kdeBase + '5120x2880.jpg' },
+    { name: 'KDE 14', url: kdeBase + '5120x2880.png' },
+    { name: 'KDE 15', url: kdeBase + '2560x1600_5fc27a.jpg' },
+    { name: 'KDE 16', url: kdeBase + '5120x2880_8b843b.png' },
+    { name: 'KDE 17', url: kdeBase + '5120x2880_2a9f0e.jpg' },
+    { name: 'KDE 18', url: kdeBase + '5120x2880_7bfcb7.png' },
+    { name: 'KDE 19', url: kdeBase + '5120x2880_b78e6f.png' },
+    { name: 'KDE 20', url: kdeBase + '2560x1600_3dfe82.jpg' },
+    { name: 'KDE 21', url: kdeBase + '3840x2160_87ab0d.png' },
+    { name: 'KDE 22', url: kdeBase + '5120x2880_2a9d66.png' },
+    { name: 'KDE 23', url: kdeBase + '5120x2880_5aa5c5.png' },
+    { name: 'KDE 24', url: kdeBase + '3840x2160_ba6f82.png' },
+    { name: 'KDE 25', url: kdeBase + '5120x2880_2e25aa.png' },
+    { name: 'KDE 26', url: kdeBase + '2560x1600_dcd386.jpg' },
+    { name: 'KDE 27', url: kdeBase + '5120x2880_0fe12b.png' },
+    { name: 'KDE 28', url: kdeBase + '5120x2880_65130f.png' },
+    { name: 'KDE 29', url: kdeBase + '3200x2000.jpg' },
+    { name: 'KDE 30', url: kdeBase + '5120x2880_618f7d.jpg' },
+    { name: 'KDE 31', url: kdeBase + '2560x1600_3146b8.jpg' },
+    { name: 'KDE 32', url: kdeBase + '5120x2880_9593d3.jpg' },
+    { name: 'KDE 33', url: kdeBase + '5120x2880_7fb646.png' },
+    { name: 'KDE 34', url: kdeBase + '5120x2880_85a577.png' },
+    { name: 'KDE 35', url: kdeBase + '5120x2880_d72a60.png' },
+    { name: 'KDE 36', url: kdeBase + '2560x1600_515ef2.jpg' },
+    { name: 'KDE 37', url: kdeBase + '5120x2880_0c7dd2.jpg' },
+    { name: 'KDE 38', url: kdeBase + '5120x2880_3d252d.png' },
     { name: 'f45-day', url: 'https://images.squarespace-cdn.com/content/v1/5c1c4f1ce2ccd162f0621944/57d49b5d-9ce3-4cdb-b221-4ac269846f32/F45-wallpaper-day-96dpi.png' },
     { name: 'f45-night', url: 'https://images.squarespace-cdn.com/content/v1/5c1c4f1ce2ccd162f0621944/1ae739c9-0c67-43ee-ab5e-78b7404cc04d/F45-wallpaper-night-96dpi.png' },
     { name: 'f44-day', url: base + 'F44-wallpaper_day_(small).png?width=1600' },
