@@ -3,112 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Random Link Viewer</title>
+<title>browse</title>
 <style>
-  html, body { height: 100%; margin: 0; }
-  body { display: flex; flex-direction: column; background: #111; font-family: system-ui, sans-serif; }
-  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
-  .bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; background: #111; color: #aaa; font-size: 14px; }
-  button { padding: 10px 24px; font-size: 16px; border: 0; border-radius: 8px; background: #4f8cff; color: #fff; cursor: pointer; }
-  button:disabled { background: #444; color: #888; cursor: not-allowed; }
-  #reset { padding: 6px 12px; font-size: 13px; background: #333; color: #ccc; }
+  :root {
+    --primary: #6200ee;
+    --on-primary: #ffffff;
+    --background: #fafafa;
+    --on-background: #212121;
+    --ripple: rgba(255, 255, 255, 0.3);
+    --ripple-outlined: rgba(98, 0, 238, 0.2);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--background);
+    color: var(--on-background);
+  }
+
+  /* App bar */
+  .app-bar {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2),
+                0 4px 5px 0 rgba(0,0,0,.14),
+                0 1px 10px 0 rgba(0,0,0,.12);
+  }
+  .app-bar h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .15px;
+  }
+
+  main {
+    display: flex;
+    gap: 16px;
+    padding: 24px 16px;
+    flex-wrap: wrap;
+  }
+
+  .action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 240px;
+  }
+  .description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: .25px;
+    color: rgba(0, 0, 0, .6);
+  }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    min-width: 64px;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 4px;
+    font: 500 14px/36px Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: box-shadow .28s cubic-bezier(.4,0,.2,1), background-color .15s;
+  }
+  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .btn-contained {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 3px 1px -2px rgba(0,0,0,.2),
+                0 2px 2px 0 rgba(0,0,0,.14),
+                0 1px 5px 0 rgba(0,0,0,.12);
+  }
+  .btn-contained:hover {
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,.2),
+                0 4px 5px 0 rgba(0,0,0,.14),
+                0 1px 10px 0 rgba(0,0,0,.12);
+  }
+
+  .btn-outlined {
+    background: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);
+  }
+  .btn-outlined:hover { background: rgba(98, 0, 238, .04); }
+
+  /* Ripple */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: var(--ripple);
+    animation: ripple .6s linear;
+    pointer-events: none;
+  }
+  .btn-outlined .ripple { background: var(--ripple-outlined); }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .ripple { animation: none; display: none; }
+  }
 </style>
 </head>
 <body>
-  <iframe id="frame" title="Random link"></iframe>
-  <div class="bar">
-    <button id="btn">Random link</button>
-    <span id="status"></span>
-    <button id="reset" title="Forget used links and start over">Reset</button>
-  </div>
+  <header class="app-bar">
+    <h1>Browser - Pick an option.</h1>
+  </header>
 
-<script>
-  // Edit this list. Each link is used at most once (remembered across reloads).
-  const links = [
-    "https://edu.science.nischalchhetri.com.np/",
-    "https://educational-math.lukestadem.com/",
-    "https://s3.amazonaws.com/deltamath-demo/index.html",
-    "https://api-www.studycare.help/",
-    "https://storage.googleapis.com/grammarly/index.html",
-    "https://history.worksheets.krepche.com/",
-    "https://storage.googleapis.com/instructure/index.html",
-    "https://study.alabasgames.com",
-    "https://study.railway.web.id",
-    "https://study.ryanjlowe.us",
-    "https://study.tenspot.net",
-    "https://studyhard.thebrittainlawfirm.com",
-    "https://testingcf.jsdelivr.net/gh/dogeub/-/index.svg",
-    "https://edu.ronginbari.com/",
-    "https://basketball.paddletennis.biz/",
-    "https://tutorlevel6.kavellewatches.com/",
-    "https://edu.airgloor.ch/",
-    "https://dashboard.airgloor.ch/",
-    "https://s3.amazonaws.com/lsrelay-1/index.html",
-    "https://lsrelay-1.s3.amazonaws.com/index.html",
-    "https://dogev4-tawny.vercel.app/"
-];
+  <main>
+    <div class="action">
+      <button class="btn btn-contained" data-href="page-one.html">MPCBrowse</button>
+      <p class="description">OUR browser, in development. Experimental, but try it. Less blocking.</p>
+    </div>
+    <div class="action">
+      <button class="btn btn-outlined" data-href="page-two.html">DogeUB</button>
+      <p class="description">ANOTHER browser, more stable. Try this when MPCBrowse doesn't work, but this relies on easily blocked links, so it is a SECONDARY option.</p>
+    </div>
+  </main>
 
-  const STORE_KEY = "randomLinks.state.v1";
-  const frame = document.getElementById("frame");
-  const btn = document.getElementById("btn");
-  const status = document.getElementById("status");
-  const resetBtn = document.getElementById("reset");
-
-  let used = [];      // every link already shown (including the current one)
-  let current = null; // link currently in the iframe
-
-  function load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (saved && Array.isArray(saved.used)) {
-        used = saved.used;
-        current = saved.current || null;
-      }
-    } catch (e) { /* storage unavailable or corrupt: start fresh */ }
-  }
-
-  function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ used, current })); } catch (e) {}
-  }
-
-  function remaining() {
-    return links.filter(l => !used.includes(l));
-  }
-
-  function updateStatus() {
-    const n = remaining().length;
-    btn.disabled = n === 0;
-    status.textContent = n === 0 ? "No links left" : n + " link" + (n === 1 ? "" : "s") + " remaining";
-  }
-
-  function next() {
-    const pool = remaining();
-    if (pool.length === 0) return;
-    const url = pool[Math.floor(Math.random() * pool.length)];
-    used.push(url); // never used again
-    current = url;
-    frame.src = url;
-    save();
-    updateStatus();
-  }
-
-  function reset() {
-    used = [];
-    current = null;
-    save();
-    next();
-  }
-
-  btn.addEventListener("click", next);
-  resetBtn.addEventListener("click", reset);
-
-  load();
-  if (current) {
-    frame.src = current; // pick up where we left off
-    updateStatus();
-  } else {
-    next();
-  }
-</script>
+  <script>
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+        // Let the ripple play briefly, then go to the page
+        setTimeout(() => { window.location.href = btn.dataset.href; }, 200);
+      });
+    });
+  </script>
 </body>
 </html>

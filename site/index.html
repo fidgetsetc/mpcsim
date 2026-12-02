@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy Browser</title>
+<style>
+:root{--bg0:#202124;--bg1:#35363a;--bg2:#292a2d;--bg3:#202124;--fg:#e8eaed;--fg2:#9aa0a6;--ac:#8ab4f8;--ok:#81c995;--warn:#fdd663;--bad:#f28b82;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg0);color:var(--fg);font:13px/1.4 "Segoe UI",system-ui,Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#app{display:flex;flex-direction:column;height:100%}
+#tabs{display:flex;align-items:flex-end;gap:0;padding:8px 8px 0;background:var(--bg0);min-height:42px}
+.tab{display:flex;align-items:center;gap:8px;width:220px;min-width:60px;max-width:220px;height:34px;padding:0 8px 0 12px;border-radius:8px 8px 0 0;color:var(--fg2);position:relative;flex:0 1 220px}
+.tab:hover{background:#2b2c2f}
+.tab.active{background:var(--bg1);color:var(--fg)}
+.tab .t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+.tab .x{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tab .x:hover{background:#4a4c50}
+.fav{width:16px;height:16px;flex:none;border-radius:50%;background:#de5833;display:grid;place-items:center;font-size:10px;color:#fff}
+#newtab{width:28px;height:28px;border-radius:50%;margin:0 6px 4px;font-size:18px;color:var(--fg2)}
+#newtab:hover{background:#3c3d41}
+#bar{display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--bg1)}
+.ib{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--fg2)}
+.ib:hover:not(:disabled){background:#4a4c50;color:var(--fg)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#omni{flex:1;display:flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 12px;border-radius:17px;background:var(--bg3)}
+#omni:focus-within{box-shadow:0 0 0 2px var(--ac)}
+#omni input{flex:1;background:none;border:0;color:var(--fg);font:inherit;font-size:14px;outline:0;min-width:0}
+#omni .lock{color:var(--fg2);width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+#status{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--bg3);color:var(--fg2);font-size:12px;max-width:260px}
+#status:hover{color:var(--fg)}
+#status .d{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+#status.ok .d{background:var(--ok)}
+#status.bad .d{background:var(--bad)}
+#status span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bar-line{height:1px;background:#1b1c1e}
+#view{flex:1;position:relative;background:var(--bg1)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.hide{display:none!important}
+body.fv #tabs,body.fv #bar,body.fv #bar-line{display:none}
+/* New tab page */
+.ntp{position:absolute;inset:0;background:var(--bg1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.ntp h1{margin:0;font:600 64px/1 "Product Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-2px}
+.ntp h1 small{display:block;font:400 14px/1.6 "Segoe UI",sans-serif;letter-spacing:0;color:var(--fg2);text-align:center;margin-top:10px}
+.ntp form{width:min(584px,86vw)}
+.ntp input{width:100%;height:46px;border-radius:23px;border:0;padding:0 22px;font:inherit;font-size:16px;background:#fff;color:#202124;outline:0}
+.ntp input:focus{box-shadow:0 0 0 3px var(--ac)}
+.ntp .links{display:flex;gap:12px}
+.ntp .links button{width:96px;padding:10px 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fg2)}
+.ntp .links button:hover{background:#3e3f43;color:var(--fg)}
+.ntp .links i{width:40px;height:40px;border-radius:50%;background:var(--bg0);display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--fg)}
+/* Dialog */
+dialog{border:0;border-radius:12px;background:#292a2d;color:var(--fg);padding:20px;width:min(520px,92vw);box-shadow:0 12px 40px #000a}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 4px;font-size:18px;font-weight:500}
+dialog p{margin:0 0 12px;color:var(--fg2)}
+dialog textarea{width:100%;height:130px;background:var(--bg3);color:var(--fg);border:1px solid #4a4c50;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.srv{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;border-bottom:1px solid #35363a}
+.srv .d{width:8px;height:8px;border-radius:50%;background:#5f6368;flex:none}
+.srv.up .d{background:var(--ok)}.srv.down .d{background:var(--bad)}.srv.cur{color:var(--ac)}
+.srv code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.btn{padding:8px 16px;border-radius:18px;color:var(--ac)}
+.btn:hover{background:#8ab4f822}
+.btn.p{background:var(--ac);color:#202124}
+.btn.p:hover{background:#a8c7fa}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e8eaed;color:#202124;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="tabs"><button id="newtab" title="New tab" aria-label="New tab">+</button></div>
+  <div id="bar">
+    <button class="ib" id="back" title="Back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <button class="ib" id="fwd" title="Forward" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    <button class="ib" id="reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+    <label id="omni">
+      <svg class="lock" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+      <input id="url" type="text" placeholder="Search DuckDuckGo or type a URL" spellcheck="false" autocomplete="off" aria-label="Address bar">
+    </label>
+    <button id="status" title="Wisp servers"><i class="d"></i><span>Connecting…</span></button>
+    <button class="ib" id="menu" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+  </div>
+  <div id="bar-line"></div>
+  <div id="view"></div>
+</div>
+
+<dialog id="dlg">
+  <h2>Wisp servers</h2>
+  <p>One URL per line, starting with wss://. If the active server stops responding, the browser switches to the next one.</p>
+  <div id="srvlist"></div>
+  <textarea id="srvtext" spellcheck="false" aria-label="Wisp server list"></textarea>
+  <div class="row">
+    <button class="btn" id="dcancel">Cancel</button>
+    <button class="btn p" id="dsave">Save and reconnect</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIG ============ */
+const CONFIG = {
+  searchUrl: "https://duckduckgo.com/?q=",
+  home: "https://duckduckgo.com/",
+  // Replace with your own Wisp servers. Defaults below are placeholders.
+  wispServers: [
+    "ws://localhost:4000/wisp/"
+    // Add more for automatic failover, e.g. "wss://your-wisp.example.com/wisp/"
+  ],
+  probeTimeoutMs: 4000,     // how long to wait for a server to accept a connection
+  healthCheckMs: 15000,     // how often the active server is re-checked
+  failuresBeforeSwitch: 2,  // consecutive failed checks before rotating
+  // Paths served by your host (Ultraviolet + BareMux + a Wisp-capable transport)
+  paths: {
+    uvBundle: "/uv/uv.bundle.js",
+    uvConfig: "/uv/uv.config.js",
+    uvSw: "/sw.js",
+    baremux: "/baremux/index.mjs",
+    baremuxWorker: "/baremux/worker.js",
+    transport: "/epoxy/index.mjs"   // or /libcurl/index.mjs
+  }
+};
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s);
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const loadScript = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("Failed to load " + src)); document.head.appendChild(s); });
+
+/* ============ WISP MANAGER (rotation + health checks) ============ */
+const Wisp = {
+  servers: store.get("wisp.servers", CONFIG.wispServers),
+  index: 0,
+  health: {},        // url -> "up" | "down"
+  fails: 0,
+  conn: null,        // BareMuxConnection
+  timer: null,
+  switching: false,
+
+  probe(url) {
+    return new Promise(resolve => {
+      let done = false, ws;
+      const finish = ok => { if (done) return; done = true; clearTimeout(to); try { ws && ws.close(); } catch {} resolve(ok); };
+      const to = setTimeout(() => finish(false), CONFIG.probeTimeoutMs);
+      try { ws = new WebSocket(url); ws.onopen = () => finish(true); ws.onerror = () => finish(false); ws.onclose = () => finish(false); }
+      catch { finish(false); }
+    });
+  },
+
+  get current() { return this.servers[this.index]; },
+
+  async apply(url) {
+    // Point the BareMux transport at the chosen Wisp server
+    await this.conn.setTransport(CONFIG.paths.transport, [{ wisp: url }]);
+  },
+
+  // Find the first healthy server, starting at `from`, and make it active
+  async rotate(from = this.index + 1, silent = false) {
+    if (this.switching) return false;
+    this.switching = true;
+    setStatus("Switching server…", "");
+    const n = this.servers.length;
+    for (let i = 0; i < n; i++) {
+      const idx = (from + i) % n, url = this.servers[idx];
+      const ok = await this.probe(url);
+      this.health[url] = ok ? "up" : "down";
+      if (ok) {
+        try { await this.apply(url); } catch (e) { this.health[url] = "down"; continue; }
+        const changed = idx !== this.index;
+        this.index = idx; this.fails = 0; this.switching = false;
+        setStatus(hostOf(url), "ok");
+        if (changed && !silent) { toast("Switched to " + hostOf(url)); reloadActive(); }
+        return true;
+      }
+    }
+    this.switching = false;
+    setStatus("No server reachable", "bad");
+    if (!silent) toast("All Wisp servers are down. Retrying…");
+    return false;
+  },
+
+  startMonitor() {
+    clearInterval(this.timer);
+    this.timer = setInterval(async () => {
+      if (this.switching) return;
+      const ok = await this.probe(this.current);
+      this.health[this.current] = ok ? "up" : "down";
+      if (ok) { this.fails = 0; setStatus(hostOf(this.current), "ok"); return; }
+      this.fails++;
+      if (this.fails >= CONFIG.failuresBeforeSwitch || this.servers.length > 1 && this.fails >= 1 && !(await this.probe(this.current))) {
+        await this.rotate();
+      }
+    }, CONFIG.healthCheckMs);
+  },
+
+  // Called when a page fails to load - quick recheck, rotate if the server is gone
+  async reportFailure() {
+    if (this.switching) return;
+    if (!(await this.probe(this.current))) { this.health[this.current] = "down"; await this.rotate(); }
+  }
+};
+const hostOf = u => { try { return new URL(u).host; } catch { return u; } };
+function setStatus(text, cls) { const s = $("#status"); s.className = cls; s.querySelector("span").textContent = text; }
+
+/* ============ PROXY SETUP ============ */
+let proxyReady = false;
+async function initProxy() {
+  try {
+    if (!("serviceWorker" in navigator)) throw new Error("Service workers need HTTPS (or localhost).");
+    await loadScript(CONFIG.paths.uvBundle);
+    await loadScript(CONFIG.paths.uvConfig);
+    const { BareMuxConnection } = await import(CONFIG.paths.baremux);
+    Wisp.conn = new BareMuxConnection(CONFIG.paths.baremuxWorker);
+    const reg = await navigator.serviceWorker.register(CONFIG.paths.uvSw, { scope: __uv$config.prefix });
+    // Don't use serviceWorker.ready: this page is outside the /service/ scope, so it never resolves
+    await new Promise((resolve, reject) => {
+      const sw = reg.active || reg.waiting || reg.installing;
+      if (!sw) return reject(new Error("Service worker did not install"));
+      if (sw.state === "activated") return resolve();
+      const t = setTimeout(() => reject(new Error("Service worker took too long to activate")), 10000);
+      sw.addEventListener("statechange", () => {
+        if (sw.state === "activated") { clearTimeout(t); resolve(); }
+        else if (sw.state === "redundant") { clearTimeout(t); reject(new Error("Service worker failed to install")); }
+      });
+    });
+    const ok = await Wisp.rotate(0, true);
+    proxyReady = ok;
+    Wisp.startMonitor();
+    if (!ok) toast("No Wisp server reachable. Edit the list in settings.");
+  } catch (e) {
+    console.error(e);
+    setStatus("Proxy not available", "bad");
+    toast(e.message || "Proxy failed to start");
+  }
+}
+const proxify = url => location.origin + __uv$config.prefix + __uv$config.encodeUrl(url);
+const unproxify = href => {
+  try { const p = location.origin + __uv$config.prefix; return href.startsWith(p) ? __uv$config.decodeUrl(href.slice(p.length)) : href; } catch { return href; }
+};
+
+/* ============ TABS ============ */
+let tabs = [], activeId = null, nextId = 1;
+const el = { tabs: $("#tabs"), view: $("#view"), url: $("#url"), newtab: $("#newtab") };
+
+function normalize(input) {
+  input = input.trim();
+  if (!input) return null;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(input)) return input;
+  if (/^[^\s]+\.[^\s]{2,}$/.test(input) && !input.includes(" ")) return "https://" + input;
+  if (/^localhost(:\d+)?(\/|$)/.test(input)) return "http://" + input;
+  return CONFIG.searchUrl + encodeURIComponent(input);
+}
+
+function newTab(url) {
+  const t = { id: nextId++, title: "New Tab", url: "", frame: null, ntp: null, btn: null };
+  // New tab page
+  t.ntp = document.createElement("div");
+  t.ntp.className = "ntp hide";
+  t.ntp.innerHTML = `<h1>Proxy<small>Searching with DuckDuckGo</small></h1>
+    <form><input type="text" placeholder="Search DuckDuckGo or type a URL" aria-label="Search" autocomplete="off"></form>
+    <div class="links">
+      <button data-u="https://duckduckgo.com/"><i>D</i>DuckDuckGo</button>
+      <button data-u="https://en.wikipedia.org/"><i>W</i>Wikipedia</button>
+      <button data-u="https://news.ycombinator.com/"><i>Y</i>Hacker News</button>
+    </div>`;
+  t.ntp.querySelector("form").onsubmit = e => { e.preventDefault(); go(t, t.ntp.querySelector("input").value); };
+  t.ntp.querySelectorAll("[data-u]").forEach(b => b.onclick = () => go(t, b.dataset.u));
+  el.view.appendChild(t.ntp);
+  // Tab button
+  t.btn = document.createElement("div");
+  t.btn.className = "tab";
+  t.btn.setAttribute("role", "tab");
+  t.btn.innerHTML = `<span class="fav">·</span><button class="t"></button><button class="x" aria-label="Close tab">✕</button>`;
+  t.btn.querySelector(".t").onclick = () => activate(t.id);
+  t.btn.querySelector(".x").onclick = e => { e.stopPropagation(); closeTab(t.id); };
+  el.tabs.insertBefore(t.btn, el.newtab);
+  tabs.push(t);
+  activate(t.id);
+  if (url) go(t, url); else el.url.focus();
+  render(t);
+}
+
+function go(t, input) {
+  const url = normalize(input);
+  if (!url) return;
+  if (!proxyReady && !Wisp.switching) { initProxyOnce().then(() => { if (proxyReady) go(t, input); else toast("Proxy isn't ready. Check your Wisp servers."); }); return; }
+  if (!t.frame) {
+    t.frame = document.createElement("iframe");
+    t.frame.setAttribute("allow", "fullscreen; clipboard-read; clipboard-write");
+    t.frame.addEventListener("load", () => onFrameLoad(t));
+    t.frame.addEventListener("error", () => Wisp.reportFailure());
+    el.view.appendChild(t.frame);
+  }
+  t.url = url;
+  t.title = hostOf(url);
+  t.frame.src = proxify(url);
+  render(t);
+}
+
+function onFrameLoad(t) {
+  try {
+    const w = t.frame.contentWindow, d = w.document;
+    t.url = unproxify(w.location.href);
+    t.title = d.title || hostOf(t.url);
+    // Proxy server error pages mean the transport is unhealthy
+    if (/error|failed|timed out/i.test(d.title || "") && d.body && d.body.children.length < 6) Wisp.reportFailure();
+  } catch {}
+  render(t);
+}
+
+function activate(id) { activeId = id; tabs.forEach(render); const t = cur(); el.url.value = t && t.frame ? t.url : ""; updateNav(); }
+function cur() { return tabs.find(t => t.id === activeId); }
+function closeTab(id) {
+  const i = tabs.findIndex(t => t.id === id); if (i < 0) return;
+  const t = tabs[i]; t.btn.remove(); t.ntp.remove(); t.frame && t.frame.remove();
+  tabs.splice(i, 1);
+  if (!tabs.length) return newTab();
+  if (activeId === id) activate(tabs[Math.min(i, tabs.length - 1)].id);
+}
+function render(t) {
+  const on = t.id === activeId;
+  t.btn.classList.toggle("active", on);
+  t.btn.setAttribute("aria-selected", on);
+  t.btn.querySelector(".t").textContent = t.frame ? t.title : "New Tab";
+  const f = t.btn.querySelector(".fav");
+  f.textContent = t.frame ? (t.title[0] || "·").toUpperCase() : "·";
+  f.style.background = t.frame ? "#5f6368" : "transparent";
+  t.ntp.classList.toggle("hide", !(on && !t.frame));
+  if (t.frame) t.frame.classList.toggle("hide", !on);
+  if (on) { if (document.activeElement !== el.url) el.url.value = t.frame ? t.url : ""; updateNav(); }
+}
+function updateNav() { const t = cur(); const has = t && t.frame; $("#back").disabled = !has; $("#fwd").disabled = !has; $("#reload").disabled = !has; }
+function reloadActive() { const t = cur(); if (t && t.frame) t.frame.contentWindow.location.reload(); }
+
+/* ============ EVENTS ============ */
+el.newtab.onclick = () => newTab();
+el.url.addEventListener("keydown", e => { if (e.key === "Enter") { go(cur(), el.url.value); el.url.blur(); } });
+el.url.addEventListener("focus", () => el.url.select());
+$("#back").onclick = () => { try { cur().frame.contentWindow.history.back(); } catch {} };
+$("#fwd").onclick = () => { try { cur().frame.contentWindow.history.forward(); } catch {} };
+$("#reload").onclick = reloadActive;
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "t") { e.preventDefault(); newTab(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "w") { e.preventDefault(); closeTab(activeId); }
+  if ((e.ctrlKey || e.metaKey) && e.key === "l") { e.preventDefault(); el.url.focus(); }
+});
+
+/* Settings dialog */
+const dlg = $("#dlg");
+function openSettings() {
+  $("#srvtext").value = Wisp.servers.join("\n");
+  $("#srvlist").innerHTML = Wisp.servers.map((u, i) =>
+    `<div class="srv ${Wisp.health[u] || ""} ${i === Wisp.index ? "cur" : ""}"><i class="d"></i><code>${u.replace(/[<>&]/g, "")}</code><span>${i === Wisp.index ? "active" : Wisp.health[u] || "unchecked"}</span></div>`).join("");
+  dlg.showModal();
+}
+$("#status").onclick = openSettings;
+$("#menu").onclick = openSettings;
+$("#dcancel").onclick = () => dlg.close();
+$("#dsave").onclick = async () => {
+  const list = $("#srvtext").value.split("\n").map(s => s.trim()).filter(s => /^wss?:\/\//i.test(s));
+  if (!list.length) return toast("Add at least one wss:// URL");
+  Wisp.servers = list; Wisp.index = 0; Wisp.health = {}; store.set("wisp.servers", list);
+  dlg.close();
+  if (Wisp.conn) { await Wisp.rotate(0); }
+};
+
+/* ============ START ============ */
+let initPromise;
+const initProxyOnce = () => (initPromise ||= initProxy().then(() => { initPromise = proxyReady ? initPromise : null; }));
+// Link options: ?url=example.com&fullviewport=true
+// - url: page (or search terms) to open on load. Encode it, e.g. ?url=https%3A%2F%2Fexample.com
+// - fullviewport: true hides the tab strip and toolbar so the page fills the window
+const params = new URLSearchParams(location.search);
+const startUrl = params.get("url");
+const fv = (params.get("fullviewport") || "").toLowerCase();
+if (fv === "true" || fv === "1") document.body.classList.add("fv");
+newTab(startUrl || undefined);
+initProxyOnce();
+</script>
+</body>
+</html>
