@@ -79,6 +79,7 @@ dialog textarea{width:100%;height:130px;background:var(--bg3);color:var(--fg);bo
     <button class="ib" id="back" title="Back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <button class="ib" id="fwd" title="Forward" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
     <button class="ib" id="reload" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+    <button class="ib" id="ext" title="Open this page in its own tab (no frame)" aria-label="Open in new tab"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
     <label id="omni">
       <svg class="lock" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
       <input id="url" type="text" placeholder="Search DuckDuckGo or type a URL" spellcheck="false" autocomplete="off" aria-label="Address bar">
@@ -92,7 +93,7 @@ dialog textarea{width:100%;height:130px;background:var(--bg3);color:var(--fg);bo
 
 <dialog id="dlg">
   <h2>Wisp servers</h2>
-  <p>One URL per line, starting with wss://. If the active server stops responding, the browser switches to the next one. You probably don't know what this does, you can ignore it safely.</p>
+  <p>One URL per line, starting with wss://. If the active server stops responding, the browser switches to the next one.</p>
   <div id="srvlist"></div>
   <textarea id="srvtext" spellcheck="false" aria-label="Wisp server list"></textarea>
   <div class="row">
@@ -116,7 +117,10 @@ const CONFIG = {
   healthCheckMs: 15000,     // how often the active server is re-checked
   failuresBeforeSwitch: 2,  // consecutive failed checks before rotating
   // Paths served by your host (Ultraviolet + BareMux + a Wisp-capable transport)
+  engine: "scramjet",   // "scramjet" or "uv"
   paths: {
+    scramjetDir: "/scram/",
+    scramjetSw: "/sw-scramjet.js",
     uvBundle: "/uv/uv.bundle.js",
     uvConfig: "/uv/uv.config.js",
     uvSw: "/sw.js",
@@ -212,14 +216,30 @@ function setStatus(text, cls) { const s = $("#status"); s.className = cls; s.que
 
 /* ============ PROXY SETUP ============ */
 let proxyReady = false;
+const Scram = { controller: null };
 async function initProxy() {
   try {
     if (!("serviceWorker" in navigator)) throw new Error("Service workers need HTTPS (or localhost).");
-    await loadScript(CONFIG.paths.uvBundle);
-    await loadScript(CONFIG.paths.uvConfig);
+    if (CONFIG.engine === "scramjet") {
+      await loadScript(CONFIG.paths.scramjetDir + "scramjet.all.js");
+    } else {
+      await loadScript(CONFIG.paths.uvBundle);
+      await loadScript(CONFIG.paths.uvConfig);
+    }
     const { BareMuxConnection } = await import(CONFIG.paths.baremux);
     Wisp.conn = new BareMuxConnection(CONFIG.paths.baremuxWorker);
-    const reg = await navigator.serviceWorker.register(CONFIG.paths.uvSw, { scope: __uv$config.prefix });
+    if (CONFIG.engine === "scramjet") {
+      const { ScramjetController } = $scramjetLoadController();
+      const d = CONFIG.paths.scramjetDir;
+      Scram.controller = new ScramjetController({
+        prefix: "/scramjet/",
+        files: { wasm: d + "scramjet.wasm.wasm", all: d + "scramjet.all.js", sync: d + "scramjet.sync.js" }
+      });
+      await Scram.controller.init();
+    }
+    const reg = CONFIG.engine === "scramjet"
+      ? await navigator.serviceWorker.register(CONFIG.paths.scramjetSw, { scope: "/" })
+      : await navigator.serviceWorker.register(CONFIG.paths.uvSw, { scope: __uv$config.prefix });
     // Don't use serviceWorker.ready: this page is outside the /service/ scope, so it never resolves
     await new Promise((resolve, reject) => {
       const sw = reg.active || reg.waiting || reg.installing;
@@ -296,17 +316,21 @@ function go(t, input) {
     t.frame.addEventListener("load", () => onFrameLoad(t));
     t.frame.addEventListener("error", () => Wisp.reportFailure());
     el.view.appendChild(t.frame);
+    if (CONFIG.engine === "scramjet") {
+      t.sj = Scram.controller.createFrame(t.frame);
+      t.sj.addEventListener("urlchange", e => { t.url = String(e.url || (e.detail && e.detail.url) || t.url); render(t); });
+    }
   }
   t.url = url;
   t.title = hostOf(url);
-  t.frame.src = proxify(url);
+  if (CONFIG.engine === "scramjet") t.sj.go(url); else t.frame.src = proxify(url);
   render(t);
 }
 
 function onFrameLoad(t) {
   try {
     const w = t.frame.contentWindow, d = w.document;
-    t.url = unproxify(w.location.href);
+    if (CONFIG.engine !== "scramjet") t.url = unproxify(w.location.href);
     t.title = d.title || hostOf(t.url);
     // Proxy server error pages mean the transport is unhealthy
     if (/error|failed|timed out/i.test(d.title || "") && d.body && d.body.children.length < 6) Wisp.reportFailure();
@@ -333,9 +357,19 @@ function render(t) {
   f.style.background = t.frame ? "#5f6368" : "transparent";
   t.ntp.classList.toggle("hide", !(on && !t.frame));
   if (t.frame) t.frame.classList.toggle("hide", !on);
-  if (on) { if (document.activeElement !== el.url) el.url.value = t.frame ? t.url : ""; updateNav(); }
+  if (on) { if (document.activeElement !== el.url) el.url.value = t.frame ? t.url : ""; updateNav(); syncLocation(t); }
 }
-function updateNav() { const t = cur(); const has = t && t.frame; $("#back").disabled = !has; $("#fwd").disabled = !has; $("#reload").disabled = !has; }
+// Keep the window's own URL as ?url=<real address> so reload and sharing reopen the same page
+function syncLocation(t) {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (t.frame && t.url) q.set("url", t.url); else q.delete("url");
+    const qs = q.toString();
+    const next = location.pathname + (qs ? "?" + qs : "");
+    if (next !== location.pathname + location.search) history.replaceState(null, "", next);
+  } catch {}
+}
+function updateNav() { const t = cur(); const has = t && t.frame; $("#ext").disabled = !has; $("#back").disabled = !has; $("#fwd").disabled = !has; $("#reload").disabled = !has; }
 function reloadActive() { const t = cur(); if (t && t.frame) t.frame.contentWindow.location.reload(); }
 
 /* ============ EVENTS ============ */
@@ -345,6 +379,13 @@ el.url.addEventListener("focus", () => el.url.select());
 $("#back").onclick = () => { try { cur().frame.contentWindow.history.back(); } catch {} };
 $("#fwd").onclick = () => { try { cur().frame.contentWindow.history.forward(); } catch {} };
 $("#reload").onclick = reloadActive;
+// Top-level address for a real page URL (no iframe involved)
+const topUrl = url => CONFIG.engine === "scramjet" ? location.origin + "/scramjet/" + encodeURIComponent(url) : proxify(url);
+$("#ext").onclick = () => {
+  const t = cur();
+  if (!t || !t.frame || !t.url) return toast("Load a page first");
+  window.open(topUrl(t.url), "_blank");
+};
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key === "t") { e.preventDefault(); newTab(); }
   if ((e.ctrlKey || e.metaKey) && e.key === "w") { e.preventDefault(); closeTab(activeId); }
@@ -375,13 +416,23 @@ let initPromise;
 const initProxyOnce = () => (initPromise ||= initProxy().then(() => { initPromise = proxyReady ? initPromise : null; }));
 // Link options: ?url=example.com&fullviewport=true
 // - url: page (or search terms) to open on load. Encode it, e.g. ?url=https%3A%2F%2Fexample.com
+// - topLevel: true loads the page directly in this window, with no iframe or toolbar
 // - fullviewport: true hides the tab strip and toolbar so the page fills the window
 const params = new URLSearchParams(location.search);
 const startUrl = params.get("url");
 const fv = (params.get("fullviewport") || "").toLowerCase();
 if (fv === "true" || fv === "1") document.body.classList.add("fv");
-newTab(startUrl || undefined);
-initProxyOnce();
+const topLevel = ["true", "1"].includes((params.get("topLevel") || "").toLowerCase());
+if (topLevel && startUrl) {
+  // ?url=...&topLevel=true : skip the browser UI and load the page directly in this window
+  initProxyOnce().then(() => {
+    if (proxyReady) location.replace(topUrl(normalize(startUrl)));
+    else toast("Proxy isn't ready. Check your Wisp servers.");
+  });
+} else {
+  newTab(startUrl || undefined);
+  initProxyOnce();
+}
 </script>
 </body>
 </html>

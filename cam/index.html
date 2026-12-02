@@ -195,7 +195,7 @@
 
   /* ---------- sounds ---------- */
   const DIR = '../sounds/';
-  const snd = { click: 'click.ogg', pictake: 'pictake.wav', recstart: 'recstart.wav', recend: 'recend.wav' };
+  const snd = { click: 'click.ogg', pictake: 'pictake.ogg', recstart: 'recstart.ogg', recend: 'recend.ogg' };
   for (const k in snd) { snd[k] = new Audio(DIR + snd[k]); snd[k].preload = 'auto'; }
   let muted = false;
   const play = n => { if (muted) return; try { snd[n].currentTime = 0; snd[n].play().catch(() => {}); } catch (e) {} };
