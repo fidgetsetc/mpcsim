@@ -3245,7 +3245,7 @@ try{ // default boot options chosen in the boot menu for future boots
 }catch(e){}
 let S = {
   accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false, maxApps:false, ipWidgets:true, ipFab:null,
-  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnew', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
+  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnewest', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
   titlebarHeight:32, panelSize:0, cursor:'default', cursorHue:0, cursorSize:32,
   menuW:0, menuH:0, colorMode:'dark', mix:{}, notifySound:'',
   apps: JSON.parse(JSON.stringify(DEFAULT_APPS)),
@@ -6215,7 +6215,7 @@ function performReset(){
     S.wobbly=false;
     S.wobbleAmt=40;
     S.wobbleMode='compiz';
-    S.theme='defaultnew';S.mix={};S.notifySound='';
+    S.theme='defaultnewest';S.mix={};S.notifySound='';
     S.clock24=false;
     S.viewport='auto';
     S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
@@ -6229,7 +6229,7 @@ function performReset(){
     S.startBgColor='#0d1f3c';
     S.startBgImage='';
     S.pattern=1;
-    S.theme='defaultnew';S.mix={};
+    S.theme='defaultnewest';S.mix={};
     S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
     notify('Theme and colors reset');
   }else if(scope==='tiles'){
