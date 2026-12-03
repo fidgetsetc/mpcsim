@@ -219,8 +219,9 @@ const WALLPAPER_PRESETS = [
    DEFAULT STATE
 ══════════════════════════════════ */
 const THEMES={
-  defaultnew:{name:'Default (new)',previews:['./preview/defaultnew.png'],orb:'fa-solid fa-grip',panel:false,alias:['new','defaultnew']},
-  default:{name:'Default (classic)',previews:['./preview/defaultolddesktop.png','./preview/defaultoldstart.png'],orb:'fa-solid fa-grip',panel:false,startBg:true,alias:[]},
+  defaultnewest:{name:'Default (new)',previews:['./preview/defaultnewest.png'],orb:'fa-solid fa-grip',panel:false,alias:['newest','defaultnewest']},
+  defaultnew:{name:'Default (old)',previews:['./preview/defaultnew.png'],orb:'fa-solid fa-grip',panel:false,alias:['new','defaultnew']},
+  default:{name:'Default (oldest)',previews:['./preview/defaultolddesktop.png','./preview/defaultoldstart.png'],orb:'fa-solid fa-grip',panel:false,startBg:true,alias:[]},
   win11:{name:'Windows 11',previews:['./preview/w11.png'],orb:'fa-brands fa-windows',panel:true,alias:['windows11','w11']},
   win10:{name:'Windows 10',previews:['./preview/w10.png'],orb:'fa-brands fa-windows',panel:true,alias:['windows10','w10']},
   win7:{name:'Windows 7',previews:['./preview/w7.png'],orb:'fa-brands fa-windows',panel:true,alias:['windows7','w7']},
@@ -471,7 +472,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-au',
     name: 'Among Us',
-    url: './gplay-tmp/html/scratchget/index.html?id=523967150',
+    url: './au/index.html',
     icon: 'gear',
     cat: 'Games',
     iconUrl: 'https://static.wikia.nocookie.net/among-us-wiki/images/8/84/Among_Us.png/',
@@ -734,8 +735,17 @@ const DEFAULT_APPS = [
     resolution: 100
   },
   {
+    id: 'app-unor',
+    name: 'UNO! (MPC Version)',
+    url: './uno/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './gplay-tmp/img/uno.webp',
+    resolution: 100
+  },
+  {
     id: 'app-uno',
-    name: 'UNO!',
+    name: 'UNO! (DM Version)',
     url: './dm/index.html#/class/uno',
     icon: 'gamepad',
     cat: 'Games',

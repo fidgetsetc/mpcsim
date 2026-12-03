@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UNO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#0e3b36;--felt2:#0a2a27;--paper:#f6f1e7;--ink:#10201e;--red:#d6382f;--yellow:#e8b923;--green:#2f9e57;--blue:#2e6fd0;--gold:#f2c14e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,var(--felt) 0%,var(--felt2) 100%) fixed;color:var(--paper);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:500}
+#app{max-width:880px;margin:0 auto;padding:16px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+h1{font-size:clamp(64px,16vw,120px);margin:0;font-weight:800;letter-spacing:-.04em;line-height:.9;color:var(--red);text-shadow:4px 4px 0 var(--paper),8px 8px 0 rgba(0,0,0,.3);transform:rotate(-4deg);display:inline-block}
+h2{font-size:28px;margin:0;font-weight:800}
+p{margin:0;opacity:.85}
+.center{margin:auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center;max-width:460px;width:100%}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;background:var(--gold);color:var(--ink);cursor:pointer;font-size:17px}
+button.ghost{background:rgba(255,255,255,.1);color:var(--paper)}
+button.wide{width:100%}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:var(--paper);width:100%;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.stepper{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800}
+.stepper button{width:46px;height:46px;padding:0;font-size:24px}
+.top{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;border:2px solid transparent}
+.chip.on{border-color:var(--gold);background:rgba(242,193,78,.18)}
+.table{display:flex;gap:28px;justify-content:center;align-items:center;padding:14px 0}
+.pile{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.msg{text-align:center;min-height:24px;font-size:17px}
+.hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:auto;padding-bottom:10px}
+.card{width:62px;height:94px;border-radius:10px;border:3px solid var(--paper);display:grid;place-items:center;font-size:27px;font-weight:800;color:#fff;position:relative;overflow:hidden;user-select:none;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;width:150%;height:56%;background:rgba(255,255,255,.2);border-radius:50%;transform:rotate(-30deg)}
+.card span{position:relative;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card i{position:absolute;font-style:normal;font-size:11px;top:3px;left:5px}
+.card.big{width:88px;height:132px;font-size:38px}
+.card.back{background:var(--ink);color:var(--red);font-size:20px}
+.card.back::before{background:var(--red);opacity:.9}
+.card.back span{color:var(--paper)}
+.c-red{background:var(--red)}.c-yellow{background:var(--yellow)}.c-green{background:var(--green)}.c-blue{background:var(--blue)}
+.c-wild{background:conic-gradient(var(--red) 0 25%,var(--blue) 0 50%,var(--green) 0 75%,var(--yellow) 0)}
+.hand .card{cursor:pointer;transition:transform .12s}
+.hand .card.ok:hover,.hand .card.ok:focus-visible{transform:translateY(-12px)}
+.hand .card.no{opacity:.4;cursor:not-allowed}
+.hand.wait .card{cursor:default;transform:none}
+.dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--paper);display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px;z-index:5}
+.box{background:var(--felt2);border:2px solid var(--gold);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center;max-width:380px;width:100%;text-align:center}
+.pick{width:74px;height:74px;border-radius:16px;border:3px solid var(--paper)}
+.err{color:#ff8a80;min-height:20px;font-size:15px}
+.dirbtn{flex:1;min-width:150px;padding:18px;font-size:20px}
+.dirbtn.sel{outline:4px solid #fff}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.enter{animation:rise .45s ease-out}
+.box{animation:pop .22s ease-out}
+.card.land{animation:land .45s cubic-bezier(.2,.8,.3,1)}
+.hand .card.deal{animation:dealin .5s ease-out}
+.chip.on{animation:pulse 1.2s ease-in-out 2}
+.pick{transition:transform .12s}.pick:hover{transform:scale(1.12)}
+.cf{position:fixed;top:-20px;width:10px;height:16px;z-index:6;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes land{from{transform:translate(-140px,90px) rotate(-28deg) scale(1.3);opacity:0}60%{opacity:1}}
+@keyframes dealin{from{transform:translateY(-130px) scale(.6);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,193,78,.28)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const COLORS=['red','yellow','green','blue'];
+const app=document.getElementById('app');
+let setup={mode:'cpu',n:2,names:[],codes:[],step:0,dir:1};
+let G=null, scr='home';
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function newDeck(){const d=[];COLORS.forEach(c=>{d.push({c,v:'0'});for(let k=0;k<2;k++){for(let n=1;n<=9;n++)d.push({c,v:''+n});['skip','rev','+2'].forEach(v=>d.push({c,v}))}});for(let k=0;k<4;k++){d.push({c:'wild',v:'W'});d.push({c:'wild',v:'+4'})}return shuffle(d)}
+const sym=v=>v==='skip'?'⊘':v==='rev'?'⇄':v;
+const cardHTML=(c,cls='',extra='')=>`<div class="card c-${c.c} ${cls}" ${extra}><i>${sym(c.v)}</i><span>${sym(c.v)}</span></div>`;
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ---------- setup ---------- */
+function renderHome(){
+  const cpu=setup.mode==='cpu';
+  app.innerHTML=`<div class="center"><h1>UNO</h1>
+  <div class="row"><button class="${cpu?'':'ghost'}" data-a="mode" data-v="cpu">Play the computer</button>
+  <button class="${cpu?'ghost':''}" data-a="mode" data-v="local">Play with people here</button></div>
+  <p>${cpu?'How many computer opponents?':'How many players share this device?'}</p>
+  <div class="stepper"><button class="ghost" data-a="n" data-v="-1" aria-label="Fewer">−</button><span>${setup.n}</span><button class="ghost" data-a="n" data-v="1" aria-label="More">+</button></div>
+  <button class="wide" data-a="${cpu?'start':'codes'}">${cpu?'Deal the cards':'Set up players'}</button></div>`;
+}
+function renderCodes(){
+  const k=setup.step;
+  app.innerHTML=`<div class="center"><h2>Player ${k+1}: pick a name and secret code</h2>
+  <p>Everyone else should look away. You will type this code every time you play a card.</p>
+  <input id="nm" placeholder="Name" maxlength="14" value="${esc(setup.names[k]||'')}" autocomplete="off">
+  <input id="cd" type="password" placeholder="Secret code" maxlength="12" autocomplete="off">
+  <div class="err" id="err"></div>
+  <button class="wide" data-a="lock">Lock in code</button></div>`;
+  document.getElementById('nm').focus();
+}
+function renderDir(){
+  app.innerHTML=`<div class="center"><h2>Which way does the device get passed?</h2>
+  <div class="row"><button class="dirbtn ${setup.dir==1?'sel':'ghost'}" data-a="dir" data-v="1">Clockwise ↻</button>
+  <button class="dirbtn ${setup.dir==-1?'sel':'ghost'}" data-a="dir" data-v="-1">Counter-clockwise ↺</button></div>
+  <p>${esc(setup.names[0])} goes first. A Reverse card flips the direction.</p>
+  <button class="wide" data-a="start">Deal the cards</button></div>`;
+}
+
+/* ---------- game core ---------- */
+function startGame(){
+  const local=setup.mode==='local';
+  const bots=['Robo','Pixel','Dot','Byte','Nova'];
+  const players=local?setup.names.map((n,i)=>({name:n,code:setup.codes[i],bot:false,hand:[]}))
+    :[{name:'You',bot:false,hand:[]},...Array.from({length:setup.n},(_,i)=>({name:bots[i],bot:true,hand:[]}))];
+  const deck=newDeck();
+  players.forEach(p=>{for(let i=0;i<7;i++)p.hand.push(deck.pop())});
+  let first=deck.pop();while(first.c==='wild'||isNaN(first.v)){deck.unshift(first);first=deck.pop()}
+  G={local,players,deck,discard:[first],color:first.c,cur:0,dir:local?setup.dir:1,phase:local?'pass':'turn',msg:'Game on. Match the color or the number.',drew:false,modal:null,timer:null};
+  scr='game';render();
+}
+const topCard=()=>G.discard[G.discard.length-1];
+const playable=c=>c.c==='wild'||c.c===G.color||c.v===topCard().v;
+const nxt=(i,s=1)=>((i+G.dir*s)%G.players.length+G.players.length)%G.players.length;
+function drawN(p,n){for(let i=0;i<n;i++){if(!G.deck.length){const t=G.discard.pop();G.deck=shuffle(G.discard);G.discard=[t]}if(G.deck.length)p.hand.push(G.deck.pop())}}
+function endTurn(skip=0){
+  G.cur=nxt(G.cur,1+skip);G.drew=false;G.newIdx=-1;G.modal=null;
+  G.phase=G.local?'pass':(G.players[G.cur].bot?'bot':'turn');render();
+}
+function play(idx,color){
+  const p=G.players[G.cur],c=p.hand.splice(idx,1)[0];
+  G.discard.push(c);G.color=c.c==='wild'?color:c.c;
+  let msg=`${p.name} played ${c.c==='wild'?'a wild':c.c+' '+sym(c.v)}`+(c.c==='wild'?` (${G.color})`:'.'),skip=0;
+  if(c.v==='skip'){skip=1;msg+=` ${G.players[nxt(G.cur)].name} is skipped.`}
+  if(c.v==='rev'){G.dir*=-1;if(G.players.length===2){skip=1;msg+=' Back to the same player.'}else msg+=' Direction flipped.'}
+  if(c.v==='+2'){const v=G.players[nxt(G.cur)];drawN(v,2);skip=1;msg+=` ${v.name} draws 2.`}
+  if(c.v==='+4'){const v=G.players[nxt(G.cur)];drawN(v,4);skip=1;msg+=` ${v.name} draws 4.`}
+  if(p.hand.length===1)msg+=` ${p.name} says UNO!`;
+  G.msg=msg;
+  if(!p.hand.length){G.phase='over';G.winner=p.name;G.modal=null;return render()}
+  endTurn(skip);
+}
+function drawCard(){
+  const p=G.players[G.cur];if(G.drew)return;
+  drawN(p,1);const c=p.hand[p.hand.length-1];G.drew=true;G.newIdx=p.hand.length-1;
+  if(playable(c)){G.msg=`${p.name} drew a playable card. Play it or keep it.`;render()}
+  else{G.msg=`${p.name} drew and could not play.`;endTurn()}
+}
+function pickCard(idx){
+  const c=G.players[G.cur].hand[idx];
+  if(!playable(c)){G.msg='That card does not match the color or number.';return render()}
+  G.modal={type:c.c==='wild'?'color':null,idx};
+  if(G.modal.type)render();else play(idx);
+}
+
+/* ---------- bots ---------- */
+function botMove(){
+  const p=G.players[G.cur];
+  const choose=()=>{
+    const ok=p.hand.map((c,i)=>({c,i})).filter(x=>playable(x.c));
+    if(!ok.length)return null;
+    const non=ok.filter(x=>x.c.c!=='wild'),act=non.filter(x=>isNaN(x.c.v));
+    return (act.length?act:non.length?non:ok)[0];
+  };
+  const bestColor=()=>{const n={};p.hand.forEach(c=>{if(c.c!=='wild')n[c.c]=(n[c.c]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||COLORS[Math.floor(Math.random()*4)]};
+  let m=choose();
+  if(!m){drawN(p,1);m=choose();if(!m){G.msg=`${p.name} drew a card and passed.`;return endTurn()}}
+  const idx=m.i,w=m.c.c==='wild';
+  play(idx,w?(()=>{const t=p.hand.filter((_,i)=>i!==idx);const n={};t.forEach(c=>{if(c.c!=='wild')n[c.c]=(n[c.c]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||COLORS[Math.floor(Math.random()*4)]})():undefined);
+}
+
+/* ---------- game render ---------- */
+function renderGame(){
+  const p=G.players[G.cur];
+  if(G.phase==='over'){
+    app.innerHTML=`${Array.from({length:40},(_,i)=>`<b class="cf" style="left:${Math.random()*100}%;background:var(--${COLORS[i%4]});animation-delay:${Math.random()*1.5}s;animation-duration:${2+Math.random()*2}s"></b>`).join('')}<div class="center"><h2>${esc(G.winner)} ${G.winner==='You'?'win':'wins'}!</h2><p>${esc(G.msg)}</p>
+    <button class="wide" data-a="again">Play again</button></div>`;return;
+  }
+  if(G.phase==='pass'){
+    app.innerHTML=`<div class="center enter"><p>${esc(G.msg)}</p><h2>Pass the device ${G.dir===1?'clockwise ↻':'counter-clockwise ↺'} to</h2>
+    <h1 style="font-size:clamp(40px,12vw,84px);color:var(--gold);transform:none">${esc(p.name)}</h1>
+    <div class="pile">${cardHTML(topCard(),'big')}<span><i class="dot c-${G.color}"></i> Top card</span></div>
+    <input id="cd" type="password" placeholder="Enter your code to see your cards" autocomplete="off"><div class="err" id="err"></div>
+    <button class="wide" data-a="unlock">Show my cards</button></div>`;document.getElementById('cd').focus();return;
+  }
+  const me=G.local?p:G.players[0],myTurn=G.local||G.cur===0;const landed=G.discard.length!==G.seen;G.seen=G.discard.length;
+  const chips=G.players.map((q,i)=>`<div class="chip ${i===G.cur?'on':''}">${esc(q.name)} · ${q.hand.length}</div>`).join('');
+  const hand=me.hand.map((c,i)=>cardHTML(c,(i===G.newIdx?'deal ':'')+(myTurn&&G.phase==='turn'?(playable(c)?'ok':'no'):''),`tabindex="0" role="button" data-a="card" data-v="${i}" aria-label="${c.c} ${c.v}"`)).join('');
+  let modal='';G.newIdx=-1;
+  if(G.modal&&G.modal.type==='code')modal=`<div class="modal"><div class="box"><h2>${esc(p.name)}, enter your code</h2>
+    <input id="cd" type="password" placeholder="Secret code" autocomplete="off"><div class="err" id="err"></div>
+    <div class="row"><button class="ghost" data-a="cancel">Cancel</button><button data-a="check">Play card</button></div></div></div>`;
+  if(G.modal&&G.modal.type==='color')modal=`<div class="modal"><div class="box"><h2>Choose a color</h2><div class="row">
+    ${COLORS.map(c=>`<button class="pick c-${c}" data-a="color" data-v="${c}" aria-label="${c}"></button>`).join('')}</div></div></div>`;
+  app.innerHTML=`<div class="top">${chips}</div>
+  <div class="table"><div class="pile"><div class="card back ${myTurn&&!G.drew&&G.phase==='turn'?'':''}" ${myTurn&&G.phase==='turn'&&!G.drew?'tabindex="0" role="button" data-a="draw" style="cursor:pointer"':''}><span>UNO</span></div>Draw (${G.deck.length})</div>
+  <div class="pile">${cardHTML(topCard(),'big'+(landed?' land':''))}<span><i class="dot c-${G.color}"></i> ${G.dir===1?'↻':'↺'}</span></div></div>
+  <div class="msg" aria-live="polite">${esc(G.msg)}</div>
+  ${G.drew&&myTurn?'<div class="row"><button class="ghost" data-a="keep">Keep it and pass</button></div>':''}
+  <div class="hand ${myTurn&&G.phase==='turn'?'':'wait'}">${hand}</div>${modal}`;
+  const cd=document.getElementById('cd');if(cd)cd.focus();
+  if(G.phase==='bot'&&!G.timer)G.timer=setTimeout(()=>{G.timer=null;botMove()},1000);
+}
+function render(){scr==='home'?renderHome():scr==='codes'?renderCodes():scr==='dir'?renderDir():renderGame()}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+  if(a==='mode'){setup.mode=v;setup.n=v==='cpu'?Math.min(setup.n,5):Math.max(setup.n,2);render()}
+  else if(a==='n'){const lo=setup.mode==='cpu'?1:2,hi=setup.mode==='cpu'?5:6;setup.n=Math.max(lo,Math.min(hi,setup.n+ +v));render()}
+  else if(a==='codes'){setup.step=0;setup.names=[];setup.codes=[];scr='codes';render()}
+  else if(a==='lock'){
+    const nm=document.getElementById('nm').value.trim(),cd=document.getElementById('cd').value;
+    if(!nm||!cd){document.getElementById('err').textContent='Enter both a name and a code.';return}
+    setup.names[setup.step]=nm;setup.codes[setup.step]=cd;setup.step++;
+    if(setup.step>=setup.n){scr='dir'}render();
+  }
+  else if(a==='dir'){setup.dir=+v;render()}
+  else if(a==='start')startGame();
+  else if(a==='unlock'){
+    const el=document.getElementById('cd');
+    if(el.value!==G.players[G.cur].code){const b=document.querySelector('.center');document.getElementById('err').textContent='Wrong code. Try again.';b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');el.value='';el.focus();return}
+    G.phase='turn';render();
+  }
+  else if(a==='card'&&G.phase==='turn'&&!G.modal&&(G.local||G.cur===0))pickCard(+v);
+  else if(a==='draw')drawCard();
+  else if(a==='keep'){G.msg=`${G.players[G.cur].name} kept the card.`;endTurn()}
+  else if(a==='cancel'){G.modal=null;render()}
+  else if(a==='check'){
+    const p=G.players[G.cur],val=document.getElementById('cd').value;
+    if(val!==p.code){const b=document.querySelector('.box');document.getElementById('err').textContent='Wrong code. Try again.';b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+    const c=p.hand[G.modal.idx];
+    if(c.c==='wild'){G.modal={type:'color',idx:G.modal.idx};render()}else play(G.modal.idx);
+  }
+  else if(a==='color')play(G.modal.idx,v);
+  else if(a==='again'){scr='home';G=null;render()}
+});
+app.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const b=app.querySelector('[data-a="check"],[data-a="lock"],[data-a="unlock"]');if(b&&e.target.tagName==='INPUT')b.click();
+    else if(e.target.dataset&&e.target.dataset.a)e.target.click()}
+});
+render();
+</script>
+</body>
+</html>
