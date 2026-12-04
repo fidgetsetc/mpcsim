@@ -228,6 +228,16 @@ select.pk-hidden{display:none!important}
 .hue-wrap input::-moz-range-track{background:transparent;height:16px}
 .hue-wrap input::-moz-range-thumb{width:6px;height:18px;background:#fff;border:2px solid #000;border-radius:3px}
 
+/* ── Dialog window (alert/confirm/prompt from apps, url "__msg__") ── */
+.msg-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px;background:#1b1b1b;color:#eee;font:13px 'Segoe UI',system-ui,sans-serif;overflow:hidden;user-select:text}
+body[data-color-mode="light"] .msg-body{background:#fafafa;color:#212121}
+body[data-theme="win7"] .msg-body{margin:0 7px 7px}
+.msg-meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;opacity:.8;flex-shrink:0}
+.msg-meta b{font-weight:600}
+.msg-data{flex:1;margin:0;padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px Consolas,'Courier New',monospace;background:rgba(128,128,128,.14);border:1px solid rgba(128,128,128,.3);user-select:text}
+.msg-foot{display:flex;gap:8px;justify-content:flex-end;flex-shrink:0}
+.msg-foot button{padding:5px 14px;cursor:pointer;font:inherit}
+
 /* ── Task Manager (built-in app, url "__taskmgr__") ── */
 .tm-body{flex:1;position:relative;background:#1b1b1b;color:#eee;font:13px 'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 body[data-color-mode="light"] .tm-body{background:#fafafa;color:#212121}
@@ -917,6 +927,11 @@ body[data-theme="defaultnewest"] .desktop-icon .di-label.dn-dscroll{height:34px;
 body[data-theme="defaultnewest"] .desktop-icon .di-label.dn-dscroll .dn-dmq{animation:dn-marquee-y var(--dn-dur,4s) ease-in-out infinite alternate}
 body[data-theme="defaultnewest"] .desktop-icon.icon-dragging .di-label .dn-dmq{animation-play-state:paused}
 body[data-theme="defaultnewest"] .desktop-icon .di-label{width:90px;margin:0;padding:0 2px;color:#fff;font-size:14px;line-height:17px;max-height:35px;flex-shrink:0;overflow:hidden;text-align:center;background:none;border-radius:0;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+/* Default (newest): desktop icon size (right-click the desktop). --dn-isz = 0.75 / 1 / 1.25 / 1.5 */
+body[data-theme="defaultnewest"] .desktop-icon{width:max(90px,calc(90px*var(--dn-isz,1)));height:calc(38px + 90px*var(--dn-isz,1))}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap{width:calc(90px*var(--dn-isz,1));height:calc(90px*var(--dn-isz,1))}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap i{font-size:calc(39px*var(--dn-isz,1))!important}
+body[data-theme="defaultnewest"] .desktop-icon .di-label{width:max(90px,calc(90px*var(--dn-isz,1)))}
 body[data-theme="defaultnewest"] #desktop-credit{bottom:calc(var(--dn-tb-h) + 7px)}
 
 /* ── floating panel: docks to full width while a window is maximized ── */
@@ -988,7 +1003,7 @@ body[data-theme="defaultnewest"] .dn-btns{position:absolute;top:7px;right:9px;di
 body[data-theme="defaultnewest"] .dn-btns .dn-btn:first-child{display:none}
 body[data-theme="defaultnewest"] .dn-btn{width:63px;height:26px;margin:0;border:2px solid #fff;border-radius:0;font:15px var(--font)}
 /* pinned apps: 5 columns */
-body[data-theme="defaultnewest"] #dn-list{position:absolute;left:0;top:41px;right:33px;bottom:0;display:grid;grid-template-columns:repeat(5,74px);grid-auto-rows:min-content;row-gap:12px;justify-content:start;align-content:start;padding:1px 0 12px 5px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+body[data-theme="defaultnewest"] #dn-list{position:absolute;left:0;top:41px;right:33px;bottom:0;display:grid;grid-template-columns:repeat(var(--dn-cols,5),74px);grid-auto-rows:min-content;row-gap:12px;justify-content:start;align-content:start;padding:1px 0 12px 5px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 body[data-theme="defaultnewest"] #dn-list::-webkit-scrollbar,
 body[data-theme="defaultnewest"] #dn-grid::-webkit-scrollbar{display:none}
 body[data-theme="defaultnewest"] .dn-row,
@@ -1006,7 +1021,7 @@ body[data-theme="defaultnewest"] .dn-row .dn-name{height:16px}
 body[data-theme="defaultnewest"] .dn-cell .dn-name{min-height:16px}
 body[data-theme="defaultnewest"] .dn-cell .dn-name.dn-scrolling{height:32px}
 /* all apps: grid starts after the left tab */
-body[data-theme="defaultnewest"] #dn-grid{flex:1;min-height:0;margin-top:41px;padding:1px 3px 9px 42px;grid-template-columns:repeat(5,74px);row-gap:12px;justify-content:start;align-content:start;scrollbar-width:none}
+body[data-theme="defaultnewest"] #dn-grid{flex:1;min-height:0;margin-top:41px;padding:1px 3px 9px 42px;grid-template-columns:repeat(var(--dn-cols,5),74px);row-gap:12px;justify-content:start;align-content:start;scrollbar-width:none}
 body[data-theme="defaultnewest"] #dn-all p{flex:none;margin:0!important;padding:4px 11px 5px 42px;max-height:37px;overflow:auto;font-size:9px;line-height:11px;color:#a6a6a6;scrollbar-width:none}
 @media (max-width:560px){body[data-theme="defaultnewest"] #dn-grid{padding-left:48px}}
 
@@ -2448,7 +2463,7 @@ body.ip-fab-on #ip-fab{display:block}
     </main>
   </div>
   <div id="setup-done"><div class="sd-ring"><i class="fa-solid fa-check"></i></div><div id="sd-text"></div></div>
-  <input type="file" id="setup-cfg" accept=".json,application/json" style="display:none">
+  <input type="file" id="setup-cfg" accept=".zip,.json,application/zip,application/json" style="display:none">
 </div>
 
 <!-- Lock Screen -->
@@ -2781,11 +2796,17 @@ body.ip-fab-on #ip-fab{display:block}
         <option value="light">Light</option>
         <option value="system">System</option>
       </select>
+      <span class="f-label">App dialogs (confirm / prompt)</span>
+      <select class="f-sel" id="s-dialog-mode">
+        <option value="native">Show normally (browser dialog)</option>
+        <option value="rewrite">Show in windows — rewrites the app's code (experimental)</option>
+      </select>
+      <div class="wp-hint">alert() always opens in a window of its own. confirm() and prompt() wait for an answer, so by default they show the browser's dialog. "Show in windows" rewrites apps from this site as they load so these two can use a window with real OK / Cancel buttons and an input field; anything it cannot rewrite still shows the browser's dialog. Applies to apps opened after you press Apply.</div>
     </div>
     <div class="modal-foot">
       <button class="btn-s" onclick="doExport()"><i class="fa fa-download"></i> Export</button>
       <button class="btn-s" onclick="document.getElementById('imp-file').click()"><i class="fa fa-upload"></i> Import</button>
-      <input type="file" id="imp-file" accept=".json" style="display:none" onchange="doImport(this)">
+      <input type="file" id="imp-file" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="doImport(this)">
       <button class="btn-s" onclick="openModal('m-reset')"><i class="fa fa-redo"></i> Reset</button>
       <button class="btn-s" onclick="closeModal();runSetupAgain()" style="margin-right:auto;"><i class="fa fa-wand-magic-sparkles"></i> Setup</button>
       <button class="btn-p" onclick="saveSettings()">Apply</button>
@@ -2910,6 +2931,37 @@ body.ip-fab-on #ip-fab{display:block}
       <button class="btn-s" onclick="closeModal()">Cancel</button>
     </div>
   </div>
+  <div class="modal" id="m-export" style="display:none">
+    <div class="modal-head"><h2>Export Settings</h2></div>
+    <div class="modal-body">
+      <p style="color:var(--ui-fg,#ddd);font-size:13px;margin-bottom:14px;">Your settings are saved as a ZIP file.</p>
+      <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;cursor:pointer;color:var(--ui-fg,#ddd);font-size:13px;">
+        <input type="checkbox" id="exp-appdata" style="width:auto;margin-top:2px;"> <span>Also attempt to export app data (localStorage &amp; IndexedDB)</span>
+      </label>
+      <div class="wp-hint">Apps can only be read while they are open, so data is saved while an app runs. Only apps you opened since this feature arrived have anything to export, and apps from other websites only take part if they include the helper script.</div>
+      <div id="exp-appdata-info" class="wp-hint" style="margin-top:8px"></div>
+      <button class="btn-s" style="margin-top:10px" onclick="APPDATA.copyHelper()"><i class="fa fa-copy"></i> Copy helper script for other apps</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-p" id="exp-go" onclick="runExport()">Export</button>
+      <button class="btn-s" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+  <div class="modal" id="m-import" style="display:none">
+    <div class="modal-head"><h2>Import Settings</h2></div>
+    <div class="modal-body">
+      <p style="color:var(--ui-fg,#ddd);font-size:13px;margin-bottom:12px;">This file also contains saved app data for: <strong id="imp-appdata-list"></strong></p>
+      <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:10px;cursor:pointer;color:var(--ui-fg,#ddd);font-size:13px;">
+        <input type="checkbox" id="imp-appdata" checked style="width:auto;margin-top:2px;"> <span>Restore app data (localStorage &amp; IndexedDB)</span>
+      </label>
+      <div class="wp-hint">Restoring overwrites the matching keys and database tables inside those apps. Apps from other websites get their data the next time you open them.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-p" onclick="confirmImport()">Import</button>
+      <button class="btn-s" onclick="_pendingImport=null;closeModal()">Cancel</button>
+    </div>
+  </div>
+
   <div class="modal" id="m-reset" style="display:none">
     <div class="modal-head"><h2>Reset Settings</h2></div>
     <div class="modal-body">
@@ -3243,11 +3295,13 @@ try{ // default boot options chosen in the boot menu for future boots
   const _bd=JSON.parse(localStorage.getItem('mpc_bootmode')||'null');
   if(_bd&&typeof _bd==='object'){BOOT.plugins=_bd.plugins!==false;BOOT.guest=!!_bd.guest;BOOT.oneApp=typeof _bd.oneApp==='string'?_bd.oneApp:null;BOOT.quick=!!_bd.quick;BOOT.quickVideo=typeof _bd.quickVideo==='boolean'?_bd.quickVideo:null;}
 }catch(e){}
+// ?safe in the address: boot in safe mode (plugins off), like the boot manager's safe mode;  ?safe=0 / false / off turns it back off
+if(/[?&]safe(=(?!0\b|false\b|off\b|no\b)[^&#]*|&|#|$)/i.test(location.search))BOOT.plugins=false;
 let S = {
   accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false, maxApps:false, ipWidgets:true, ipFab:null,
   pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnewest', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
   titlebarHeight:32, panelSize:0, cursor:'default', cursorHue:0, cursorSize:32,
-  menuW:0, menuH:0, colorMode:'dark', mix:{}, notifySound:'',
+  menuW:0, menuH:0, colorMode:'dark', dialogMode:'native', mix:{}, notifySound:'', dnIconScale:1, dnSnap:true,
   apps: JSON.parse(JSON.stringify(DEFAULT_APPS)),
   tiles: JSON.parse(JSON.stringify(DEFAULT_TILES)),
   dicons: JSON.parse(JSON.stringify(DEFAULT_DICONS)),
@@ -3269,10 +3323,11 @@ const SOUND_FILES={
   unlock:        './sounds/unlock.ogg',          // lock screen dismissed / logging in
   padlock:          './sounds/openpadlock.ogg',            // Open padlock screen
   lock:          './sounds/lock.ogg',            // Power > Lock
-  shutdown:      './sounds/shutdown.wav',        // Power > Shut Down (plays with the outro video)
+  shutdown:      './sounds/shutdown.ogg',        // Power > Shut Down (plays with the outro video)
   startOpen:     './sounds/open_menu.ogg',      // Start screen / Menu panel opens
   startClose:    './sounds/close_menu.wav',     // Start screen / Menu panel closes
   appsOpen:      '',       // All apps list opens
+  swish:         './sounds/swish.mp3',           // Default (newest) theme only: Menu <-> All apps swipe/switch. Put your sound path here ('' = off)
   windowOpen:    './sounds/open.ogg',     // an app window opens
   windowClose:   './sounds/close.wav',    // an app window closes
   windowMinimize:'./sounds/minimize.ogg', // window minimized
@@ -3404,7 +3459,9 @@ const SFX={
       const set=SFX._live[name]||(SFX._live[name]=new Set());
       set.add(a);a.addEventListener('ended',()=>set.delete(a),{once:true});a.addEventListener('error',()=>set.delete(a),{once:true});
       const p=a.play();if(p&&p.catch)p.catch(()=>{set.delete(a);});
+      return a;
     }catch(e){}
+    return null;
   },
   stop(name){const s=SFX._live[name];if(!s)return;s.forEach(a=>{try{a.pause();}catch(e){}});s.clear();},
   stopAll(){Object.keys(SFX._live).forEach(SFX.stop);},
@@ -3792,7 +3849,7 @@ function loadS(){
   try{
     const d=localStorage.getItem('win81');
     if(d){const p=JSON.parse(d);
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab','mix','notifySound'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab','mix','notifySound','dnIconScale','dnSnap'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
       if(p.tiles&&p.tiles.length)S.tiles=p.tiles;
       if(p.dicons&&p.dicons.length)S.dicons=p.dicons;
       if(p.groups&&p.groups.length)S.groups=p.groups;
@@ -3805,16 +3862,652 @@ function saveS(){
   if(BOOT.guest)return;
   try{const{openWins,nextWin,...r}=S;localStorage.setItem('win81',JSON.stringify(r));}catch(e){}
 }
-function doExport(){
-  const{openWins,nextWin,...r}=S;
-  const b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='win81.json';a.click();
+/* ══════════════════════════════════
+   ZIP — tiny reader/writer (stored or deflate-raw) so exports can hold several files
+══════════════════════════════════ */
+const ZIP={
+  _t:null,
+  crc32(u8){
+    if(!ZIP._t){const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}ZIP._t=t;}
+    let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=ZIP._t[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;
+  },
+  async _pipe(u8,stream){return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer());},
+  async _deflate(u8){if(typeof CompressionStream==='undefined')return null;try{return await ZIP._pipe(u8,new CompressionStream('deflate-raw'));}catch(e){return null;}},
+  async _inflate(u8){
+    if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot read compressed ZIP files');
+    return ZIP._pipe(u8,new DecompressionStream('deflate-raw'));
+  },
+  // files: [{name:'a/b.json', data:string|Uint8Array}]  ->  Blob
+  async build(files){
+    const enc=new TextEncoder(),parts=[],central=[];let off=0;
+    const n=new Date(),dd=(((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate())&0xFFFF,tt=((n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1))&0xFFFF;
+    for(const f of files){
+      const name=enc.encode(f.name),raw=typeof f.data==='string'?enc.encode(f.data):f.data,crc=ZIP.crc32(raw);
+      let data=raw,method=0;
+      if(raw.length>64){const d=await ZIP._deflate(raw);if(d&&d.length<raw.length){data=d;method=8;}}
+      const lh=new DataView(new ArrayBuffer(30));
+      lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,method,true);lh.setUint16(10,tt,true);lh.setUint16(12,dd,true);
+      lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,raw.length,true);lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
+      parts.push(lh.buffer,name,data);
+      const ch=new DataView(new ArrayBuffer(46));
+      ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,method,true);ch.setUint16(12,tt,true);ch.setUint16(14,dd,true);
+      ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,raw.length,true);ch.setUint16(28,name.length,true);ch.setUint32(42,off,true);
+      central.push(ch.buffer,name);
+      off+=30+name.length+data.length;
+    }
+    const cdSize=central.reduce((s,b)=>s+b.byteLength,0);
+    const end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,off,true);
+    return new Blob([...parts,...central,end.buffer],{type:'application/zip'});
+  },
+  // ArrayBuffer -> Map(name -> Uint8Array)
+  async read(buf){
+    const u8=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
+    for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+    if(e<0)throw new Error('Not a ZIP file');
+    const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=new Map(),dec=new TextDecoder();
+    for(let i=0;i<cnt;i++){
+      if(dv.getUint32(p,true)!==0x02014b50)throw new Error('Damaged ZIP file');
+      const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+      const name=dec.decode(u8.subarray(p+46,p+46+nl));
+      const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(ds,ds+cs);
+      if(!name.endsWith('/')){
+        if(method===0)out.set(name,raw.slice());
+        else if(method===8)out.set(name,await ZIP._inflate(raw));
+        else throw new Error('Unsupported ZIP compression');
+      }
+      p+=46+nl+xl+cl;
+    }
+    return out;
+  }
+};
+
+/* ══════════════════════════════════
+   APP DATA AGENT — reads / writes localStorage + IndexedDB of ONE window.
+   Fully self-contained on purpose: its source is also what the "helper script" for third-party apps is made from.
+   Run it inside an app (  mpcAppDataAgent(window).install()  ) and the host can ask it for its storage over postMessage.
+══════════════════════════════════ */
+function mpcAppDataAgent(win){
+  win=win||window;
+  let bytes=0,cap=64*1024*1024;
+  const add=n=>{bytes+=n;if(bytes>cap)throw new Error('too large');};
+  const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return win.btoa(s);};
+  const unb64=s=>{const b=win.atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
+  // value -> JSON-safe tagged value (IndexedDB can hold Dates, Blobs, typed arrays, Maps ...)
+  async function enc(v,seen){
+    if(v===null||typeof v==='boolean')return v;
+    if(typeof v==='string'){add(v.length);return v;}
+    if(typeof v==='number')return Number.isFinite(v)&&!Object.is(v,-0)?v:{$t:'num',v:Object.is(v,-0)?'-0':String(v)};
+    if(v===undefined)return {$t:'undef'};
+    if(typeof v==='bigint')return {$t:'big',v:v.toString()};
+    if(typeof v!=='object')return null;
+    seen=seen||new Set();if(seen.has(v)||seen.size>200)return null;seen.add(v);
+    try{
+      if(v instanceof win.Date)return {$t:'date',v:v.getTime()};
+      if(v instanceof win.ArrayBuffer){const s=b64(new Uint8Array(v));add(s.length);return {$t:'ab',v:s};}
+      if(win.ArrayBuffer.isView(v)){const s=b64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));add(s.length);return {$t:'ta',c:v.constructor.name,v:s};}
+      if(typeof win.Blob!=='undefined'&&v instanceof win.Blob){const s=b64(new Uint8Array(await v.arrayBuffer()));add(s.length);return {$t:'blob',type:v.type,name:v.name,mod:v.lastModified,v:s};}
+      if(v instanceof win.Map){const o=[];for(const [k,x] of v)o.push([await enc(k,seen),await enc(x,seen)]);return {$t:'map',v:o};}
+      if(v instanceof win.Set){const o=[];for(const x of v)o.push(await enc(x,seen));return {$t:'set',v:o};}
+      if(v instanceof win.RegExp)return {$t:'re',s:v.source,f:v.flags};
+      if(Array.isArray(v)){const o=[];for(let i=0;i<v.length;i++)o.push(await enc(v[i],seen));return o;}
+      const o={};for(const k of Object.keys(v)){add(k.length);o[k]=await enc(v[k],seen);}
+      return Object.prototype.hasOwnProperty.call(o,'$t')?{$t:'obj',v:o}:o;
+    }finally{seen.delete(v);}
+  }
+  function dec(v){
+    if(v===null||typeof v!=='object')return v;
+    if(Array.isArray(v))return v.map(dec);
+    switch(v.$t){
+      case 'num':return v.v==='-0'?-0:Number(v.v);
+      case 'undef':return undefined;
+      case 'big':return BigInt(v.v);
+      case 'date':return new win.Date(v.v);
+      case 'ab':return unb64(v.v).buffer;
+      case 'ta':{const u=unb64(v.v);return v.c==='DataView'?new win.DataView(u.buffer):new (win[v.c]||win.Uint8Array)(u.buffer);}
+      case 'blob':{const u=unb64(v.v);return v.name!==undefined?new win.File([u],v.name,{type:v.type,lastModified:v.mod}):new win.Blob([u],{type:v.type});}
+      case 'map':return new win.Map(v.v.map(([k,x])=>[dec(k),dec(x)]));
+      case 'set':return new win.Set(v.v.map(dec));
+      case 're':return new win.RegExp(v.s,v.f);
+      case 'obj':{const o={};for(const k in v.v)o[k]=dec(v.v[k]);return o;}
+    }
+    const o={};for(const k in v)o[k]=dec(v[k]);return o;
+  }
+  const openDb=(name,ver,up)=>new Promise((res,rej)=>{
+    const r=ver===undefined?win.indexedDB.open(name):win.indexedDB.open(name,ver);
+    const t=setTimeout(()=>rej(new Error('blocked')),5000);
+    if(up)r.onupgradeneeded=()=>up(r.result,r.transaction);
+    r.onsuccess=()=>{clearTimeout(t);res(r.result);};r.onerror=()=>{clearTimeout(t);rej(r.error);};
+  });
+  const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+  async function dumpDb(name){
+    const db=await openDb(name);
+    try{
+      const names=[...db.objectStoreNames],raw=[];
+      if(names.length){
+        const tx=db.transaction(names,'readonly');
+        const jobs=names.map(n=>{const s=tx.objectStore(n);return Promise.all([req(s.getAllKeys()),req(s.getAll())]).then(([k,v])=>({s,k,v}));});
+        const got=await Promise.all(jobs);
+        got.forEach(g=>raw.push({name:g.s.name,keyPath:g.s.keyPath,autoIncrement:g.s.autoIncrement,
+          indexes:[...g.s.indexNames].map(i=>{const x=g.s.index(i);return {name:x.name,keyPath:x.keyPath,unique:x.unique,multiEntry:x.multiEntry};}),k:g.k,v:g.v}));
+      }
+      const stores=[];
+      for(const s of raw){const records=[];for(let i=0;i<s.v.length;i++)records.push({k:await enc(s.k[i]),v:await enc(s.v[i])});
+        stores.push({name:s.name,keyPath:s.keyPath,autoIncrement:s.autoIncrement,indexes:s.indexes,records});}
+      return {name,version:db.version,stores};
+    }finally{db.close();}
+  }
+  async function restoreDb(d){
+    let db;
+    try{
+      db=await openDb(d.name,d.version,(db,tx)=>{
+        for(const s of d.stores){
+          const st=db.objectStoreNames.contains(s.name)?tx.objectStore(s.name):db.createObjectStore(s.name,{keyPath:s.keyPath,autoIncrement:s.autoIncrement});
+          for(const ix of s.indexes)if(!st.indexNames.contains(ix.name))st.createIndex(ix.name,ix.keyPath,{unique:ix.unique,multiEntry:ix.multiEntry});
+        }
+      });
+    }catch(e){db=await openDb(d.name);}   // a newer version already exists: write into the stores it has
+    try{
+      const names=d.stores.map(s=>s.name).filter(n=>db.objectStoreNames.contains(n));
+      if(!names.length)return 0;
+      let n=0;
+      await new Promise((res,rej)=>{
+        const tx=db.transaction(names,'readwrite');
+        for(const s of d.stores){
+          if(!names.includes(s.name))continue;
+          const st=tx.objectStore(s.name);st.clear();
+          for(const r of s.records){
+            try{const q=st.keyPath!==null?st.put(dec(r.v)):st.put(dec(r.v),dec(r.k));q.onerror=e=>e.preventDefault();n++;}catch(e){}
+          }
+        }
+        tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('aborted'));
+      });
+      return n;
+    }finally{db.close();}
+  }
+  // ask an <iframe> element for its storage (it answers only if it runs the helper script)
+  const ask=(el,type,payload,ms)=>new Promise(res=>{
+    let cw=null;try{cw=el.contentWindow;}catch(e){}
+    if(!cw)return res(null);
+    const id='ad-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);let t;
+    const off=()=>{clearTimeout(t);win.removeEventListener('message',on);};
+    const on=e=>{if(e.source!==cw)return;const m=e.data;if(!m||m.mpcAppData!=='reply'||m.id!==id)return;off();res(m);};
+    win.addEventListener('message',on);
+    t=setTimeout(()=>{off();res(null);},ms||2500);
+    try{cw.postMessage(Object.assign({mpcAppData:'request',id,type},payload||{}),'*');}catch(e){off();res(null);}
+  });
+  const sameOrigin=el=>{try{return !!el.contentWindow.document;}catch(e){return false;}};
+  const frameList=w=>{try{return [].slice.call(w.document.querySelectorAll('iframe,frame'));}catch(e){return [];}};
+  // frames nested inside window w: same-origin ones share w's storage so we only look further inside them,
+  // other-origin ones are asked (and ask their own frames in turn)
+  async function nested(w,depth){
+    depth=depth||0;const out=[];if(depth>4)return out;
+    const list=frameList(w);
+    for(let i=0;i<list.length;i++){
+      const f=list[i],src=f.getAttribute('src')||'';
+      if(sameOrigin(f)){const sub=await nested(f.contentWindow,depth+1);if(sub.length)out.push({i,src,frames:sub});}
+      else{const m=await ask(f,'dump',null,1500);if(m&&m.ok)out.push({i,src,data:m.data});}
+    }
+    return out;
+  }
+  async function restoreNested(w,frames,depth){
+    depth=depth||0;let n=0;if(depth>4||!Array.isArray(frames))return n;
+    const list=frameList(w);
+    for(const fr of frames){
+      const f=list[fr.i];if(!f||(f.getAttribute('src')||'')!==fr.src)continue;
+      if(fr.frames&&sameOrigin(f))n+=await restoreNested(f.contentWindow,fr.frames,depth+1);
+      if(fr.data){const m=await ask(f,'restore',{data:fr.data},8000);if(m&&m.ok)n++;}
+    }
+    return n;
+  }
+  // skip = {ls:key=>bool, idb:name=>bool}: things that belong to the host itself and must not be exported / overwritten
+  async function dump(skip,limit,opts){
+    bytes=0;cap=limit||cap;skip=skip||{};
+    const out={v:1,ls:{},idb:[],errors:[]};
+    try{for(let i=0;i<win.localStorage.length;i++){const k=win.localStorage.key(i);if(skip.ls&&skip.ls(k))continue;const val=win.localStorage.getItem(k);add(k.length+val.length);out.ls[k]=val;}}catch(e){out.errors.push('localStorage: '+(e.message||e));}
+    try{
+      if(win.indexedDB&&win.indexedDB.databases){
+        for(const d of await win.indexedDB.databases()){
+          if(!d.name||(skip.idb&&skip.idb(d.name)))continue;
+          try{out.idb.push(await dumpDb(d.name));}catch(e){out.errors.push('IndexedDB '+d.name+': '+(e.message||e));}
+        }
+      }else out.errors.push('IndexedDB: this browser cannot list databases');
+    }catch(e){out.errors.push('IndexedDB: '+(e.message||e));}
+    if(opts&&opts.children){try{const fr=await nested(win,0);if(fr.length)out.frames=fr;}catch(e){}}
+    return out;
+  }
+  async function restore(data,skip,opts){
+    skip=skip||{};const res={ls:0,records:0,errors:[]};
+    if(!data||typeof data!=='object')return res;
+    try{for(const k in (data.ls||{})){if(skip.ls&&skip.ls(k))continue;win.localStorage.setItem(k,data.ls[k]);res.ls++;}}catch(e){res.errors.push('localStorage: '+(e.message||e));}
+    for(const d of (data.idb||[])){
+      if(!d||!d.name||(skip.idb&&skip.idb(d.name)))continue;
+      try{res.records+=await restoreDb(d);}catch(e){res.errors.push('IndexedDB '+d.name+': '+(e.message||e));}
+    }
+    if(opts&&opts.children&&data.frames){try{res.frames=await restoreNested(win,data.frames);}catch(e){}}
+    return res;
+  }
+  // inside a third-party app: answer the host's requests (only from the window that embeds this page)
+  function install(){
+    win.addEventListener('message',async e=>{
+      if(e.source!==win.parent&&e.source!==win.top)return;   // only the page that embeds us
+      const m=e.data;if(!m||m.mpcAppData!=='request')return;
+      let r;
+      try{r=m.type==='dump'?{ok:true,data:await dump(null,null,{children:true})}:m.type==='restore'?{ok:true,res:await restore(m.data,null,{children:true})}:{ok:false};}
+      catch(err){r={ok:false,error:String((err&&err.message)||err)};}
+      try{e.source.postMessage(Object.assign({mpcAppData:'reply',id:m.id},r),'*');}catch(_){}
+    });
+  }
+  return {dump,restore,install,enc,dec,nested,restoreNested};
 }
-function doImport(inp){
-  const f=inp.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=e=>{try{Object.assign(S,JSON.parse(e.target.result));saveS();applyTheme();renderAll();notify('Settings imported!');closeModal();}catch{notify('Invalid file');}};
-  r.readAsText(f);inp.value='';
+const APPDATA_AGENT=mpcAppDataAgent(window);
+const APPDATA_HELPER='('+mpcAppDataAgent.toString()+')(window).install();';
+
+/* ══════════════════════════════════
+   APP DATA — remembers each app's localStorage / IndexedDB so it can go into the settings ZIP.
+   A site can only read an app's storage while the app is open, so it is captured while an app window is open
+   (shortly after it loads, every 30 s, and when it closes). Only apps opened since this feature exists have data.
+   • Apps on the same origin as this page (blob / local files) are read directly (minus this page's own keys).
+   • Apps from other websites are asked over postMessage and only answer if they include the helper script.
+══════════════════════════════════ */
+const APPDATA={
+  DB:'mpc_appdata',_db:null,_mem:{snap:new Map(),pending:new Map()},_timers:new Map(),_busy:new Set(),
+  hostLS:k=>k==='manualThemes'||/^(win81|mpc_)/.test(k),
+  hostIDB:n=>n===APPDATA.DB,
+  _skip(){return {ls:APPDATA.hostLS,idb:APPDATA.hostIDB};},
+  async _open(){
+    if(APPDATA._db)return APPDATA._db;
+    if(typeof indexedDB==='undefined'||BOOT.guest)return null;
+    try{
+      APPDATA._db=await new Promise((res,rej)=>{
+        const r=indexedDB.open(APPDATA.DB,1);
+        r.onupgradeneeded=()=>{['snap','pending'].forEach(n=>{if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'key'});});};
+        r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+      });
+    }catch(e){APPDATA._db=null;}
+    return APPDATA._db;
+  },
+  async _op(store,mode,fn){
+    const db=await APPDATA._open();
+    if(!db)return null;
+    return new Promise(res=>{try{const tx=db.transaction(store,mode),r=fn(tx.objectStore(store));tx.oncomplete=()=>res(r?r.result:undefined);tx.onerror=tx.onabort=()=>res(null);}catch(e){res(null);}});
+  },
+  async all(store){const db=await APPDATA._open();if(!db)return [...APPDATA._mem[store].values()].map(APPDATA._fix).filter(Boolean);return ((await APPDATA._op(store,'readonly',s=>s.getAll()))||[]).map(APPDATA._fix).filter(Boolean);},
+  async get(store,key){const db=await APPDATA._open();if(!db)return APPDATA._fix(APPDATA._mem[store].get(key));return APPDATA._fix(await APPDATA._op(store,'readonly',s=>s.get(key)));},
+  _fix(r){if(!r||typeof r!=='object')return null;if(!Array.isArray(r.apps))r.apps=[];return r;},   // never trust a stored record's shape
+  async put(store,rec){const db=await APPDATA._open();if(!db){APPDATA._mem[store].set(rec.key,rec);return;}await APPDATA._op(store,'readwrite',s=>s.put(rec));},
+  async del(store,key){const db=await APPDATA._open();if(!db){APPDATA._mem[store].delete(key);return;}await APPDATA._op(store,'readwrite',s=>s.delete(key));},
+
+  // which storage bucket an app lives in
+  keyOf(app){
+    let o='null';
+    try{o=new URL(app.url,location.href).origin;}catch(e){}
+    const host=o!=='null'&&o===location.origin;
+    return {key:host?'host':(o!=='null'?o:'app:'+app.id),origin:o,host};
+  },
+  async _register(app,k){
+    let rec=await APPDATA.get('snap',k.key);
+    if(!rec)rec={key:k.key,origin:k.origin,host:k.host,apps:[],ts:0,data:null,note:''};
+    if(!rec.apps.some(a=>a.id===app.id))rec.apps.push({id:app.id,name:app.name});
+    await APPDATA.put('snap',rec);
+    return rec;
+  },
+  _ask(frame,type,payload,ms){
+    return new Promise(res=>{
+      const id='ad-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+      let t;const on=e=>{
+        if(!frame.contentWindow||e.source!==frame.contentWindow)return;
+        const m=e.data;if(!m||m.mpcAppData!=='reply'||m.id!==id)return;
+        clearTimeout(t);removeEventListener('message',on);res(m);
+      };
+      addEventListener('message',on);
+      t=setTimeout(()=>{removeEventListener('message',on);res(null);},ms||2500);
+      try{frame.contentWindow.postMessage(Object.assign({mpcAppData:'request',id,type},payload||{}),'*');}catch(e){clearTimeout(t);removeEventListener('message',on);res(null);}
+    });
+  },
+  // take (and store) a fresh copy of one bucket. Returns the record.
+  async capture(k,frame){
+    if(APPDATA._busy.has(k.key))return null;
+    APPDATA._busy.add(k.key);
+    try{
+      if(k.host&&BOOT.guest)return null;   // Guest Mode: same-origin storage is ignored
+      const rec=(await APPDATA.get('snap',k.key))||{key:k.key,origin:k.origin,host:k.host,apps:[],ts:0,data:null,note:''};
+      if(k.host){
+        rec.data=await APPDATA_AGENT.dump(APPDATA._skip());rec.note='';
+        const af=[];   // other-origin frames nested inside the open same-origin apps
+        for(const t of APPDATA._timers.values()){
+          if(!t.k.host)continue;
+          try{const sub=await APPDATA_AGENT.nested(t.frame.contentWindow);if(sub.length)af.push({appId:t.appId,frames:sub});}catch(e){}
+        }
+        if(af.length)rec.data.appFrames=af;
+      }else if(frame){
+        const m=await APPDATA._ask(frame,'dump');
+        if(m&&m.ok){rec.data=m.data;rec.note='';}
+        else if(!rec.data)rec.note=m?'the app reported an error':'the app does not expose its storage';
+        else return rec;   // keep the older copy
+      }else return rec;
+      rec.ts=Date.now();
+      await APPDATA.put('snap',rec);
+      return rec;
+    }catch(e){return null;}
+    finally{APPDATA._busy.delete(k.key);}
+  },
+  // an app window opened
+  track(w,app,frame){
+    if(!app||!frame)return;
+    const k=APPDATA.keyOf(app);
+    APPDATA._register(app,k).catch(()=>{});
+    const tick=()=>{if(!k.host)APPDATA.capture(k,frame).catch(()=>{});};
+    frame.addEventListener('load',()=>{
+      APPDATA._applyPending(k,frame).catch(()=>{});
+      setTimeout(()=>{try{tick();}catch(e){}},3000);
+    });
+    const iv=setInterval(()=>{if(!document.body.contains(frame)){clearInterval(iv);return;}tick();},30000);
+    APPDATA._timers.set(w.id,{k,frame,iv,appId:app.id});
+  },
+  untrack(id){
+    const t=APPDATA._timers.get(id);if(!t)return;
+    APPDATA._timers.delete(id);clearInterval(t.iv);
+    if(!t.k.host)APPDATA.capture(t.k,t.frame).catch(()=>{});   // last copy; the window is removed a moment later
+  },
+  async _applyPending(k,frame){
+    const p=await APPDATA.get('pending',k.key);if(!p)return;
+    for(let i=0;i<3;i++){
+      await new Promise(r=>setTimeout(r,i===0?1200:3000));
+      if(!document.body.contains(frame))return;
+      const m=await APPDATA._ask(frame,'restore',{data:p.data},8000);
+      if(m&&m.ok){await APPDATA.del('pending',k.key);notify('Restored saved data for '+((p.apps[0]&&p.apps[0].name)||'an app'));return;}
+    }
+  },
+  // snapshots for the export (refreshes everything that is open right now first)
+  async collect(){
+    for(const t of [...APPDATA._timers.values()])await APPDATA.capture(t.k,t.frame);
+    const hostRec=await APPDATA.get('snap','host');
+    if(hostRec&&!BOOT.guest)await APPDATA.capture({key:'host',origin:location.origin,host:true});   // same-origin apps: read live, no window needed
+    return (await APPDATA.all('snap')).filter(r=>!(r.host&&BOOT.guest)&&r.data&&(Object.keys(r.data.ls||{}).length||(r.data.idb||[]).length||(r.data.frames||[]).length||(r.data.appFrames||[]).length));
+  },
+  async fillExportInfo(){
+    const el=document.getElementById('exp-appdata-info');if(!el)return;
+    const recs=await APPDATA.all('snap');
+    const li=recs.map(r=>{
+      const nm=r.apps.map(a=>a.name).join(', ')||r.origin;
+      const has=r.host||(r.data&&(Object.keys(r.data.ls||{}).length||(r.data.idb||[]).length||(r.data.frames||[]).length||(r.data.appFrames||[]).length));
+      return '<div style="margin:2px 0">'+(has?'✔ ':'✖ ')+nm.replace(/</g,'&lt;')+(has?'':' <span style="opacity:.6">('+(r.note||'nothing saved yet')+')</span>')+'</div>';
+    }).join('');
+    el.innerHTML=recs.length?li:'No apps have been opened since this feature was added, so there is nothing to include yet. Open an app, use it, then export.';
+  },
+  copyHelper(){
+    const done=()=>notify('Helper script copied — paste it into the app’s own JavaScript.');
+    try{navigator.clipboard.writeText(APPDATA_HELPER).then(done,()=>{notify('Could not copy');});}catch(e){notify('Could not copy');}
+  },
+  // put imported data into the apps
+  async restore(index,files){
+    const out={now:0,later:0,failed:0};
+    for(const e of index.entries){
+      try{
+        if(!e||!/^appdata\/\d+\.json$/.test(e.file||''))continue;
+        const raw=files.get(e.file);if(!raw)continue;
+        const data=JSON.parse(new TextDecoder().decode(raw));
+        const apps=Array.isArray(e.apps)?e.apps:[];
+        if(e.key==='host'){
+          if(BOOT.guest){out.skipped=(out.skipped||0)+1;continue;}   // Guest Mode: don't touch same-origin storage
+          const r=await APPDATA_AGENT.restore(data,APPDATA._skip());
+          for(const af of (data.appFrames||[])){
+            for(const t of APPDATA._timers.values()){if(t.k.host&&t.appId===af.appId){try{await APPDATA_AGENT.restoreNested(t.frame.contentWindow,af.frames);}catch(e){}}}
+          }
+          if(r.errors.length)out.failed++;else out.now++;
+          const rec=(await APPDATA.get('snap','host'))||{key:'host',origin:location.origin,host:true,apps:[],ts:0,data:null,note:''};
+          apps.forEach(a=>{if(!rec.apps.some(x=>x.id===a.id))rec.apps.push(a);});
+          await APPDATA.put('snap',rec);
+        }else{
+          await APPDATA.put('pending',{key:e.key,origin:e.origin||'',apps,data});
+          // already open? inject straight away, otherwise it happens the next time one of these apps opens
+          let sent=false;
+          for(const t of APPDATA._timers.values()){if(t.k.key===e.key){APPDATA._applyPending(t.k,t.frame).catch(()=>{});sent=true;}}
+          out.later++;
+        }
+      }catch(err){out.failed++;}
+    }
+    return out;
+  }
+};
+
+/* ══════════════════════════════════
+   GUEST MODE — same-origin apps cannot see or keep localStorage / IndexedDB.
+   Such apps share the host's storage, so in Guest Mode they are loaded through a small shim instead:
+   localStorage becomes an empty in-memory store, and IndexedDB works on throw-away databases that are deleted again.
+   Nested same-origin iframes inside those apps are covered too (see mpcGuestShim) and share the app's guest store.
+   (Apps from other websites already have their own storage that this page can't touch.)
+══════════════════════════════════ */
+/* Guest Mode shim. Runs INSIDE a guest app's frame (it is serialised with toString), and again inside every nested
+   same-origin frame, so those frames share the one in-memory localStorage / throw-away IndexedDB of the app. */
+function mpcGuestShim(P,sid){
+  var KEY='__mpcGuest_'+sid,MARK='mpcGuestShim';
+  var cur=window[KEY];
+  if(cur&&cur.doc===document)return;                       // this document already has the shim
+  var pg=null;
+  try{if(window.parent!==window&&window.parent[KEY])pg=window.parent[KEY];}catch(e){}
+  var base=cur||pg,ls=base&&base.ls,w=base&&base.w;       // nested frame / reused window: share the same store
+  if(!base){
+    try{
+      var d=new Map();
+      var api={getItem:function(k){k=String(k);return d.has(k)?d.get(k):null;},setItem:function(k,v){d.set(String(k),String(v));},removeItem:function(k){d.delete(String(k));},clear:function(){d.clear();},
+        key:function(i){var a=Array.from(d.keys());return i>=0&&i<a.length?a[i]:null;}};
+      ls=new Proxy(api,{get:function(t,p){if(p==="length")return d.size;if(typeof p==="string"&&!(p in t))return d.has(p)?d.get(p):undefined;return t[p];},
+        set:function(t,p,v){if(typeof p==="string")d.set(p,String(v));return true;},deleteProperty:function(t,p){d.delete(p);return true;},
+        has:function(t,p){return (typeof p==="string"&&d.has(p))||p in t;},ownKeys:function(){return Array.from(d.keys());},
+        getOwnPropertyDescriptor:function(t,p){return typeof p==="string"&&d.has(p)?{value:d.get(p),writable:true,enumerable:true,configurable:true}:undefined;}});
+    }catch(e){}
+    try{
+      var idb=window.indexedDB;
+      if(idb){
+        var o=idb.open.bind(idb),x=idb.deleteDatabase.bind(idb),l=idb.databases&&idb.databases.bind(idb);
+        w={open:function(n,v){return v===undefined?o(P+n):o(P+n,v);},deleteDatabase:function(n){return x(P+n);},cmp:function(a,b){return idb.cmp(a,b);},
+          databases:function(){return l?l().then(function(r){return r.filter(function(e){return e.name&&e.name.indexOf(P)===0;}).map(function(e){return {name:e.name.slice(P.length),version:e.version};});}):Promise.resolve([]);}};
+      }
+    }catch(e){}
+  }
+  try{Object.defineProperty(window,KEY,{value:{ls:ls,w:w,doc:document},enumerable:false,configurable:true});}catch(e){}
+  function put(win){
+    try{if(ls)Object.defineProperty(win,'localStorage',{get:function(){return ls;},configurable:true});}catch(e){}
+    try{if(w)Object.defineProperty(win,'indexedDB',{get:function(){return w;},configurable:true});}catch(e){}
+  }
+  put(window);
+
+  var SRC='('+mpcGuestShim.toString()+')('+JSON.stringify(P)+','+JSON.stringify(sid)+')';
+  function has(win){var k=win[KEY];return !!k&&k.doc===win.document;}
+  // run the shim inside another same-origin window (falls back to plain overrides if eval is blocked there)
+  function inject(win){
+    try{
+      if(!win||win===window||has(win))return;
+      try{win.eval(SRC);}catch(e){}
+      if(!has(win))put(win);
+    }catch(e){}
+  }
+  function wrap(html,abs){
+    var t=(abs?'<base href="'+abs.replace(/"/g,'&quot;')+'">':'')+'<script>'+SRC+'<\/script>';
+    if(/<head[^>]*>/i.test(html))return html.replace(/<head[^>]*>/i,function(m){return m+t;});
+    if(/<html[^>]*>/i.test(html))return html.replace(/<html[^>]*>/i,function(m){return m+'<head>'+t+'</head>';});
+    return t+html;
+  }
+
+  /* Nested frames: same-origin iframes are re-loaded through the shim (src fetched -> srcdoc), srcdoc ones get it prepended,
+     blank ones (filled by script) get it injected. Cross-origin frames already have storage of their own. */
+  var seen=new WeakMap();
+  function take(f){
+    try{
+      if(!f||f.tagName!=='IFRAME')return;
+      var src=f.getAttribute('src'),sd=f.getAttribute('srcdoc'),sb=f.getAttribute('sandbox'),r=seen.get(f);
+      if(r&&r.src===src&&r.sd===sd)return;
+      if(sb!==null&&!/allow-same-origin/i.test(sb)){seen.set(f,{src:src,sd:sd});return;}   // opaque origin: own storage already
+      if(sd!==null){
+        if(r&&r.sd===sd&&r.src!==src){seen.delete(f);f.removeAttribute('srcdoc');take(f);return;}   // page pointed our srcdoc frame at a new src
+        if(sd.indexOf(MARK)>=0){seen.set(f,{src:src,sd:sd});return;}
+        var n=wrap(sd,null);seen.set(f,{src:src,sd:n});f.setAttribute('srcdoc',n);return;
+      }
+      if(src===null||src===''||/^\s*(about:|javascript:|data:|blob:)/i.test(src)){seen.set(f,{src:src,sd:sd});inject(f.contentWindow);return;}
+      var abs;try{abs=new URL(src,document.baseURI);}catch(e){return;}
+      if(abs.origin!==document.location.origin){seen.set(f,{src:src,sd:sd});return;}
+      var rec={src:'about:blank',sd:null};seen.set(f,rec);
+      f.setAttribute('src','about:blank');                    // stop the unshimmed load before any of its scripts run
+      fetch(abs.href,{credentials:'same-origin'}).then(function(res){
+        var ct=res.headers.get('content-type')||'';
+        if(!res.ok||(ct&&!/html/i.test(ct)))throw new Error('not html');
+        return res.text();
+      }).then(function(html){
+        if(seen.get(f)!==rec)return;                          // the page changed this frame meanwhile
+        var n2=wrap(html,abs.href);
+        seen.set(f,{src:src,sd:n2});
+        f.setAttribute('srcdoc',n2);f.setAttribute('src',src);   // srcdoc wins; the original src attribute stays readable
+      }).catch(function(){
+        if(seen.get(f)!==rec)return;
+        seen.set(f,{src:src,sd:null});f.setAttribute('src',src);   // could not read it: load normally
+      });
+    }catch(e){}
+  }
+  function scan(n){
+    if(!n||n.nodeType!==1)return;
+    if(n.tagName==='IFRAME'){take(n);return;}
+    if(n.querySelectorAll){var l=n.querySelectorAll('iframe');for(var i=0;i<l.length;i++)take(l[i]);}
+  }
+  try{
+    new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        if(m.type==='attributes')take(m.target);
+        else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j]);
+      }
+    }).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcdoc']});
+    scan(document.documentElement);
+  }catch(e){}
+  // frames made and written to by script right away (before the observer fires): patch them when the script reaches in
+  try{
+    var HK='__mpcGuestHook_'+sid,pr=HTMLIFrameElement.prototype;
+    if(!pr[HK]){
+      Object.defineProperty(pr,HK,{value:true,enumerable:false});
+      ['contentWindow','contentDocument'].forEach(function(k){
+        var dsc=Object.getOwnPropertyDescriptor(pr,k);
+        if(!dsc||!dsc.get)return;
+        Object.defineProperty(pr,k,{configurable:true,enumerable:dsc.enumerable,get:function(){
+          var v=dsc.get.call(this);
+          try{var win=k==='contentWindow'?v:(v&&v.defaultView);if(win&&win!==window)inject(win);}catch(e){}
+          return v;
+        }});
+      });
+    }
+  }catch(e){}
+  // last resort: a frame that still came up unpatched (navigated by script) is patched once it has loaded
+  try{document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='IFRAME'){try{inject(t.contentWindow);}catch(x){}}},true);}catch(e){}
+}
+const GUEST_ISO={
+  P:'mpc-guest:',
+  sid:Math.random().toString(36).slice(2,9),
+  _cleaned:false,
+  applies(url){try{return !!url&&APPDATA.keyOf({url,id:''}).host;}catch(e){return false;}},
+  shim(){return '('+mpcGuestShim.toString()+')('+JSON.stringify(GUEST_ISO.P+GUEST_ISO.sid+':')+','+JSON.stringify(GUEST_ISO.sid)+')';},
+  // delete the throw-away databases of earlier guest sessions (and, on exit, this one)
+  async cleanup(all){
+    try{
+      if(typeof indexedDB==='undefined'||!indexedDB.databases)return;
+      for(const d of await indexedDB.databases()){
+        if(d.name&&d.name.indexOf(GUEST_ISO.P)===0&&(all||d.name.indexOf(GUEST_ISO.P+GUEST_ISO.sid+':')!==0))try{indexedDB.deleteDatabase(d.name);}catch(e){}
+      }
+    }catch(e){}
+  },
+  // loads the app into the (blank) iframe with the shim in front of its own scripts
+  async load(frame,url,opts){
+    opts=opts||{};const useShim=opts.shim!==false;   // opts: {shim:false} = no storage shim, xform(html,abs) = rewrite the page, head = extra markup after <head>
+    if(useShim&&!GUEST_ISO._cleaned){GUEST_ISO._cleaned=true;GUEST_ISO.cleanup(false);addEventListener('pagehide',()=>GUEST_ISO.cleanup(true));}
+    try{
+      const abs=new URL(url,location.href).href;
+      const res=await fetch(abs,{credentials:'same-origin'});
+      const ct=res.headers.get('content-type')||'';
+      if(!res.ok||(ct&&!/html/i.test(ct)))throw new Error('not html');
+      let html=await res.text();
+      if(opts.xform){try{html=await opts.xform(html,abs);}catch(e){}}
+      const tag='<base href="'+abs.replace(/"/g,'&quot;')+'">'+(useShim?'<script>'+GUEST_ISO.shim()+'<\/script>':'')+(opts.head||'');
+      if(/<head[^>]*>/i.test(html))html=html.replace(/<head[^>]*>/i,m=>m+tag);
+      else if(/<html[^>]*>/i.test(html))html=html.replace(/<html[^>]*>/i,m=>m+'<head>'+tag+'</head>');
+      else html=tag+html;
+      if(frame.isConnected)frame.srcdoc=html;
+    }catch(e){
+      if(frame.isConnected)frame.src=url;   // could not read it: load normally
+    }
+  }
+};
+
+/* ══════════════════════════════════
+   SETTINGS EXPORT / IMPORT  (ZIP:  manifest.json, settings.json, appdata/index.json, appdata/N.json)
+══════════════════════════════════ */
+function doExport(){openModal('m-export');}
+async function runExport(){
+  const btn=document.getElementById('exp-go');if(btn)btn.disabled=true;
+  try{
+    const{openWins,nextWin,...r}=S;
+    const withData=!!(document.getElementById('exp-appdata')||{}).checked;
+    const files=[],entries=[];
+    if(withData){
+      notify('Collecting app data…');
+      (await APPDATA.collect()).forEach((rec,i)=>{
+        const f='appdata/'+i+'.json';
+        files.push({name:f,data:JSON.stringify(rec.data)});
+        entries.push({key:rec.key,file:f,origin:rec.origin,host:!!rec.host,apps:rec.apps,ts:rec.ts});
+      });
+    }
+    const manifest={format:'win81-settings',version:2,created:new Date().toISOString(),appData:entries.length};
+    const all=[{name:'manifest.json',data:JSON.stringify(manifest,null,2)},{name:'settings.json',data:JSON.stringify(r,null,2)}];
+    if(entries.length)all.push({name:'appdata/index.json',data:JSON.stringify({version:1,entries},null,2)},...files);
+    const blob=await ZIP.build(all);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='win81.zip';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    closeModal();
+    notify(withData?(entries.length?'Exported settings + data for '+entries.length+' app group(s)':'Exported settings (no app data saved yet)'):'Settings exported');
+  }catch(e){notify('Export failed: '+(e&&e.message||e));}
+  if(btn)btn.disabled=false;
+}
+// reads a .zip (new) or .json (old) settings file -> {settings, appdata:{index,files}|null}
+async function readSettingsFile(f){
+  const buf=await f.arrayBuffer(),u8=new Uint8Array(buf),dec=new TextDecoder();
+  if(u8[0]===0x50&&u8[1]===0x4b){
+    const files=await ZIP.read(buf),sj=files.get('settings.json');
+    if(!sj)throw new Error('settings.json is missing');
+    const settings=JSON.parse(dec.decode(sj));
+    let appdata=null;const ix=files.get('appdata/index.json');
+    if(ix){const index=JSON.parse(dec.decode(ix));if(index&&Array.isArray(index.entries)&&index.entries.length)appdata={index,files};}
+    return {settings,appdata};
+  }
+  return {settings:JSON.parse(dec.decode(u8)),appdata:null};
+}
+function applyImportedSettings(obj){Object.assign(S,obj);saveS();applyTheme();renderAll();}
+let _pendingImport=null;
+async function doImport(inp){
+  const f=inp.files[0];inp.value='';if(!f)return;
+  try{
+    const imp=await readSettingsFile(f);
+    if(!imp.settings||typeof imp.settings!=='object'||Array.isArray(imp.settings))throw new Error('bad');
+    if(!imp.appdata){applyImportedSettings(imp.settings);notify('Settings imported!');closeModal();return;}
+    _pendingImport=imp;
+    const names=[];imp.appdata.index.entries.forEach(e=>(e.apps||[]).forEach(a=>{if(a&&a.name&&!names.includes(a.name))names.push(a.name);}));
+    document.getElementById('imp-appdata-list').textContent=names.length?names.join(', '):(imp.appdata.index.entries.length+' app group(s)');
+    document.getElementById('imp-appdata').checked=true;
+    openModal('m-import');
+  }catch(e){notify('Invalid file');}
+}
+async function confirmImport(){
+  const imp=_pendingImport;_pendingImport=null;if(!imp){closeModal();return;}
+  const withData=document.getElementById('imp-appdata').checked;
+  applyImportedSettings(imp.settings);
+  let msg='Settings imported!';
+  if(withData&&imp.appdata){
+    const r=await APPDATA.restore(imp.appdata.index,imp.appdata.files);
+    const bits=[];
+    if(r.now)bits.push(r.now+' restored now (reopen those apps)');
+    if(r.later)bits.push(r.later+' will restore when the app opens');
+    if(r.failed)bits.push(r.failed+' failed');
+    if(r.skipped)bits.push(r.skipped+' skipped in Guest Mode');
+    if(bits.length)msg+=' App data: '+bits.join(', ')+'.';
+  }
+  closeModal();notify(msg,6000);
 }
 
 /* ══════════════════════════════════
@@ -4054,6 +4747,7 @@ function applyTheme(){
   document.documentElement.style.setProperty('--accent',S.accent);
   document.documentElement.style.setProperty('--titlebar-height',S.titlebarHeight+'px');
   applyPanelSize();
+  try{applyDnIconScale();}catch(e){}
   // Apply manual menu panel size overrides (0 = use theme default)
   if(S.menuW){document.body.style.setProperty('--mn-w',S.menuW+'px');}else{document.body.style.removeProperty('--mn-w');}
   if(S.menuH){document.body.style.setProperty('--mn-h',S.menuH+'px');}else{document.body.style.removeProperty('--mn-h');}
@@ -4065,6 +4759,7 @@ function applyTheme(){
     if(S.menuH){m.style.height=S.menuH+'px';document.body.style.setProperty('--dn-mh',S.menuH+'px');a.style.height=S.menuH+'px';}else{m.style.removeProperty('height');document.body.style.removeProperty('--dn-mh');a.style.removeProperty('height');}
     // Reset dnSyncHeight's recalc on next resize so it picks up whatever we set
     window.dispatchEvent(new Event('resize'));
+    try{dnSyncCols();}catch(e){}
   }
   document.querySelectorAll('.app-win').forEach(win=>{
     const head=win.querySelector('.modal-head');
@@ -4460,6 +5155,7 @@ function dnSetMenu(open,silent){
     b.classList.remove('dn-closing');
     b.classList.add('dn-open');
     if(!wasOpen&&!silent)SFX.play('startOpen');
+    try{dnSyncCols();}catch(e){}
     dnSyncHeight();
     dnMeasureLabels(document.getElementById('dn-list'));
     return;
@@ -4522,6 +5218,7 @@ function dnSetMenu(open,silent){
 })();
 function dnToggleAll(){
   const b=document.body;
+  if(S.theme==='defaultnewest')SFX.play('swish',{throttle:120});
   clearTimeout(_dnAllT);_dnAllT=null;
   if(b.classList.contains('dn-all')&&!b.classList.contains('dn-all-closing')){
     b.classList.add('dn-all-closing');
@@ -4945,12 +5642,79 @@ document.addEventListener('dragend',()=>{
 ══════════════════════════════════ */
 const ICON_W=82,ICON_H=92;
 function iconKeys(){return S.theme==='defaultnewest'?['nx','ny']:isDN()?['dx','dy']:S.theme==='ipados'?['ix','iy']:['x','y'];}
-function iconH(){return S.theme==='defaultnewest'?128:isDN()?107:S.theme==='ipados'?104:ICON_H;}
+function iconH(){return S.theme==='defaultnewest'?dnCell().h:isDN()?107:S.theme==='ipados'?104:ICON_H;}
+/* ── Default (newest): desktop icon size + align-to-grid (right-click the desktop) ── */
+const DN_ICON_SIZES=[['Small icons',.75],['Medium icons',1],['Large icons',1.25],['Extra large icons',1.5]];
+function dnIsz(){return Math.max(.5,Math.min(2,+S.dnIconScale||1));}
+function dnCell(){const s=dnIsz();return {w:Math.round(Math.max(90,90*s))+14,h:Math.round(90*s)+38};}   // grid pitch: Medium = 104 x 128
+function applyDnIconScale(){document.body.style.setProperty('--dn-isz',String(dnIsz()));}
+function dnGridRows(){return Math.max(1,Math.floor((vh()-25-48-10)/dnCell().h));}
+// nearest free grid cell to (x,y); occ = Set of "col,row" already taken
+function dnSnapPos(x,y,occ){
+  const c=dnCell(),rows=dnGridRows();
+  const gx=Math.max(0,Math.round((x-25)/c.w)),gy=Math.max(0,Math.min(rows-1,Math.round((y-25)/c.h)));
+  for(let d=0;d<=120;d++){
+    for(let dx=-d;dx<=d;dx++)for(let dy=-d;dy<=d;dy++){
+      if(Math.max(Math.abs(dx),Math.abs(dy))!==d)continue;
+      const cx_=gx+dx,cy_=gy+dy;
+      if(cx_<0||cy_<0||cy_>=rows||occ.has(cx_+','+cy_))continue;
+      return {gx:cx_,gy:cy_,x:25+cx_*c.w,y:25+cy_*c.h};
+    }
+  }
+  return {gx,gy,x:25+gx*c.w,y:25+gy*c.h};
+}
+function dnOccupied(skipDi){
+  const c=dnCell(),occ=new Set();
+  S.dicons.forEach(d=>{if(d===skipDi||d.nx==null||d.ny==null)return;occ.add(Math.round((d.nx-25)/c.w)+','+Math.round((d.ny-25)/c.h));});
+  return occ;
+}
+function dnAlignAll(){
+  const occ=new Set();
+  [...S.dicons].sort((a,b)=>((a.nx||0)-(b.nx||0))||((a.ny||0)-(b.ny||0))).forEach(d=>{
+    const p=dnSnapPos(d.nx==null?25:d.nx,d.ny==null?25:d.ny,occ);
+    occ.add(p.gx+','+p.gy);d.nx=p.x;d.ny=p.y;
+  });
+  saveS();renderDesktopIcons();
+}
+function dnSetIconScale(v){
+  const c0=dnCell();S.dnIconScale=v;applyDnIconScale();const c1=dnCell();
+  if(S.dnSnap!==false)dnAlignAll();
+  else{   // free placement: keep each icon at the same spot on the (resized) grid
+    S.dicons.forEach(d=>{if(d.nx==null||d.ny==null)return;d.nx=Math.round(25+(d.nx-25)*c1.w/c0.w);d.ny=Math.round(25+(d.ny-25)*c1.h/c0.h);});
+    saveS();renderDesktopIcons();
+  }
+}
+function dnSetSnap(on){S.dnSnap=!!on;saveS();if(on)dnAlignAll();}
+function dnDesktopCtxItems(){
+  const cur=dnIsz();
+  return [
+    '-',
+    ...DN_ICON_SIZES.map(([label,v])=>({label,ico:Math.abs(cur-v)<.01?'fa-solid fa-circle-check':'fa-regular fa-circle',fn:()=>dnSetIconScale(v)})),
+    '-',
+    {label:'Align to grid',ico:S.dnSnap!==false?'fa-solid fa-square-check':'fa-regular fa-square',fn:()=>dnSetSnap(S.dnSnap===false)},
+    {label:'Align icons now',ico:'fa-solid fa-table-cells',fn:dnAlignAll},
+  ];
+}
+/* Default (newest): the All apps grid gets more columns when the Menu panel is made wide enough (Personalize > menu width) */
+function dnSyncCols(){
+  let n=5;
+  if(S.theme==='defaultnewest'&&S.menuW){
+    // measure whichever panel is showing (Menu and All apps always have the same width), so the count is right before All apps is ever opened
+    const m=document.getElementById('dn-menu'),a=document.getElementById('dn-all');
+    const w=(m&&m.clientWidth)||(a&&a.clientWidth)||0;
+    if(!w)return;   // both hidden: keep the last value, re-measured when a panel opens
+    const pad=(window.matchMedia&&matchMedia('(max-width:560px)').matches?48:42)+3;   // All apps grid padding (left tab space + right)
+    n=Math.max(1,Math.floor((w-pad+5)/74));   // +5 = same tolerance the default 5-column layout already has
+  }
+  if(document.body.style.getPropertyValue('--dn-cols')!==String(n))document.body.style.setProperty('--dn-cols',String(n));
+}
+try{if(window.ResizeObserver){const ro=new ResizeObserver(()=>{try{dnSyncCols();}catch(e){}});['dn-menu','dn-all'].forEach(id=>{const el=document.getElementById(id);if(el)ro.observe(el);});}}catch(e){}
+window.addEventListener('resize',()=>{try{dnSyncCols();}catch(e){}});
 function defaultIconPos(idx){
   if(S.theme==='defaultnewest'){
     // column down the left side, 128px pitch (icon + two lines of name), first icon at (25,25)
-    const rows=Math.max(1,Math.floor((vh()-25-48-10)/128));
-    return {x:25+Math.floor(idx/rows)*104,y:25+(idx%rows)*128};
+    const c=dnCell(),rows=Math.max(1,Math.floor((vh()-25-48-10)/c.h));
+    return {x:25+Math.floor(idx/rows)*c.w,y:25+(idx%rows)*c.h};
   }
   if(isDN()){
     // column down the left side, 105px pitch, first icon at (54,58) like the design
@@ -5046,7 +5810,7 @@ document.addEventListener('mousemove',e=>{
   if(!iconDrag.moved)return;
   let nx=iconDrag.origLeft+dx,ny=iconDrag.origTop+dy;
   const area=document.getElementById('desktop-icons-area');
-  nx=Math.max(0,Math.min(nx,area.scrollWidth-ICON_W+iconDrag.scrollL));
+  nx=Math.max(0,Math.min(nx,area.scrollWidth-(S.theme==='defaultnewest'?iconDrag.el.offsetWidth:ICON_W)+iconDrag.scrollL));
   ny=Math.max(0,Math.min(ny,Math.max(area.clientHeight,area.scrollHeight)-iconH()));
   iconDrag.el.style.left=nx+'px';
   iconDrag.el.style.top=ny+'px';
@@ -5057,6 +5821,12 @@ document.addEventListener('mouseup',()=>{
     const [kx,ky]=iconKeys();
     iconDrag.di[kx]=iconDrag.el.offsetLeft;
     iconDrag.di[ky]=iconDrag.el.offsetTop;
+    if(S.theme==='defaultnewest'&&S.dnSnap!==false){   // align to grid (default)
+      const sp=dnSnapPos(iconDrag.di[kx],iconDrag.di[ky],dnOccupied(iconDrag.di)),el=iconDrag.el;
+      iconDrag.di[kx]=sp.x;iconDrag.di[ky]=sp.y;
+      el.style.transition='left .12s ease,top .12s ease';el.style.left=sp.x+'px';el.style.top=sp.y+'px';
+      setTimeout(()=>{el.style.transition='';},180);
+    }
     iconDrag.el.classList.remove('icon-dragging');
     window._icoMovedAt=Date.now();
     saveS();
@@ -5366,17 +6136,20 @@ function buildWindow(w,fullscreen){
     const r=winRect(S.openWins.length-1);
     el.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
   }
-  const appData=S.apps.find(a=>a.id===w.appId)||S.apps.find(a=>a.name===w.name&&a.icon===w.icon)||null;
+  const appData=S.apps.find(a=>a.id===w.appId)||S.apps.find(a=>a.name===w.name&&a.icon===w.icon)||(w.url==='__msg__'?S.apps.find(a=>a.icon===w.icon):null)||null;
   const isTerm=w.url==='__terminal__';
   const isTM=w.url==='__taskmgr__';
+  const isMsg=w.url==='__msg__';
   const res=Math.max(10,Math.min(200,(appData&&appData.resolution!=null)?appData.resolution:100));
   const zoom=res/100;
+  const guestIso=!!(BOOT.guest&&!isTerm&&!isTM&&!isMsg&&GUEST_ISO.applies(w.url));
+  const rewriteDlg=!!(S.dialogMode==='rewrite'&&!isTerm&&!isTM&&!isMsg&&GUEST_ISO.applies(w.url));   // Settings > App dialogs: confirm()/prompt() in windows   // Guest Mode: same-origin apps get no persistent localStorage / IndexedDB
   // iframe wrapper handles zoom so the frame fills the window correctly
   el.innerHTML=`
     <div class="win-tb" id="wtb-${w.id}">
       <div class="win-ico-wrap" id="wico-${w.id}"></div>
       <span class="win-title">${w.name}</span>
-      ${(!isTerm&&res!==100)?`<span style="font-size:10px;color:rgba(255,255,255,.45);margin-right:4px;letter-spacing:.3px">${res}%</span>`:''}
+      ${(!isTerm&&!isMsg&&res!==100)?`<span style="font-size:10px;color:rgba(255,255,255,.45);margin-right:4px;letter-spacing:.3px">${res}%</span>`:''}
       <button class="win-ctrl" onclick="minWin('${w.id}')" title="Minimize">─</button>
       <button class="win-ctrl" onclick="maxWin('${w.id}')" title="Maximize">□</button>
       <button class="win-ctrl wc-close" onclick="closeWin('${w.id}')" title="Close">✕</button>
@@ -5388,9 +6161,9 @@ function buildWindow(w,fullscreen){
         <span class="term-prompt">${(S.username||'User').toLowerCase()}@localhost:~$</span>
         <input class="term-input" id="term-in-${w.id}" autocomplete="off" spellcheck="false">
       </div>
-    </div>`:isTM?`<div class="tm-body" id="wfw-${w.id}"></div>`:`
+    </div>`:isTM?`<div class="tm-body" id="wfw-${w.id}"></div>`:isMsg?`<div class="msg-body" id="wfw-${w.id}"></div>`:`
     <div class="win-frame-wrap" id="wfw-${w.id}" style="flex:1;overflow:hidden;position:relative;">
-      <iframe class="win-frame" src="${w.url}"
+      <iframe class="win-frame" src="${(guestIso||rewriteDlg)?'about:blank':w.url}"
         style="position:absolute;top:0;left:0;width:${zoom!==1?Math.round(100/zoom)+'%':'100%'};height:${zoom!==1?Math.round(100/zoom)+'%':'100%'};transform-origin:top left;transform:scale(${zoom});border:none;"
         allow="fullscreen; pointer-lock; autoplay; gamepad; keyboard-map; clipboard-write" allowfullscreen
         sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-downloads"></iframe>
@@ -5406,8 +6179,13 @@ function buildWindow(w,fullscreen){
   // give the game frame focus right away so key/mouse + pointer lock work without an extra click
   const _gf=el.querySelector('iframe.win-frame');
   if(_gf){_gf.addEventListener('load',()=>{try{_gf.focus();_gf.contentWindow.focus();}catch(e){}});}
+  if(_gf)MSGWIN.watch(_gf,w);   // alert()/confirm()/prompt() from the app open in windows of their own
+  if(_gf&&(guestIso||rewriteDlg))GUEST_ISO.load(_gf,w.url,{shim:guestIso,xform:rewriteDlg?MSGWIN.xform:null,head:rewriteDlg?MSGWIN.head:''});
+  if(_gf)APPDATA.track(w,appData,_gf);
   if(isTerm)initTerminal(w.id);
   if(isTM)initTaskManager(w.id);
+  if(isMsg)initMessageWindow(w,el);
+  bringFront(el);   // a newly opened window always appears in front of the others
 }
 
 /* ══════════════════════════════════
@@ -5922,6 +6700,8 @@ function minWin(id){
 function maxWin(id){const el=document.getElementById(id);if(!el)return;const fs=el.classList.toggle('win-fs');SFX.play(fs?'windowMaximize':'windowRestore');updateDockHide();if(!fs){const r=winRect(0);el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.width=r.width+'px';el.style.height=r.height+'px';}}
 function closeWin(id){
   const el=document.getElementById(id);if(!el)return;
+  {const cw=S.openWins.find(x=>x.id===id);if(cw&&cw.msg&&cw.msg.cancel)cw.msg.cancel();}   // a pending confirm()/prompt() window counts as Cancel
+  APPDATA.untrack(id);
   delete TERM_JS[id];
   SFX.play('windowClose');el.classList.remove('win-settled');wobbleKill(el);el.classList.add('win-closing');updateDockHide();
   crashBodies=crashBodies.filter(b=>b.el!==el);
@@ -5959,6 +6739,7 @@ function showCtx(e,items){
   menu.style.left=Math.min(cx(e),vw()-195)+'px';
   menu.style.top=Math.min(cy(e),vh()-220)+'px';
   menu.style.display='block';
+  { const h=menu.offsetHeight; if(h&&cy(e)+h>vh()-4)menu.style.top=Math.max(4,vh()-h-4)+'px'; }
 }
 function showTileCtx(e,td){
   showCtx(e,[
@@ -6027,6 +6808,8 @@ document.getElementById('desktop').addEventListener('contextmenu',e=>{
   e.preventDefault();
   showCtx(e,[
     {label:'Add desktop icon', ico:'fa-solid fa-plus',        fn:addIconDialog},
+    ...(S.theme==='defaultnewest'?dnDesktopCtxItems():[]),
+    '-',
     {label:'Personalize',      ico:'fa-solid fa-sliders',     fn:()=>openModal('m-settings')},
     '-',
     {label:'Export settings',  ico:'fa-solid fa-download',    fn:doExport},
@@ -6218,7 +7001,7 @@ function performReset(){
     S.theme='defaultnewest';S.mix={};S.notifySound='';
     S.clock24=false;
     S.viewport='auto';
-    S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
+    S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;S.dnIconScale=1;S.dnSnap=true;
     S.tiles=JSON.parse(JSON.stringify(DEFAULT_TILES));
     S.dicons=JSON.parse(JSON.stringify(DEFAULT_DICONS));
     S.groups=[...DEFAULT_GROUPS];
@@ -6230,7 +7013,7 @@ function performReset(){
     S.startBgImage='';
     S.pattern=1;
     S.theme='defaultnewest';S.mix={};
-    S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;
+    S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;S.dnIconScale=1;S.dnSnap=true;
     notify('Theme and colors reset');
   }else if(scope==='tiles'){
     S.tiles=JSON.parse(JSON.stringify(DEFAULT_TILES));
@@ -6345,6 +7128,7 @@ function populateSettingsModal(){
   {const mw=document.getElementById('s-menu-w');mw.value=S.menuW||'';}
   {const mh=document.getElementById('s-menu-h');mh.value=S.menuH||'';}
   {const cm=document.getElementById('s-color-mode');cm.value=S.colorMode||'dark';}
+  {const dm=document.getElementById('s-dialog-mode');if(dm)dm.value=S.dialogMode==='rewrite'?'rewrite':'native';}
   cursorPopulate();
   if(typeof pkSyncAll==='function')pkSyncAll();
   document.getElementById('s-user').value=S.username||'User';
@@ -6430,6 +7214,7 @@ function saveSettings(){
   {const mw=parseInt(document.getElementById('s-menu-w').value||'');S.menuW=isNaN(mw)?0:mw;}
   {const mh=parseInt(document.getElementById('s-menu-h').value||'');S.menuH=isNaN(mh)?0:mh;}
   S.colorMode=document.getElementById('s-color-mode').value||'dark';
+  S.dialogMode=document.getElementById('s-dialog-mode').value==='rewrite'?'rewrite':'native';
   S.cursor=CURP.id;S.cursorHue=CURP.hue;S.cursorSize=CURP.size;
   saveS();applyViewport();applyTheme();tickClock();renderTiles();renderDesktopIcons();renderTaskbar();renderWin7StartMenu();closeModal();notify('Personalization applied!');
 }
@@ -6448,6 +7233,7 @@ function openModal(id){
   document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
   document.getElementById(id).style.display='flex';
   if(id==='m-settings')populateSettingsModal();
+  if(id==='m-export')APPDATA.fillExportInfo();
 }
 function closeModal(){if(document.getElementById('overlay').classList.contains('on'))SFX.play('modalClose');document.getElementById('overlay').classList.remove('on');document.querySelectorAll('.modal').forEach(m=>m.style.display='none');}
 function overlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
@@ -7428,20 +8214,18 @@ SETUP_R.start=function(body){
   sGet('setup-cfg').onchange=function(){if(this.files[0])setupImportFile(this.files[0]);};
 };
 function setupImportFile(f){
-  const r=new FileReader();
-  r.onload=e=>{
+  readSettingsFile(f).then(async imp=>{
     try{
-      const d=JSON.parse(e.target.result);
+      const d=imp.settings;
       if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad');
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock','maxApps','ipWidgets','ipFab'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock','maxApps','ipWidgets','ipFab','dnIconScale','dnSnap'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
       ['tiles','dicons','groups','tbPins'].forEach(k=>{if(Array.isArray(d[k])&&d[k].length)S[k]=d[k];});
       if(Array.isArray(d.apps)&&d.apps.length)S.apps=d.apps;
       setupPaintBg();
+      if(imp.appdata){try{await APPDATA.restore(imp.appdata.index,imp.appdata.files);}catch(e){}}
       setupFinish(false,'Configuration imported!');
     }catch(err){const x=sGet('sw-err');if(x)x.textContent='That file is not a valid configuration file.';}
-  };
-  r.onerror=()=>{const x=sGet('sw-err');if(x)x.textContent='Could not read that file.';};
-  r.readAsText(f);
+  }).catch(()=>{const x=sGet('sw-err');if(x)x.textContent='That file is not a valid configuration file.';});
 }
 
 /* 1: Who owns this device? */
@@ -7887,14 +8671,19 @@ let shuttingDown=false;
 function shutDown(){
   if(shuttingDown)return;
   shuttingDown=true;
-  SFX.play('shutdown');
   closeModal();hideApps();dnSetMenu(false);
   document.getElementById('ctx').style.display='none';
   stopWindowCrash();
+  // 1) close every open window, 2) show the shutdown screen + play the sound, 3) wait for the sound to finish
+  const ids=S.openWins.map(w=>w.id);
+  ids.forEach(id=>closeWin(id));
+  setTimeout(showShutdownScreen,ids.length?260:0);   // let the close animations (160ms) finish
+}
+function showShutdownScreen(){
   const ov=document.getElementById('shutdown'),v=document.getElementById('shutdown-video');
   const txt=document.getElementById('shutdown-text'),spin=document.getElementById('shutdown-spin');
   ov.classList.add('on');
-  let started=false,finished=false;
+  let started=false,finished=false,videoDone=false,soundDone=false;
   const finish=()=>{
     if(finished)return;finished=true;
     try{v.pause();}catch(e){}
@@ -7905,14 +8694,25 @@ function shutDown(){
     // browsers only let scripts close tabs they opened, so fall back to a blank page
     setTimeout(()=>{location.replace('about:blank');},600);
   };
-  const guard=setTimeout(()=>{if(!started)finish();},8000);
+  const tryFinish=()=>{if(videoDone&&soundDone)finish();};
+  // shutdown sound: the screen stays up until it has played to the end
+  const snd=SFX.play('shutdown');
+  if(snd){
+    const sd=()=>{soundDone=true;tryFinish();};
+    snd.addEventListener('ended',sd,{once:true});
+    snd.addEventListener('error',sd,{once:true});
+    snd.addEventListener('pause',()=>{if(snd.ended||SFX.muted)sd();});
+    setTimeout(sd,Math.max(15000,((snd.duration&&isFinite(snd.duration))?snd.duration*1000:0)+3000));   // safety net
+  }else soundDone=true;
+  const vdone=()=>{videoDone=true;tryFinish();};
+  const guard=setTimeout(()=>{if(!started)vdone();},8000);
   v.onplaying=()=>{started=true;clearTimeout(guard);v.style.display='block';spin.style.display='none';txt.style.display='none';ov.classList.add('playing');};
-  v.onended=finish;
-  v.onerror=()=>{clearTimeout(guard);if(started)finish();else setTimeout(finish,1500);};   // no video: show the message briefly, then close
-  if(!SVC.on.video){clearTimeout(guard);setTimeout(finish,900);return;}   // Video Player service stopped: no outro
+  v.onended=vdone;
+  v.onerror=()=>{clearTimeout(guard);if(started)vdone();else setTimeout(vdone,1500);};   // no video: show the message briefly, then continue
+  if(!SVC.on.video){clearTimeout(guard);setTimeout(vdone,900);return;}   // Video Player service stopped: no outro
   v.src=OUTRO_VIDEO;
   const pr=v.play();
-  if(pr&&pr.catch)pr.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{clearTimeout(guard);setTimeout(finish,1500);});});
+  if(pr&&pr.catch)pr.catch(()=>{v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{clearTimeout(guard);setTimeout(vdone,1500);});});
 }
 
 /* ══════════════════════════════════
@@ -8129,6 +8929,255 @@ function initTaskManager(winId){
   SVC.subs.add(sub);
   render();
   const iv=setInterval(()=>{if(!document.getElementById(winId)){clearInterval(iv);return;}render();},800);
+}
+
+/* Dialog rewriter for apps: turns confirm(...) / prompt(...) calls that sit inside a function into
+   "await __mpcDlg.confirm(...)" and marks that function async. Calls at the top level of a script, in a generator /
+   getter / setter / constructor, or in an inline on…="" attribute are left alone. If the result does not parse, the original is kept. */
+function mpcRewriteDialogs(src){
+  if(!/\b(confirm|prompt)\s*\(/.test(src))return src;
+  const CTRL={if:1,for:1,while:1,switch:1,catch:1,with:1,return:1,typeof:1,in:1,of:1,new:1,delete:1,void:1,throw:1,case:1,do:1,else:1,instanceof:1,yield:1,await:1};
+  const RXKW={return:1,typeof:1,case:1,do:1,else:1,in:1,of:1,new:1,delete:1,void:1,throw:1,instanceof:1,yield:1,await:1};
+  const n=src.length,parens=[],braces=[],fns=[],asyncAt=new Map(),subs=[];
+  let i=0,prev=null,depth=0;
+  function tok(t,v,pos){const k={t,v,pos,prev};prev=k;return k;}
+  function popExpr(atDepth){while(fns.length&&fns[fns.length-1].kind==='x'&&(atDepth?fns[fns.length-1].depth>=depth:fns[fns.length-1].depth>depth))fns.pop();}
+  function nextCh(j){while(j<n&&/\s/.test(src[j]))j++;return src[j];}
+  function readTpl(j){
+    for(;j<n;j++){
+      const c=src[j];
+      if(c==='\\'){j++;continue;}
+      if(c==='`'){tok('s','`',j);return j+1;}
+      if(c==='$'&&src[j+1]==='{'){braces.push({fn:false,tpl:true});depth++;tok('s','`',j);return j+2;}
+    }
+    return n;
+  }
+  while(i<n){
+    const c=src[i];
+    if(/\s/.test(c)){i++;continue;}
+    if(c==='/'&&src[i+1]==='/'){while(i<n&&src[i]!=='\n')i++;continue;}
+    if(c==='/'&&src[i+1]==='*'){const e=src.indexOf('*/',i+2);i=e<0?n:e+2;continue;}
+    if(c==='"'||c==="'"){const st=i;i++;while(i<n&&src[i]!==c){if(src[i]==='\\')i++;else if(src[i]==='\n')break;i++;}i++;tok('s','"',st);continue;}
+    if(c==='`'){i=readTpl(i+1);continue;}
+    if(c==='/'){
+      const rx=!prev||(prev.t==='p'&&prev.v!==')'&&prev.v!==']')||(prev.t==='id'&&RXKW[prev.v]);
+      if(rx){
+        const st=i;i++;let cls=false;
+        while(i<n){const d=src[i];if(d==='\\'){i+=2;continue;}if(d==='\n')break;if(d==='[')cls=true;else if(d===']')cls=false;else if(d==='/'&&!cls)break;i++;}
+        i++;while(i<n&&/[a-z]/i.test(src[i]))i++;
+        tok('r','/',st);continue;
+      }
+      tok('p','/',i);i++;continue;
+    }
+    if(/[A-Za-z_$]/.test(c)){
+      const st=i;i++;while(i<n&&/[A-Za-z0-9_$]/.test(src[i]))i++;
+      const w=src.slice(st,i),pv=prev;
+      tok('id',w,st);
+      if((w==='confirm'||w==='prompt')&&nextCh(i)==='('&&pv){
+        let start=st,ok=true;
+        if(pv.v==='function'||pv.v==='new'||pv.v==='?.')ok=false;
+        else if(pv.v==='.'){ok=!!(pv.prev&&/^(window|self|globalThis)$/.test(pv.prev.v)&&pv.prev.t==='id');if(ok)start=pv.prev.pos;}
+        if(ok&&fns.length){
+          const f=fns[fns.length-1];
+          if(!f.bad){
+            subs.push({pos:start,len:i-start,text:'await __mpcDlg.'+w});
+            if(!f.already)asyncAt.set(f.pos,true);
+          }
+        }
+      }
+      continue;
+    }
+    if(/[0-9]/.test(c)){const st=i;i++;while(i<n&&/[0-9A-Za-z_.]/.test(src[i]))i++;tok('n','0',st);continue;}
+    if(c==='='&&src[i+1]==='>'){
+      const p=prev;let aStart=i,already=false;
+      if(p){
+        if(p.v===')'&&p.info){aStart=p.info.open;already=!!(p.info.pre&&p.info.pre.v==='async'&&p.info.pre.t==='id');}
+        else if(p.t==='id'){aStart=p.pos;already=!!(p.prev&&p.prev.v==='async');}
+      }
+      const k=tok('=>','=>',i);k.aStart=aStart;k.aAsync=already;i+=2;
+      if(nextCh(i)!=='{')fns.push({kind:'x',depth,pos:aStart,already,bad:false});
+      continue;
+    }
+    if(c==='?'&&src[i+1]==='.'&&!/[0-9]/.test(src[i+2]||'')){tok('p','?.',i);i+=2;continue;}
+    if(c==='('){parens.push({pre:prev,pre2:prev&&prev.prev,open:i});depth++;tok('p','(',i);i++;continue;}
+    if(c==='['){depth++;tok('p','[',i);i++;continue;}
+    if(c===')'||c===']'){
+      depth--;popExpr(false);
+      const info=c===')'?parens.pop():null;
+      const k=tok('p',c,i);k.info=info;i++;continue;
+    }
+    if(c==='{'){
+      let fn=null;const p=prev;
+      if(p&&p.t==='=>')fn={kind:'b',pos:p.aStart,already:p.aAsync,bad:false};
+      else if(p&&p.v===')'&&p.t==='p'&&p.info){
+        const pre=p.info.pre,pre2=p.info.pre2;
+        if(pre&&pre.t==='id'&&pre.v==='function')fn={kind:'b',pos:pre.pos,already:!!(pre.prev&&pre.prev.v==='async'),bad:false};
+        else if(pre&&pre.v==='*'&&pre.prev&&pre.prev.v==='function')fn={kind:'b',pos:pre.prev.pos,already:false,bad:true};
+        else if(pre&&pre.t==='id'&&pre2&&pre2.t==='id'&&pre2.v==='function')fn={kind:'b',pos:pre2.pos,already:!!(pre2.prev&&pre2.prev.v==='async'),bad:false};
+        else if(pre&&pre.t==='id'&&pre2&&pre2.v==='*'&&pre2.prev&&pre2.prev.v==='function')fn={kind:'b',pos:pre2.pos,already:false,bad:true};
+        else if(pre&&pre.t==='id'&&!CTRL[pre.v]){
+          fn={kind:'b',pos:pre.pos,already:!!(pre2&&pre2.t==='id'&&pre2.v==='async'),bad:pre.v==='constructor'||!!(pre2&&(pre2.v==='get'||pre2.v==='set'||pre2.v==='*'))};
+        }
+      }
+      braces.push({fn:!!fn});depth++;if(fn){fn.depth=depth;fns.push(fn);}
+      tok('p','{',i);i++;continue;
+    }
+    if(c==='}'){
+      depth--;popExpr(false);
+      const b=braces.pop();
+      if(b&&b.tpl){i=readTpl(i+1);continue;}
+      if(b&&b.fn)fns.pop();
+      tok('p','}',i);i++;continue;
+    }
+    if(c===','||c===';')popExpr(true);
+    tok('p',c,i);i++;
+  }
+  if(!subs.length)return src;
+  const edits=subs.slice();asyncAt.forEach((_,pos)=>edits.push({pos,len:0,text:'async '}));
+  edits.sort((a,b)=>b.pos-a.pos||b.len-a.len);
+  let out=src;edits.forEach(e=>{out=out.slice(0,e.pos)+e.text+out.slice(e.pos+e.len);});
+  try{new Function(src);}catch(e){return src;}     // cannot verify (e.g. module syntax): leave untouched
+  try{new Function(out);}catch(e){return src;}     // rewrite did not parse: leave untouched
+  return out;
+}
+
+/* ══════════════════════════════════
+   APP DIALOGS
+   • alert() from an app (or from a frame nested inside it) always opens in a window of its own instead of the browser's
+     dialog. Same-origin apps are patched directly; a sweep also catches nested frames and re-loaded documents.
+   • confirm() / prompt() need an answer the app waits for, which a window cannot give synchronously. Settings > "App dialogs":
+       "Show normally" (default) — the browser's own dialog, untouched.
+       "Show in windows"        — apps from this site are loaded through a rewriter that turns confirm()/prompt() calls inside
+                                  functions into  await __mpcDlg.confirm(...)  (and marks the function async), so the window can
+                                  have real OK / Cancel buttons and an input field. Experimental: calls it cannot rewrite
+                                  (top level of a script, generators, getters, on…="" attributes, nested frames, other websites)
+                                  fall back to the browser's own dialog.
+   At most MSGWIN.max dialog windows stay open; the same alert repeated right away is dropped.
+══════════════════════════════════ */
+const MSGWIN={
+  max:10,last:new Map(),
+  fmt(v){let t=v===undefined?'':String(v);return t.length>6000?t.slice(0,6000)+'\n… ('+(t.length-6000)+' more characters)':t;},
+  // the open app window (record) that a window object belongs to; the caller may be a frame nested inside the app's frame
+  owner(win){
+    const frames=[...document.querySelectorAll('iframe.win-frame')];
+    let s=win;
+    for(let i=0;i<10&&s;i++){
+      for(const f of frames){try{if(f.contentWindow===s){const el=f.closest('.app-win');return el&&S.openWins.find(w=>w.id===el.id)||null;}}catch(e){}}
+      let p;try{p=s.parent;}catch(e){break;}
+      if(!p||p===s)break;s=p;
+    }
+    return null;
+  },
+  room(){return S.openWins.filter(x=>x.url==='__msg__').length<MSGWIN.max;},
+  open(kind,text,aw,extra){
+    const id='w'+(S.nextWin++);
+    const w={id,name:kind+' — '+aw.name,url:'__msg__',icon:aw.icon,minimized:false,
+      msg:Object.assign({from:aw.name,kind,text:MSGWIN.fmt(text),time:new Date().toLocaleTimeString()},extra||{})};
+    S.openWins.push(w);buildWindow(w,false);renderTaskbar();SFX.play('windowOpen');
+  },
+  alert(text,aw){
+    setTimeout(()=>{
+      try{
+        if(bootPhase!=='done'||!S.openWins.some(x=>x.id===aw.id)||!MSGWIN.room())return;
+        const t=MSGWIN.fmt(text),now=Date.now(),key=aw.id+'|'+t,prev=MSGWIN.last.get(key);
+        MSGWIN.last.set(key,now);if(prev&&now-prev<500)return;
+        if(MSGWIN.last.size>200)MSGWIN.last.clear();
+        MSGWIN.open('alert',t,aw);
+      }catch(e){}
+    },0);
+  },
+  // confirm() / prompt() of a rewritten app: resolves when the window is answered (closing it counts as Cancel)
+  ask(kind,text,def,srcWin){
+    return new Promise(res=>{
+      const none=kind==='confirm'?false:null;
+      try{
+        const aw=MSGWIN.owner(srcWin);
+        if(!aw||bootPhase!=='done'||!MSGWIN.room()){res(none);return;}
+        MSGWIN.open(kind,text,aw,{ask:true,def:kind==='prompt'?MSGWIN.fmt(def===undefined?'':def):null,none,done:res});
+      }catch(e){res(none);}
+    });
+  },
+  patch(win,aw){
+    try{
+      if(!win||win.alert.__mpc)return;
+      const f=function(m){MSGWIN.alert(m,aw);};f.__mpc=true;
+      win.alert=f;
+    }catch(e){}   // cross-origin window: not reachable
+  },
+  walk(win,aw,depth){
+    if(!win||depth>6)return;
+    MSGWIN.patch(win,aw);
+    let n=0;try{n=win.frames.length;}catch(e){return;}
+    for(let i=0;i<n;i++){let c=null;try{c=win.frames[i];}catch(e){}MSGWIN.walk(c,aw,depth+1);}
+  },
+  sweep(){
+    document.querySelectorAll('iframe.win-frame').forEach(f=>{
+      const el=f.closest('.app-win'),aw=el&&S.openWins.find(x=>x.id===el.id);
+      if(aw&&aw.url!=='__msg__'){try{MSGWIN.walk(f.contentWindow,aw,0);}catch(e){}}
+    });
+  },
+  // called for each new app frame: patch it as early as possible, then keep up with the documents that load into it
+  watch(frame,aw){
+    const go=()=>{try{MSGWIN.walk(frame.contentWindow,aw,0);}catch(e){}};
+    go();frame.addEventListener('load',go);
+    let n=0;const iv=setInterval(()=>{go();if(++n>300||!frame.isConnected)clearInterval(iv);},10);   // first 3 s: tight loop
+  },
+  /* "Show in windows" loader: defines __mpcDlg in the app and rewrites its scripts (inline ones, and same-origin external
+     classic ones, which are inlined so their text can be changed) */
+  head:'<script>(function(){var h;try{h=window.top.__mpcAsk;}catch(e){}window.__mpcDlg={'+
+    'confirm:function(m){return h?h("confirm",m,undefined,window):Promise.resolve(window.confirm(m));},'+
+    'prompt:function(m,d){return h?h("prompt",m,d,window):Promise.resolve(window.prompt(m,d));}};})();<\/script>',
+  async xform(html,abs){
+    const re=/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,tags=[];let m;
+    while((m=re.exec(html)))tags.push({all:m[0],attrs:m[1],body:m[2]});
+    const attr=(a,n)=>{const r=a.match(new RegExp('\\b'+n+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'));return r?(r[1]!==undefined?r[1]:r[2]!==undefined?r[2]:r[3]):null;};
+    const out=await Promise.all(tags.map(async t=>{
+      try{
+        const type=attr(t.attrs,'type');
+        if(type&&!/^(text|application)\/(x-)?(javascript|ecmascript)$/i.test(type))return null;   // modules, JSON, templates ...
+        const src=attr(t.attrs,'src');
+        if(src===null){const r=mpcRewriteDialogs(t.body);return r!==t.body?'<script'+t.attrs+'>'+r+'<\/script>':null;}
+        if(/\b(async|defer)\b/i.test(t.attrs))return null;
+        const u=new URL(src,abs);if(u.origin!==location.origin)return null;
+        const res=await fetch(u.href,{credentials:'same-origin'});if(!res.ok)return null;
+        const text=await res.text(),r=mpcRewriteDialogs(text);if(r===text)return null;
+        const a2=t.attrs.replace(/\s(src|integrity|crossorigin)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,'');
+        return '<script'+a2+'>'+r.replace(/<\/script/gi,'<\\/script')+'<\/script>';
+      }catch(e){return null;}
+    }));
+    let k=0;return html.replace(re,all=>out[k++]||all);
+  }
+};
+window.__mpcAsk=(kind,text,def,srcWin)=>MSGWIN.ask(kind,text,def,srcWin);
+setInterval(()=>MSGWIN.sweep(),150);
+function initMessageWindow(w,el){
+  const body=document.getElementById('wfw-'+w.id);if(!body||!w.msg)return;
+  const m=w.msg,mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n;};
+  const meta=mk('div','msg-meta');
+  [['From',m.from],['Dialog',m.kind+'()'],['Received',m.time]].forEach(r=>{meta.appendChild(mk('b','',r[0]));meta.appendChild(mk('span','',r[1]));});
+  const pre=mk('pre','msg-data',m.text);
+  const foot=mk('div','msg-foot');
+  let focus=null;
+  if(m.ask){
+    let done=false,inp=null;
+    const fin=v=>{if(done)return;done=true;m.done(v);};
+    m.cancel=()=>fin(m.none);                     // closing the window (X, End Task ...) is a Cancel
+    if(m.kind==='prompt'){inp=mk('input','f-inp');inp.type='text';inp.value=m.def||'';inp.style.cssText='flex-shrink:0;width:100%';}
+    const ok=mk('button','no-sfx','OK'),cn=mk('button','no-sfx','Cancel');
+    ok.onclick=()=>{fin(m.kind==='confirm'?true:inp.value);closeWin(w.id);};
+    cn.onclick=()=>closeWin(w.id);
+    if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ok.click();}else if(e.key==='Escape'){e.preventDefault();cn.click();}});
+    foot.append(ok,cn);
+    body.append(meta,pre);if(inp)body.appendChild(inp);body.appendChild(foot);
+    focus=inp||ok;
+  }else{
+    const cp=mk('button','no-sfx','Copy');
+    cp.onclick=()=>{try{navigator.clipboard.writeText(m.text);cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1200);}catch(e){}};
+    const cl=mk('button','no-sfx','Close');cl.onclick=()=>closeWin(w.id);
+    foot.append(cp,cl);body.append(meta,pre,foot);
+  }
+  if(!el.classList.contains('win-fs')){el.style.width=Math.min(440,vw()-40)+'px';el.style.height=Math.min(m.ask&&m.kind==='prompt'?360:320,vh()-80)+'px';}
+  if(focus)setTimeout(()=>{try{focus.focus();if(focus.select)focus.select();}catch(e){}},30);
 }
 
 /* ══════════════════════════════════
