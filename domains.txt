@@ -1,4 +1,4 @@
-o# Account1
+# Account1
 blockin.planet35.cn
 buysomesoup.surge.sh/
 timeserverman.surge.sh/
