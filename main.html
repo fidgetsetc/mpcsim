@@ -1902,6 +1902,16 @@ body[data-theme="android"] .ac-n,body[data-theme="android"] .cl-item{background:
 body[data-theme="android"] .ac-tab,body[data-theme="android"] .cl-bar button,body[data-theme="android"] .cl-search{border-radius:20px}
 body[data-theme="android"] .ac-tab.on{background:var(--and-qon);color:var(--and-qonfg);border-bottom-color:transparent}
 body[data-theme="android"] .ac-cal span{border-radius:50%}
+
+/* screen capture (quick settings): recording state + floating stop pill */
+.ac-q.rec,body[data-theme="android"] .ac-q.rec,body[data-theme="android"] .ac-q.rec:hover,body[data-theme="ipados"] .ac-q.rec,body[data-theme="ipados"] .ac-q.rec:hover{background:#d13438;color:#fff}
+.ac-q.rec i{animation:scap-blink 1s steps(2,start) infinite}
+@keyframes scap-blink{50%{opacity:.35}}
+#scap-pill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483000;display:none;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:rgba(32,32,32,.92);color:#fff;border-radius:999px;font:600 12px 'Segoe UI',sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45);user-select:none}
+#scap-pill.on{display:flex}
+#scap-pill .dot{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:scap-blink 1s steps(2,start) infinite}
+#scap-pill button{border:0;background:#d13438;color:#fff;font:inherit;padding:5px 12px;border-radius:999px;cursor:pointer}
+#scap-pill button:hover{filter:brightness(1.15)}
 </style>
 
 <style id="win10-look">
@@ -2443,7 +2453,7 @@ body.ip-fab-on #ip-fab{display:block}
     <div class="si-rings"><i></i><i></i><i></i></div>
     <div class="si-orb"></div>
     <div id="si-text"></div>
-    <div id="si-skip">Click to skip</div>
+    <div id="si-skip"></div>
   </div>
   <div id="setup-shell">
     <aside id="setup-side">
@@ -9386,6 +9396,156 @@ window.notify=notify;
 /* ══════════════════════════════════
    ACTION CENTER  (click the clock or the battery)
 ══════════════════════════════════ */
+/* ══════════════════════════════════
+   SCREEN CAPTURE  (quick settings: Screenshot + Screen record)
+   Screenshot: renders the page itself (no prompt). Record: the browser's native screen sharing picker (pick "This tab").
+   Both are saved to the Camera app's Photos (IndexedDB "camera-app"); if that fails they are downloaded instead.
+══════════════════════════════════ */
+const SCAP={rec:null,stream:null,chunks:[],t0:0,timer:null,busy:false,
+  supported(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);},
+  stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());},
+  save(blob,name){
+    const u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),30000);
+  },
+  ask(audio){
+    const o={video:{frameRate:30},audio:!!audio,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'include'};
+    return navigator.mediaDevices.getDisplayMedia(o);
+  },
+  wait(ms){return new Promise(r=>setTimeout(r,ms));},
+  /* Screenshot: no permission prompt. Renders the page DOM to a canvas with html2canvas (loaded on first use). */
+  lib(){
+    if(window.html2canvas)return Promise.resolve();
+    if(SCAP._lib)return SCAP._lib;
+    SCAP._lib=new Promise((res,rej)=>{
+      const sc=document.createElement('script');
+      sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      sc.onload=()=>res();sc.onerror=()=>{SCAP._lib=null;rej(new Error('lib'));};
+      document.head.appendChild(sc);
+    });
+    return SCAP._lib;
+  },
+  async screenshot(){
+    if(SCAP.busy)return;
+    SCAP.busy=true;
+    try{
+      await SCAP.lib();
+      try{AC.close();}catch(e){}                       // keep the quick settings panel out of the picture
+      await SCAP.wait(350);
+      const cv=await window.html2canvas(document.body,{
+        useCORS:true,logging:false,backgroundColor:'#000',
+        scale:Math.min(window.devicePixelRatio||1,2),
+        width:window.innerWidth,height:window.innerHeight,
+        windowWidth:window.innerWidth,windowHeight:window.innerHeight,x:0,y:0,scrollX:0,scrollY:0,
+        ignoreElements:el=>el.id==='action-center'||el.id==='scap-pill'
+      });
+      const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+      if(!blob)throw new Error('encode failed');
+      try{SFX.play('click');}catch(e){}
+      const ok=await SCAP.toPhotos({type:'photo',mime:'image/png',blob,width:cv.width,height:cv.height,created:Date.now()});
+      if(ok)notify('Screenshot saved to Photos',3200);
+      else{SCAP.save(blob,'mpcsim-screenshot-'+SCAP.stamp()+'.png');notify('Photos unavailable, screenshot downloaded instead',3600);}
+    }catch(err){
+      console.error('screenshot failed',err);
+      notify('Could not take a screenshot',3200);
+    }finally{SCAP.busy=false;}
+  },
+  /* Save into the Camera app's Photos (same IndexedDB the Camera app uses: db "camera-app", store "media") */
+  openDb(){
+    return new Promise((res,rej)=>{
+      const r=indexedDB.open('camera-app',1);
+      r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('media'))r.result.createObjectStore('media',{keyPath:'id',autoIncrement:true});};
+      r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+    });
+  },
+  async toPhotos(rec){
+    try{
+      const db=await SCAP.openDb();
+      await new Promise((res,rej)=>{
+        const t=db.transaction('media','readwrite');
+        t.objectStore('media').add(rec);
+        t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);
+      });
+      db.close();
+      try{const bc=new BroadcastChannel('camera-app');bc.postMessage('changed');bc.close();}catch(e){}   // lets an open Camera app refresh
+      return true;
+    }catch(e){console.error('save to Photos failed',e);return false;}
+  },
+  async toggleRecord(){
+    if(SCAP.rec){SCAP.stopRecord();return;}
+    if(SCAP.busy)return;
+    if(!SCAP.supported()||typeof MediaRecorder==='undefined'){notify('Screen recording is not supported in this browser',3200);return;}
+    SCAP.busy=true;
+    try{
+      const stream=await SCAP.ask(true);
+      const types=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+      const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+      const rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+      SCAP.stream=stream;SCAP.rec=rec;SCAP.chunks=[];
+      const st=stream.getVideoTracks()[0].getSettings?stream.getVideoTracks()[0].getSettings():{};
+      SCAP.meta={w:st.width||innerWidth,h:st.height||innerHeight};
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)SCAP.chunks.push(e.data);};
+      rec.onstop=()=>SCAP.finish(rec.mimeType||mime||'video/webm');
+      rec.onerror=()=>{notify('Recording failed',3200);SCAP.stopRecord();};
+      stream.getVideoTracks()[0].addEventListener('ended',()=>SCAP.stopRecord());   // the browser's own "Stop sharing" button
+      rec.start(1000);
+      SCAP.t0=Date.now();
+      SCAP.pill(true);
+      SCAP.timer=setInterval(SCAP.tick,500);
+      SCAP.syncButton();
+      try{AC.close();}catch(e){}
+      notify('Recording started',2200);
+    }catch(err){
+      SCAP.rec=null;SCAP.stream=null;
+      if(err&&err.name==='NotAllowedError')notify('Screen recording cancelled',2200);
+      else notify('Could not start screen recording',3200);
+    }finally{SCAP.busy=false;}
+  },
+  stopRecord(){
+    const r=SCAP.rec;
+    if(!r)return;
+    clearInterval(SCAP.timer);SCAP.timer=null;
+    try{if(r.state!=='inactive')r.stop();else SCAP.finish(r.mimeType);}catch(e){SCAP.finish(r.mimeType);}
+    if(SCAP.stream)SCAP.stream.getTracks().forEach(t=>t.stop());
+  },
+  async finish(mime){
+    const chunks=SCAP.chunks,meta=SCAP.meta||{},dur=(Date.now()-SCAP.t0)/1000;
+    SCAP.rec=null;SCAP.stream=null;SCAP.chunks=[];
+    SCAP.pill(false);SCAP.syncButton();
+    if(!chunks.length){notify('Nothing was recorded',2800);return;}
+    const type=mime||'video/webm',blob=new Blob(chunks,{type});
+    const ok=await SCAP.toPhotos({type:'video',mime:type,blob,duration:dur,width:meta.w,height:meta.h,created:Date.now()});
+    if(ok)notify('Recording saved to Photos',3600);
+    else{SCAP.save(blob,'mpcsim-recording-'+SCAP.stamp()+(/mp4/.test(type)?'.mp4':'.webm'));notify('Photos unavailable, recording downloaded instead',3800);}
+  },
+  fmt(){const s=Math.floor((Date.now()-SCAP.t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');},
+  tick(){
+    const t=document.getElementById('scap-time');if(t)t.textContent=SCAP.fmt();
+    const l=document.getElementById('acq-rec');if(l&&SCAP.rec)l.querySelector('span').textContent='Stop '+SCAP.fmt();
+  },
+  pill(on){
+    let p=document.getElementById('scap-pill');
+    if(!p){
+      p=document.createElement('div');p.id='scap-pill';
+      p.innerHTML='<span class="dot"></span><span>Recording</span><span id="scap-time">0:00</span><button type="button">Stop</button>';
+      p.querySelector('button').onclick=e=>{e.stopPropagation();SCAP.stopRecord();};
+      p.onmousedown=e=>e.stopPropagation();
+      document.body.appendChild(p);
+    }
+    p.classList.toggle('on',!!on);
+    const t=document.getElementById('scap-time');if(t)t.textContent='0:00';
+  },
+  syncButton(){
+    const b=document.getElementById('acq-rec');if(!b)return;
+    const on=!!SCAP.rec;
+    b.classList.toggle('rec',on);
+    b.querySelector('i').className='fa-solid '+(on?'fa-stop':'fa-circle-dot');
+    b.querySelector('span').textContent=on?'Stop '+SCAP.fmt():'Screen record';
+  }
+};
+window.SCAP=SCAP;
+
 const AC={open:false,calOff:0,
   el(){return document.getElementById('action-center');},
   build(){
@@ -9402,6 +9562,8 @@ const AC={open:false,calOff:0,
         <button class="ac-q" id="acq-lock"><i class="fa-solid fa-lock"></i><span>Lock</span></button>
         <button class="ac-q" id="acq-set"><i class="fa-solid fa-sliders"></i><span>Personalize</span></button>
         <button class="ac-q" id="acq-clip"><i class="fa-solid fa-paste"></i><span>Clipboard</span></button>
+        <button class="ac-q" id="acq-shot"><i class="fa-solid fa-camera"></i><span>Screenshot</span></button>
+        <button class="ac-q" id="acq-rec"><i class="fa-solid fa-circle-dot"></i><span>Screen record</span></button>
       </div>
       <div class="ac-vol"><i class="fa-solid fa-volume-low"></i><input type="range" id="ac-vol" min="0" max="100"><i class="fa-solid fa-volume-high"></i></div>
       <div class="ac-sec"><span>Notifications</span><button id="ac-clear">Clear all</button></div>
@@ -9435,6 +9597,8 @@ const AC={open:false,calOff:0,
     };
     $('acq-lock').onclick=()=>{AC.close();powerLock();};
     $('acq-clip').onclick=()=>AC.tab('clip');
+    $('acq-shot').onclick=()=>SCAP.screenshot();
+    $('acq-rec').onclick=()=>SCAP.toggleRecord();
     $('acq-set').onclick=()=>{AC.close();openModal('m-settings');};
     $('ac-vol').oninput=e=>{SFX.set({vol:e.target.value/100,muted:false});AC.renderQuick();};
     $('ac-vol').onchange=()=>SFX.play('click');
@@ -9472,6 +9636,7 @@ const AC={open:false,calOff:0,
     $('acq-mode').classList.toggle('on',dark);$('acq-mode').querySelector('span').textContent=dark?'Dark mode':'Light mode';
     $('acq-fs').classList.toggle('on',!!document.fullscreenElement);
     $('ac-vol').value=Math.round(SFX.vol*100);
+    if($('acq-rec'))SCAP.syncButton();
   },
   renderNotifs(){
     const l=document.getElementById('ac-list');if(!l)return;

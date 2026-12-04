@@ -512,7 +512,7 @@
   function fileNames(items) {
     const used = new Set();
     return items.map(it => {
-      const ext = it.mime.includes('mp4') ? 'mp4' : it.mime.includes('webm') ? 'webm' : 'jpg';
+      const ext = it.mime.includes('mp4') ? 'mp4' : it.mime.includes('webm') ? 'webm' : it.mime.includes('png') ? 'png' : 'jpg';
       const base = `${it.type === 'photo' ? 'IMG' : 'VID'}_${stamp(it.created)}`;
       let name = `${base}.${ext}`, n = 1;
       while (used.has(name)) name = `${base}_${n++}.${ext}`;
@@ -601,6 +601,10 @@
   window.addEventListener('beforeunload', stopCamera);
   setMode('photo', true);
   refreshThumb();
+  // new photos/videos added from outside this page (screenshots and screen recordings from mpcsim quick settings)
+  try {
+    new BroadcastChannel('camera-app').onmessage = () => { refreshThumb(); if (rollScreen.classList.contains('open') && !selecting) renderRoll(); };
+  } catch (e) {}
   startCamera();
 })();
 </script>
