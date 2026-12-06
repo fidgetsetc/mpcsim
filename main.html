@@ -284,6 +284,60 @@ body[data-color-mode="light"] .tm-dlg{background:#fff;color:#212121;border-color
 .tm-search{width:100%;box-sizing:border-box;padding:7px 10px;margin-bottom:8px;border-radius:5px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.14);color:inherit;font:inherit}
 .tm-pick{max-height:300px;overflow:auto}
 .tm-pick .tm-row{cursor:pointer}
+/* ── Settings (built-in Android-style app, url "__settings__") ── */
+.set-app{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;height:100%;overflow:hidden;font-family:'Google Sans','Roboto',var(--font,'Segoe UI',sans-serif)}
+.set-shell{display:flex;flex:1;min-height:0;overflow:hidden}
+.set-nav{width:250px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid rgba(128,128,128,.22);background:rgba(0,0,0,.14);overflow:hidden}
+body[data-color-mode="light"] .set-nav{background:rgba(0,0,0,.035)}
+.set-nav-top{padding:12px 12px 8px;flex-shrink:0}
+.set-search-wrap{position:relative;display:flex;align-items:center}
+.set-search-wrap i{position:absolute;left:12px;font-size:13px;opacity:.6;pointer-events:none}
+.set-search{width:100%;box-sizing:border-box;padding:8px 28px 8px 34px;border-radius:20px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:13px;outline:none}
+.set-search:focus{border-color:var(--accent,#0078d4);background:rgba(128,128,128,.2)}
+.set-search-clr{position:absolute;right:8px;background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font-size:12px;padding:4px;display:none}
+.set-search-clr.on{display:block}
+.set-cats{flex:1;overflow-y:auto;padding:4px 8px 12px;display:flex;flex-direction:column;gap:2px}
+.set-cats::-webkit-scrollbar,.set-detail::-webkit-scrollbar{width:5px}
+.set-cats::-webkit-scrollbar-thumb,.set-detail::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:3px}
+.set-cat{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;cursor:pointer;border:0;background:transparent;color:inherit;text-align:left;width:100%;font:inherit;transition:background .12s}
+.set-cat:hover{background:rgba(128,128,128,.14)}
+.set-cat.on{background:color-mix(in srgb,var(--accent,#0078d4) 22%,transparent);font-weight:500}
+.set-cat-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0}
+.set-cat-txt{flex:1;min-width:0}
+.set-cat-txt b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-cat-txt span{display:block;font-size:11px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.set-cat-arr{font-size:11px;opacity:.4;display:none}
+.set-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.set-dhead{display:flex;align-items:center;gap:10px;padding:14px 20px 10px;flex-shrink:0;border-bottom:1px solid rgba(128,128,128,.16)}
+.set-back{display:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(128,128,128,.14);color:inherit;cursor:pointer;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.set-back:hover{background:rgba(128,128,128,.26)}
+.set-dhead h2{margin:0;font-size:20px;font-weight:400;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-detail{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px}
+.set-page{display:none;flex-direction:column;gap:14px;max-width:680px}
+.set-page.on{display:flex}
+.set-card{background:rgba(128,128,128,.1);border:1px solid rgba(128,128,128,.18);border-radius:16px;padding:14px 16px}
+body[data-color-mode="light"] .set-card{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.09)}
+.set-card-t{font-size:12px;font-weight:600;color:var(--accent,#0078d4);letter-spacing:.3px;margin:0 0 10px}
+.set-card .f-label:first-of-type{margin-top:0}
+.set-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.set-actions button{border-radius:20px;padding:8px 16px}
+.set-notice{margin:0;font-size:12.5px;line-height:1.5;opacity:.85}
+.set-sres{display:none;flex-direction:column;gap:8px;max-width:680px}
+.set-sres.on{display:flex}
+.set-sr-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(128,128,128,.1);border:1px solid rgba(128,128,128,.18);cursor:pointer;text-align:left;color:inherit;font:inherit}
+.set-sr-item:hover{background:rgba(128,128,128,.2)}
+.set-sr-item b{display:block;font-size:13.5px;font-weight:500}
+.set-sr-item span{display:block;font-size:11.5px;opacity:.65}
+.set-app .modal-foot{padding:10px 18px;border-left:0!important;border-right:0!important;border-bottom:0!important;background:rgba(0,0,0,.18);border-top:1px solid rgba(128,128,128,.22);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+body[data-color-mode="light"] .set-app .modal-foot{background:rgba(0,0,0,.04)}
+.set-app .modal-foot .btn-p,.set-app .modal-foot .btn-s{border-radius:20px;padding:7px 20px}
+.set-hl{outline:2px solid var(--accent,#0078d4);outline-offset:4px;border-radius:8px;transition:outline-color .4s}
+/* Narrow window: single-pane Android phone drill-down */
+.set-app.set-narrow .set-nav{width:100%;border-right:0}
+.set-app.set-narrow .set-cat-arr{display:block}
+.set-app.set-narrow:not(.set-drilled) .set-main{display:none}
+.set-app.set-narrow.set-drilled .set-nav{display:none}
+.set-app.set-narrow.set-drilled .set-back{display:flex}
 /* services that were stopped from Task Manager */
 body.svc-nowall #desktop-bg,body.svc-nowall #start-bg-layer,body.svc-nowall #lockscreen,body.svc-nowall .tile-desktop-bg{background-image:none!important}
 body.svc-nowall #desktop-bg{background-color:#000!important}
@@ -2659,170 +2713,324 @@ body.ip-fab-on #ip-fab{display:block}
 <!-- CTX -->
 <div id="ctx"></div>
 
-<!-- Modal Overlay -->
-<div id="overlay" onclick="overlayClick(event)">
+<!-- Parked container for the Settings app DOM when its window is closed -->
+<div id="settings-park" style="display:none">
+  <div class="set-app" id="m-settings" style="display:none">
+    <div class="set-shell">
+      <aside class="set-nav">
+        <div class="set-nav-top">
+          <div class="set-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input class="set-search no-sfx" id="set-search" type="text" placeholder="Search settings" autocomplete="off" spellcheck="false">
+            <button type="button" class="set-search-clr no-sfx" id="set-search-clr" title="Clear"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+        <div class="set-cats" id="set-cats">
+          <button type="button" class="set-cat on" data-cat="wallpaper">
+            <span class="set-cat-ico" style="background:#0078d4"><i class="fa-solid fa-palette"></i></span>
+            <span class="set-cat-txt"><b>Wallpaper &amp; style</b><span>Colors, wallpapers, Start pattern</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="theme">
+            <span class="set-cat-ico" style="background:#744da9"><i class="fa-solid fa-layer-group"></i></span>
+            <span class="set-cat-txt"><b>Theme &amp; layout</b><span>OS theme, mix parts, panels</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="display">
+            <span class="set-cat-ico" style="background:#0099bc"><i class="fa-solid fa-display"></i></span>
+            <span class="set-cat-txt"><b>Display &amp; cursor</b><span>Resolution, scaling, cursor</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="account">
+            <span class="set-cat-ico" style="background:#107c10"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="set-cat-txt"><b>Account &amp; security</b><span>Username, avatar, lock screen</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="sound">
+            <span class="set-cat-ico" style="background:#e74856"><i class="fa-solid fa-volume-high"></i></span>
+            <span class="set-cat-txt"><b>Sound</b><span>Volume, system sounds, alerts</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="datetime">
+            <span class="set-cat-ico" style="background:#00897b"><i class="fa-solid fa-clock"></i></span>
+            <span class="set-cat-txt"><b>Date &amp; time</b><span>Clock format</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="apps">
+            <span class="set-cat-ico" style="background:#ff8c00"><i class="fa-solid fa-sliders"></i></span>
+            <span class="set-cat-txt"><b>Apps &amp; effects</b><span>App dialogs, wobbly windows</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+          <button type="button" class="set-cat" data-cat="system">
+            <span class="set-cat-ico" style="background:#5c6bc0"><i class="fa-solid fa-gear"></i></span>
+            <span class="set-cat-txt"><b>System &amp; backup</b><span>Export, import, setup, reset</span></span>
+            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
+          </button>
+        </div>
+      </aside>
+      <div class="set-main">
+        <div class="set-dhead">
+          <button type="button" class="set-back no-sfx" id="set-back" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+          <h2 id="set-page-title">Wallpaper &amp; style</h2>
+        </div>
+        <div class="set-detail" id="set-detail">
+          <div class="set-sres" id="set-sres"></div>
 
-  <!-- Settings -->
-  <div class="modal" id="m-settings" style="display:none">
-    <div class="modal-head"><h2>Personalize</h2></div>
-    <br>
-    <p>Remember: This service is provided for completely free. There isn't a way to donate, but if you know how to code, you can help in our GitHub repository: fidgetsetc/mpcsim. You can also help by coding plugins and submitting them in our DC server: tAvCFWFUJs. Plugins will be added if I find them nice!</p>
-    <div class="modal-body">
-      <span class="f-label">Accent color</span>
-      <div class="color-grid" id="g-accent"></div>
-      <span class="f-label">Start background color</span>
-      <div class="color-grid" id="g-startbg"></div>
-      <span class="f-label">Start pattern</span>
-      <div class="pat-grid" id="g-pattern"></div>
-      <span class="f-label">Theme</span>
-      <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
-      <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
-      <span class="f-label">Mix theme parts</span>
-      <div class="wp-hint">Keep the theme above for the taskbar, Start menu and layout, but borrow the look of individual parts from other themes.</div>
-      <span class="f-label">Windows (title bars, borders, buttons)</span>
-      <select class="f-sel" id="s-mix-win"></select>
-      <span class="f-label">Dialogs, menus &amp; notifications</span>
-      <select class="f-sel" id="s-mix-ui"></select>
-      <div id="gnome-dock-row" style="display:none">
-        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-          <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
-        </label>
+          <!-- 1: Wallpaper & style -->
+          <div class="set-page on" data-page="wallpaper">
+            <div class="set-card">
+              <div class="set-card-t">Colors &amp; appearance</div>
+              <span class="f-label">Color mode</span>
+              <select class="f-sel" id="s-color-mode">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="system">System</option>
+              </select>
+              <span class="f-label">Accent color</span>
+              <div class="color-grid" id="g-accent"></div>
+              <span class="f-label">Start background color</span>
+              <div class="color-grid" id="g-startbg"></div>
+              <span class="f-label">Start pattern</span>
+              <div class="pat-grid" id="g-pattern"></div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">Wallpapers</div>
+              <span class="f-label">Preset wallpapers</span>
+              <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers (suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
+              <div class="wp-grid" id="g-wallpaper-presets"></div>
+              <span class="f-label">Start background image URL</span>
+              <input class="f-inp" type="url" id="s-startimg" placeholder="https://example.com/image.jpg">
+              <span class="f-label">Desktop background image URL</span>
+              <input class="f-inp" type="url" id="s-deskimg" placeholder="https://example.com/image.jpg">
+              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="s-showcredit" style="width:auto;"> Show wallpaper credit text
+              </label>
+            </div>
+          </div>
+
+          <!-- 2: Theme & layout -->
+          <div class="set-page" data-page="theme">
+            <div class="set-card">
+              <div class="set-card-t">OS theme</div>
+              <span class="f-label">Theme</span>
+              <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
+              <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
+              <div id="gnome-dock-row" style="display:none">
+                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
+                </label>
+              </div>
+              <div id="maxapps-row" style="display:none">
+                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="s-maxapps" style="width:auto;"> Open apps maximized, without a title bar
+                </label>
+                <div class="wp-hint" id="maxapps-hint"></div>
+              </div>
+              <div id="ipw-row" style="display:none">
+                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="s-ipw" style="width:auto;"> Show widgets on the home screen
+                </label>
+              </div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">Mix theme parts</div>
+              <div class="wp-hint" style="margin-top:0;margin-bottom:10px">Keep the theme above for the taskbar, Start menu and layout, but borrow the look of individual parts from other themes.</div>
+              <span class="f-label">Windows (title bars, borders, buttons)</span>
+              <select class="f-sel" id="s-mix-win"></select>
+              <span class="f-label">Dialogs, menus &amp; notifications</span>
+              <select class="f-sel" id="s-mix-ui"></select>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">Panel &amp; menu dimensions</div>
+              <span class="f-label">Panel size — taskbar / shelf / dock height (px, 0 = theme default)</span>
+              <input class="f-inp" type="number" id="s-panel-size" placeholder="theme default" min="0" max="200" style="width:140px">
+              <span class="f-label">Menu panel width (px, 0 = theme default)</span>
+              <input class="f-inp" type="number" id="s-menu-w" placeholder="600" min="0" max="2000" style="width:140px">
+              <span class="f-label">Menu panel height (px, 0 = theme default)</span>
+              <input class="f-inp" type="number" id="s-menu-h" placeholder="413" min="0" max="2000" style="width:140px">
+            </div>
+          </div>
+
+          <!-- 3: Display & cursor -->
+          <div class="set-page" data-page="display">
+            <div class="set-card">
+              <div class="set-card-t">Screen resolution</div>
+              <span class="f-label">Screen resolution (forces a virtual resolution; choose below whether it stretches or fits)</span>
+              <select class="f-sel" id="s-viewport" onchange="document.getElementById('s-viewport-custom').style.display=this.value==='custom'?'block':'none'">
+                <option value="auto">Auto (match window)</option>
+                <option value="640x360">640 × 360</option>
+                <option value="640x480">640 × 480</option>
+                <option value="800x600">800 × 600</option>
+                <option value="1024x576">1024 × 576</option>
+                <option value="1024x768">1024 × 768</option>
+                <option value="1280x720">1280 × 720</option>
+                <option value="1366x768">1366 × 768</option>
+                <option value="1600x900">1600 × 900</option>
+                <option value="1920x1080">1920 × 1080</option>
+                <option value="custom">Custom…</option>
+              </select>
+              <input class="f-inp" type="text" id="s-viewport-custom" placeholder="e.g. 1152x648" style="display:none;margin-top:6px">
+              <span class="f-label">Resolution scaling</span>
+              <select class="f-sel" id="s-vpfit">
+                <option value="stretch">Stretch to fill the screen</option>
+                <option value="fit">Fit to screen (keep proportions, black bars)</option>
+              </select>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">Pointer &amp; cursor</div>
+              <span class="f-label">Cursor</span>
+              <div class="cur-grid" id="g-cursor"></div>
+              <div class="wp-hint cursor-miss" id="cursor-miss" style="display:none;color:#e0a030"></div>
+              <div id="cursor-hue-row" class="cursor-hue-row">
+                <span class="f-label">Cursor color shift <span class="cursor-hue-val" id="s-cursor-hue-val">0</span>°</span>
+                <div class="hue-wrap"><input type="range" class="no-sfx cursor-hue-slider" id="s-cursor-hue" min="0" max="359" value="0" oninput="cursorHueInput(this.value)"></div>
+              </div>
+              <span class="f-label">Cursor size <span class="cursor-size-val" id="s-cursor-size-val">32</span>px</span>
+              <input class="f-inp no-sfx cursor-size-slider" type="range" id="s-cursor-size" min="16" max="96" step="2" value="32" oninput="cursorSizeInput(this.value)">
+              <div class="wp-hint">The colored cursors start out red; the color shift rotates them around the color wheel. Applies when you press Apply. Apps loaded from other websites keep the system cursor inside their windows.</div>
+            </div>
+          </div>
+
+          <!-- 4: Account & security -->
+          <div class="set-page" data-page="account">
+            <div class="set-card">
+              <div class="set-card-t">User profile</div>
+              <span class="f-label">Username</span>
+              <input class="f-inp" type="text" id="s-user" placeholder="User">
+              <span class="f-label">Profile picture URL</span>
+              <input class="f-inp" type="url" id="s-profile-pic" placeholder="https://example.com/avatar.jpg">
+              <div id="profile-pic-preview" style="margin-top:8px;width:64px;height:64px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:32px;border:1px solid #ccc;overflow:hidden;">
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t"><i class="fa-solid fa-lock" style="margin-right:6px"></i>Lock screen password</div>
+              <div id="s-lock-status"></div>
+              <input class="f-inp s-lock-inp" type="password" id="s-lock-cur" placeholder="Current password" autocomplete="off" style="display:none">
+              <input class="f-inp s-lock-inp" type="password" id="s-lock-new" placeholder="New password" autocomplete="off">
+              <input class="f-inp s-lock-inp" type="password" id="s-lock-new2" placeholder="Confirm new password" autocomplete="off">
+              <div class="s-lock-btns">
+                <button class="btn-p" type="button" id="s-lock-set" onclick="lockSetPassword()">Set password</button>
+                <button class="btn-s" type="button" id="s-lock-remove" onclick="lockRemovePassword()" style="display:none">Remove password</button>
+                <button class="btn-s" type="button" id="s-lock-now" onclick="powerLock()" style="display:none"><i class="fa-solid fa-lock"></i> Lock now</button>
+              </div>
+              <div class="wp-hint">When a password is set, the lock screen asks for it before letting you in. It is stored (hashed) in this browser only.</div>
+            </div>
+          </div>
+
+          <!-- 5: Sound -->
+          <div class="set-page" data-page="sound">
+            <div class="set-card">
+              <div class="set-card-t">Audio &amp; notifications</div>
+              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="s-sound" style="width:auto;" onchange="document.getElementById('sound-vol-row').style.opacity=this.checked?'1':'.4'"> System sounds
+              </label>
+              <div id="sound-vol-row">
+                <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
+                <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
+              </div>
+              <span class="f-label">Notification sound</span>
+              <div style="display:flex;gap:8px;align-items:center">
+                <select class="f-sel no-sfx" id="s-notify-sound" style="flex:1" data-pick-preview="notifyPreview"></select>
+                <button type="button" class="btn-s no-sfx" onclick="notifyPreview(document.getElementById('s-notify-sound').value)">Play</button>
+              </div>
+              <div class="wp-hint">Sound used when a notification appears. Palladium def is the default. Files are read from https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/notify/.</div>
+              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
+              </label>
+              <div class="wp-hint">Plays an extremely quiet, inaudible sound in the background so slower computers don't put the audio device to sleep and clip the start of sounds. Takes effect when you press Apply.</div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t" style="display:flex;align-items:center;justify-content:space-between">
+                <span>Action sounds</span>
+                <button type="button" class="btn-s no-sfx" style="padding:4px 12px;font-size:11px;border-radius:14px" onclick="resetActionSoundsUI()">Reset all</button>
+              </div>
+              <div class="wp-hint" style="margin-top:0;margin-bottom:10px">Choose any other action's sound, a notification sound, or silence for each system action.</div>
+              <div id="s-action-sounds" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+
+          <!-- 6: Date & time -->
+          <div class="set-page" data-page="datetime">
+            <div class="set-card">
+              <div class="set-card-t">Clock</div>
+              <span class="f-label">Time format</span>
+              <select class="f-sel" id="s-clock">
+                <option value="12">12-hour (default)</option>
+                <option value="24">24-hour</option>
+              </select>
+              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="s-clock-sec" style="width:auto;"> Show seconds in clock
+              </label>
+            </div>
+          </div>
+
+          <!-- 6: Apps & effects -->
+          <div class="set-page" data-page="apps">
+            <div class="set-card">
+              <div class="set-card-t">Window animations</div>
+              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="s-wobbly" style="width:auto;" onchange="document.getElementById('wobble-amt-row').style.opacity=this.checked?'1':'.4'"> Wobbly windows (jiggle while dragging)
+              </label>
+              <div id="wobble-mode-row">
+                <span class="f-label">Wobble style</span>
+                <select class="f-sel" id="s-wobble-mode">
+                  <option value="compiz">Compiz (spring-mesh wobble)</option>
+                  <option value="proto">Prototype MCP wobbly windows</option>
+                </select>
+              </div>
+              <div id="wobble-amt-row" style="opacity:.4">
+                <span class="f-label">Wobbliness <span id="s-wobble-val">40</span>%</span>
+                <input class="f-inp" type="range" min="0" max="100" id="s-wobble-amt" oninput="document.getElementById('s-wobble-val').textContent=this.value">
+              </div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">App behavior</div>
+              <span class="f-label">App dialogs (confirm / prompt)</span>
+              <select class="f-sel" id="s-dialog-mode">
+                <option value="native">Show normally (browser dialog)</option>
+                <option value="rewrite">Show in windows — rewrites the app's code (experimental)</option>
+              </select>
+              <div class="wp-hint">alert() always opens in a window of its own. confirm() and prompt() wait for an answer, so by default they show the browser's dialog. "Show in windows" rewrites apps from this site as they load so these two can use a window with real OK / Cancel buttons and an input field; anything it cannot rewrite still shows the browser's dialog. Applies to apps opened after you press Apply.</div>
+            </div>
+          </div>
+
+          <!-- 7: System & backup -->
+          <div class="set-page" data-page="system">
+            <div class="set-card">
+              <div class="set-card-t">Backup &amp; restore</div>
+              <p class="set-notice" style="margin-bottom:10px">Export your configuration and optional app data as a ZIP archive, or restore from a previous backup.</p>
+              <div class="set-actions">
+                <button type="button" class="btn-s" onclick="doExport()"><i class="fa fa-download"></i> Export</button>
+                <button type="button" class="btn-s" onclick="document.getElementById('imp-file').click()"><i class="fa fa-upload"></i> Import</button>
+                <input type="file" id="imp-file" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="doImport(this)">
+              </div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">Setup &amp; reset</div>
+              <p class="set-notice" style="margin-bottom:10px">Re-run the initial setup wizard or reset parts of mpcsim back to their defaults.</p>
+              <div class="set-actions">
+                <button type="button" class="btn-s" onclick="closeSettingsApp();runSetupAgain()"><i class="fa fa-wand-magic-sparkles"></i> Run Setup</button>
+                <button type="button" class="btn-s" onclick="openModal('m-reset')"><i class="fa fa-redo"></i> Reset</button>
+              </div>
+            </div>
+            <div class="set-card">
+              <div class="set-card-t">About mpcsim</div>
+              <p class="set-notice">Remember: This service is provided for completely free. There isn't a way to donate, but if you know how to code, you can help in our GitHub repository: fidgetsetc/mpcsim. You can also help by coding plugins and submitting them in our DC server: tAvCFWFUJs. Plugins will be added if I find them nice!</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="maxapps-row" style="display:none">
-        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-          <input type="checkbox" id="s-maxapps" style="width:auto;"> Open apps maximized, without a title bar
-        </label>
-        <div class="wp-hint" id="maxapps-hint"></div>
-      </div>
-      <div id="ipw-row" style="display:none">
-        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-          <input type="checkbox" id="s-ipw" style="width:auto;"> Show widgets on the home screen
-        </label>
-      </div>
-      <span class="f-label">Preset wallpapers</span>
-      <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers(suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
-      <div class="wp-grid" id="g-wallpaper-presets"></div>
-      <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers(suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
-      <span class="f-label">Start background image URL</span>
-      <input class="f-inp" type="url" id="s-startimg" placeholder="https://example.com/image.jpg">
-      <span class="f-label">Desktop background image URL</span>
-      <input class="f-inp" type="url" id="s-deskimg" placeholder="https://example.com/image.jpg">
-      <span class="f-label">Screen resolution (forces a virtual resolution; choose below whether it stretches or fits)</span>
-      <select class="f-sel" id="s-viewport" onchange="document.getElementById('s-viewport-custom').style.display=this.value==='custom'?'block':'none'">
-        <option value="auto">Auto (match window)</option>
-        <option value="640x360">640 × 360</option>
-        <option value="640x480">640 × 480</option>
-        <option value="800x600">800 × 600</option>
-        <option value="1024x576">1024 × 576</option>
-        <option value="1024x768">1024 × 768</option>
-        <option value="1280x720">1280 × 720</option>
-        <option value="1366x768">1366 × 768</option>
-        <option value="1600x900">1600 × 900</option>
-        <option value="1920x1080">1920 × 1080</option>
-        <option value="custom">Custom…</option>
-      </select>
-      <input class="f-inp" type="text" id="s-viewport-custom" placeholder="e.g. 1152x648" style="display:none;margin-top:6px">
-      <span class="f-label">Resolution scaling</span>
-      <select class="f-sel" id="s-vpfit">
-        <option value="stretch">Stretch to fill the screen</option>
-        <option value="fit">Fit to screen (keep proportions, black bars)</option>
-      </select>
-      <span class="f-label">Time format</span>
-      <select class="f-sel" id="s-clock">
-        <option value="12">12-hour (default)</option>
-        <option value="24">24-hour</option>
-      </select>
-      <span class="f-label">Username</span>
-      <input class="f-inp" type="text" id="s-user" placeholder="User">
-      <span class="f-label">Profile picture URL</span>
-      <input class="f-inp" type="url" id="s-profile-pic" placeholder="https://example.com/avatar.jpg">
-      <div id="profile-pic-preview" style="margin-top:8px;width:64px;height:64px;border-radius:4px;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:32px;border:1px solid #ccc;overflow:hidden;">
-        <i class="fa-solid fa-user"></i>
-      </div>
-      <span class="f-label"><i class="fa-solid fa-lock"></i> Lock screen password</span>
-      <div id="s-lock-status"></div>
-      <input class="f-inp s-lock-inp" type="password" id="s-lock-cur" placeholder="Current password" autocomplete="off" style="display:none">
-      <input class="f-inp s-lock-inp" type="password" id="s-lock-new" placeholder="New password" autocomplete="off">
-      <input class="f-inp s-lock-inp" type="password" id="s-lock-new2" placeholder="Confirm new password" autocomplete="off">
-      <div class="s-lock-btns">
-        <button class="btn-p" type="button" id="s-lock-set" onclick="lockSetPassword()">Set password</button>
-        <button class="btn-s" type="button" id="s-lock-remove" onclick="lockRemovePassword()" style="display:none">Remove password</button>
-        <button class="btn-s" type="button" id="s-lock-now" onclick="closeModal();powerLock()" style="display:none"><i class="fa-solid fa-lock"></i> Lock now</button>
-      </div>
-      <div class="wp-hint">When a password is set, the lock screen asks for it before letting you in. It is stored (hashed) in this browser only.</div>
-      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="s-showcredit" style="width:auto;"> Show wallpaper credit text
-      </label>
-      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="s-wobbly" style="width:auto;" onchange="document.getElementById('wobble-amt-row').style.opacity=this.checked?'1':'.4'"> Wobbly windows (jiggle while dragging)
-      </label>
-      <div id="wobble-mode-row">
-        <span class="f-label">Wobble style</span>
-        <select class="f-sel" id="s-wobble-mode">
-          <option value="compiz">Compiz (spring-mesh wobble)</option>
-          <option value="proto">Prototype MCP wobbly windows</option>
-        </select>
-      </div>
-      <div id="wobble-amt-row" style="opacity:.4">
-        <span class="f-label">Wobbliness <span id="s-wobble-val">40</span>%</span>
-        <input class="f-inp" type="range" min="0" max="100" id="s-wobble-amt" oninput="document.getElementById('s-wobble-val').textContent=this.value">
-      </div>
-      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="s-sound" style="width:auto;" onchange="document.getElementById('sound-vol-row').style.opacity=this.checked?'1':'.4'"> System sounds
-      </label>
-      <div id="sound-vol-row">
-        <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
-        <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
-      </div>
-      <span class="f-label">Notification sound</span>
-      <div style="display:flex;gap:8px;align-items:center">
-        <select class="f-sel no-sfx" id="s-notify-sound" style="flex:1" data-pick-preview="notifyPreview"></select>
-        <button type="button" class="btn-s no-sfx" onclick="notifyPreview(document.getElementById('s-notify-sound').value)">Play</button>
-      </div>
-      <div class="wp-hint">Sound used when a notification appears. Palladium def is the default. Files are read from ./sounds/notify/.</div>
-      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
-      </label>
-      <div class="wp-hint">Plays an extremely quiet, inaudible sound in the background so slower computers don't put the audio device to sleep and clip the start of sounds. Takes effect when you press Apply.</div>
-      <span class="f-label">Panel size — taskbar / shelf / dock height (px, 0 = theme default)</span>
-      <input class="f-inp" type="number" id="s-panel-size" placeholder="theme default" min="0" max="200" style="width:120px">
-      <span class="f-label">Menu panel width (px, 0 = theme default)</span>
-      <input class="f-inp" type="number" id="s-menu-w" placeholder="600" min="0" max="2000" style="width:120px">
-      <span class="f-label">Menu panel height (px, 0 = theme default)</span>
-      <input class="f-inp" type="number" id="s-menu-h" placeholder="413" min="0" max="2000" style="width:120px">
-      <span class="f-label">Cursor</span>
-      <div class="cur-grid" id="g-cursor"></div>
-      <div class="wp-hint cursor-miss" id="cursor-miss" style="display:none;color:#e0a030"></div>
-      <div id="cursor-hue-row" class="cursor-hue-row">
-        <span class="f-label">Cursor color shift <span class="cursor-hue-val" id="s-cursor-hue-val">0</span>°</span>
-        <div class="hue-wrap"><input type="range" class="no-sfx cursor-hue-slider" id="s-cursor-hue" min="0" max="359" value="0" oninput="cursorHueInput(this.value)"></div>
-      </div>
-      <span class="f-label">Cursor size <span class="cursor-size-val" id="s-cursor-size-val">32</span>px</span>
-      <input class="f-inp no-sfx cursor-size-slider" type="range" id="s-cursor-size" min="16" max="96" step="2" value="32" oninput="cursorSizeInput(this.value)">
-      <div class="wp-hint">The colored cursors start out red; the color shift rotates them around the color wheel. Applies when you press Apply. Apps loaded from other websites keep the system cursor inside their windows.</div>
-      <span class="f-label">Color mode</span>
-      <select class="f-sel" id="s-color-mode">
-        <option value="dark">Dark</option>
-        <option value="light">Light</option>
-        <option value="system">System</option>
-      </select>
-      <span class="f-label">App dialogs (confirm / prompt)</span>
-      <select class="f-sel" id="s-dialog-mode">
-        <option value="native">Show normally (browser dialog)</option>
-        <option value="rewrite">Show in windows — rewrites the app's code (experimental)</option>
-      </select>
-      <div class="wp-hint">alert() always opens in a window of its own. confirm() and prompt() wait for an answer, so by default they show the browser's dialog. "Show in windows" rewrites apps from this site as they load so these two can use a window with real OK / Cancel buttons and an input field; anything it cannot rewrite still shows the browser's dialog. Applies to apps opened after you press Apply.</div>
     </div>
     <div class="modal-foot">
-      <button class="btn-s" onclick="doExport()"><i class="fa fa-download"></i> Export</button>
-      <button class="btn-s" onclick="document.getElementById('imp-file').click()"><i class="fa fa-upload"></i> Import</button>
-      <input type="file" id="imp-file" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="doImport(this)">
-      <button class="btn-s" onclick="openModal('m-reset')"><i class="fa fa-redo"></i> Reset</button>
-      <button class="btn-s" onclick="closeModal();runSetupAgain()" style="margin-right:auto;"><i class="fa fa-wand-magic-sparkles"></i> Setup</button>
-      <button class="btn-p" onclick="saveSettings()">Apply</button>
-      <button class="btn-s" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn-s" onclick="closeSettingsApp()">Close</button>
+      <button type="button" class="btn-p" onclick="saveSettings()">Apply</button>
     </div>
   </div>
+</div>
+
+<!-- Modal Overlay -->
+<div id="overlay" onclick="overlayClick(event)">
 
   <!-- Window Avalanche error notice -->
   <div class="modal modal-error" id="m-crash-error" style="display:none">
@@ -3309,9 +3517,9 @@ try{ // default boot options chosen in the boot menu for future boots
 if(/[?&]safe(=(?!0\b|false\b|off\b|no\b)[^&#]*|&|#|$)/i.test(location.search))BOOT.plugins=false;
 let S = {
   accent:'#0078d4', startBgColor:'#0d1f3c', startBgImage:'', desktopBgImage:WALLPAPER_PRESETS[0].url, gnomeDock:false, maxApps:false, ipWidgets:true, ipFab:null,
-  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnewest', clock24:false, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
+  pattern:1, username:'User', profilePic:'', showCredit:true, wobbly:false, wobbleAmt:40, wobbleMode:'compiz', theme:'defaultnewest', clock24:false, clockSeconds:true, viewport:'auto', vpFit:'stretch', lite:false, lockHash:'',
   titlebarHeight:32, panelSize:0, cursor:'default', cursorHue:0, cursorSize:32,
-  menuW:0, menuH:0, colorMode:'dark', dialogMode:'native', mix:{}, notifySound:'', dnIconScale:1, dnSnap:true,
+  menuW:0, menuH:0, colorMode:'dark', dialogMode:'native', mix:{}, notifySound:'', actionSounds:{}, dnIconScale:1, dnSnap:true,
   apps: JSON.parse(JSON.stringify(DEFAULT_APPS)),
   tiles: JSON.parse(JSON.stringify(DEFAULT_TILES)),
   dicons: JSON.parse(JSON.stringify(DEFAULT_DICONS)),
@@ -3324,38 +3532,38 @@ const S_DEFAULTS=JSON.parse(JSON.stringify(S));
 
 /* ══════════════════════════════════
    SOUND SYSTEM
-   Put your sound files in a ./sounds/ folder (or change the paths below).
+   Put your sound files in a https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/ folder (or change the paths below).
    Set a path to '' to turn that one sound off. Missing files just stay silent.
    Optional per-sound loudness (0-1) goes in SOUND_VOL.
    Plugins can use it too:  mpc.sound('notify')   or   window.SFX.play('click')
 ══════════════════════════════════ */
 const SOUND_FILES={
-  unlock:        './sounds/unlock.ogg',          // lock screen dismissed / logging in
-  padlock:          './sounds/openpadlock.ogg',            // Open padlock screen
-  lock:          './sounds/lock.ogg',            // Power > Lock
-  shutdown:      './sounds/shutdown.ogg',        // Power > Shut Down (plays with the outro video)
-  startOpen:     './sounds/open_menu.ogg',      // Start screen / Menu panel opens
-  startClose:    './sounds/close_menu.wav',     // Start screen / Menu panel closes
+  unlock:        'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/unlock.ogg',          // lock screen dismissed / logging in
+  padlock:          'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/openpadlock.ogg',            // Open padlock screen
+  lock:          'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/lock.ogg',            // Power > Lock
+  shutdown:      'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/shutdown.ogg',        // Power > Shut Down (plays with the outro video)
+  startOpen:     'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/open_menu.ogg',      // Start screen / Menu panel opens
+  startClose:    'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/close_menu.wav',     // Start screen / Menu panel closes
   appsOpen:      '',       // All apps list opens
-  swish:         './sounds/swish.mp3',           // Default (newest) theme only: Menu <-> All apps swipe/switch. Put your sound path here ('' = off)
-  windowOpen:    './sounds/open.ogg',     // an app window opens
-  windowClose:   './sounds/close.wav',    // an app window closes
-  windowMinimize:'./sounds/minimize.ogg', // window minimized
-  windowRestore: './sounds/maximize.ogg',  // window restored from taskbar / un-maximized
-  windowMaximize:'./sounds/restore.ogg', // window maximized
-  click:         './sounds/click.ogg',           // buttons, tiles, icons, taskbar buttons, menu items
-  contextMenu:   './sounds/context-menu.mp3',    // right-click menu opens
-  modalOpen:     './sounds/error.wav',      // dialog opens (Personalize, Add tile, ...)
-  modalClose:    './sounds/modal-close.mp3',     // dialog closes
-  notify:        './sounds/notify.ogg',          // notification toast appears
-  error:         './sounds/error.wav',           // error dialog (Window Avalanche notice)
+  swish:         'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/swish.ogg',           // Default (newest) theme only: Menu <-> All apps swipe/switch. Put your sound path here ('' = off)
+  windowOpen:    'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/open.ogg',     // an app window opens
+  windowClose:   'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/close.wav',    // an app window closes
+  windowMinimize:'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/minimize.wav', // window minimized
+  windowRestore: 'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/restore.ogg',  // window restored from taskbar / un-maximized
+  windowMaximize:'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/maximize.ogg', // window maximized
+  click:         'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/click.ogg',           // buttons, tiles, icons, taskbar buttons, menu items
+  contextMenu:   '',    // right-click menu opens
+  modalOpen:     'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/error.mp3',      // dialog opens (Personalize, Add tile, ...)
+  modalClose:    '',     // dialog closes
+  notify:        '',          // notification toast appears
+  error:         'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/error.mp3',           // error dialog (Window Avalanche notice)
   avalanche:     '',       // Window Avalanche starts
-  bounce:        './sounds/bounce.ogg',          // a window hits the floor during Window Avalanche
-  menuMove:      './sounds/moveboot.ogg',       // boot manager: move selection
-  menuSelect:    './sounds/selectboot.ogg',     // boot manager: choose an entry
-  charge:        './sounds/charge.wav',          // charger plugged in
-  discharge:     './sounds/discharge.wav',       // charger unplugged
-  lowBattery:    './sounds/low.ogg',             // battery is low (20% / 10% / 5%)
+  bounce:        'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/bounce.ogg',          // a window hits the floor during Window Avalanche
+  menuMove:      'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/moveboot.ogg',       // boot manager: move selection
+  menuSelect:    'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/selectboot.ogg',     // boot manager: choose an entry
+  charge:        'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/charge.wav',          // charger plugged in
+  discharge:     'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/discharge.wav',       // charger unplugged
+  lowBattery:    'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/low.ogg',             // battery is low (20% / 10% / 5%)
 };
 const SOUND_VOL={ /* e.g. click:.4, unlock:.8 */ };
 
@@ -3476,17 +3684,64 @@ const SFX={
   stop(name){const s=SFX._live[name];if(!s)return;s.forEach(a=>{try{a.pause();}catch(e){}});s.clear();},
   stopAll(){Object.keys(SFX._live).forEach(SFX.stop);},
 };
-/* ── Notification sound: pick one of the built-in files in ./sounds/notify/ ('' = the default, Palladium_def) ── */
-const NOTIFY_DIR='./sounds/notify/',NOTIFY_DEFAULT='Palladium_def';
+/* ── Notification sound: pick one of the built-in files in https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/notify/ ('' = the default, Palladium_def) ── */
+const NOTIFY_DIR='https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/notify/',NOTIFY_DEFAULT='Palladium_def';
 const NOTIFY_SOUNDS=['Accent','Acrux','Aidos','Altair','ANDROMEDA','Argon','Beacon','BeatPlucker','Beryllium','BirdNoloop','Bokeh','Bollywood','Capella','Castor','Ceres','Climb','cm9CyanMail','cm9CyanMessage','cm9CyanPing','cm11CyanDoink','cm11CyanMail','cm11CyanMessage','Cobalt','Coda','Critical','Deneb','Doink','Doodle','Down','Echo','Emerald','Fleuron','Fomalhaut','Gravity','IM_Me','InsertCoin','Iridium','Kratos','Naughty','NoiseyOne','Nomos','Nudge','OrganDub','Palladium_def','Palladium_ext','Phoenix','PixieDust','Pizzicato','Plastic_Pipe','Pollux','Pong','Proxima','Radon','Rang','Reflection','Rhea','Ring_old-def','Rubidium','Shimmer','ShortCircuit','Stone','Swift','Tap','Terminated','TerribleTwos','ThrillerThree','Twelve','Up','Verso','Voila','Volt','Xenon'];
+const DEFAULT_SOUND_FILES={...SOUND_FILES};
+const ACTION_SOUND_LABELS=[
+  ['unlock','Unlock'],
+  ['padlock','Padlock screen'],
+  ['lock','Lock'],
+  ['shutdown','Shut down'],
+  ['startOpen','Start / Menu open'],
+  ['startClose','Start / Menu close'],
+  ['appsOpen','All apps open'],
+  ['swish','Menu swipe (swish)'],
+  ['windowOpen','Window open'],
+  ['windowClose','Window close'],
+  ['windowMinimize','Window minimize'],
+  ['windowMaximize','Window maximize'],
+  ['windowRestore','Window restore'],
+  ['click','UI click'],
+  ['contextMenu','Context menu'],
+  ['modalOpen','Dialog open'],
+  ['modalClose','Dialog close'],
+  ['notify','Notification'],
+  ['error','Error dialog'],
+  ['avalanche','Window Avalanche start'],
+  ['bounce','Window bounce'],
+  ['menuMove','Boot menu move'],
+  ['menuSelect','Boot menu select'],
+  ['charge','Charger connected'],
+  ['discharge','Charger disconnected'],
+  ['lowBattery','Low battery'],
+];
 function notifySoundUrl(n){return NOTIFY_DIR+encodeURIComponent(n&&NOTIFY_SOUNDS.includes(n)?n:NOTIFY_DEFAULT)+'.ogg';}
+function resolveActionSoundUrl(k,val){
+  const def=(k==='notify')?notifySoundUrl(''):(DEFAULT_SOUND_FILES[k]||'');
+  if(!val)return def;
+  if(val==='none')return '';
+  if(val.startsWith('action:'))return DEFAULT_SOUND_FILES[val.slice(7)]||'';
+  if(val.startsWith('notify:'))return notifySoundUrl(val.slice(7));
+  return def;
+}
 function applyNotifySound(){
-  const u=notifySoundUrl(S.notifySound);
-  if(SOUND_FILES.notify===u)return;
-  SOUND_FILES.notify=u;delete SFX._base.notify;delete SFX._bad.notify;SFX._get('notify');
+  const map=(S.actionSounds&&typeof S.actionSounds==='object')?S.actionSounds:{};
+  Object.keys(DEFAULT_SOUND_FILES).forEach(k=>{
+    let v=map[k];
+    if(!v&&k==='notify'&&S.notifySound)v='notify:'+S.notifySound;
+    const u=resolveActionSoundUrl(k,v);
+    if(SOUND_FILES[k]!==u){SOUND_FILES[k]=u;delete SFX._base[k];delete SFX._bad[k];}
+  });
 }
 function notifyPreview(n){
   try{const a=new Audio(PRELOAD.url(notifySoundUrl(n)));a.volume=Math.max(0,Math.min(1,SFX.vol*(SOUND_VOL.notify!==undefined?SOUND_VOL.notify:1)));const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
+function actionSoundPreview(val,sel){
+  const k=typeof sel==='string'?sel:(sel&&sel.dataset&&sel.dataset.actionSound)||'notify';
+  const u=resolveActionSoundUrl(k,val);
+  if(!u)return;
+  try{const a=new Audio(PRELOAD.url(u));a.volume=Math.max(0,Math.min(1,SFX.vol*(SOUND_VOL[k]!==undefined?SOUND_VOL[k]:1)));const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
 }
 SFX.load();
 window.SFX=SFX;
@@ -3855,11 +4110,12 @@ function cursorPopulate(){
   cursorRender();
 }
 
+function normalizeSettingsApp(){const a=S.apps&&S.apps.find(x=>x.id==='app-set');if(a&&!a.url)a.url='__settings__';}
 function loadS(){
   try{
     const d=localStorage.getItem('win81');
     if(d){const p=JSON.parse(d);
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab','mix','notifySound','dnIconScale','dnSnap'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','clockSeconds','viewport','vpFit','menuW','menuH','colorMode','lite','cursor','cursorHue','cursorSize','gnomeDock','lockHash','maxApps','ipWidgets','ipFab','mix','notifySound','actionSounds','dnIconScale','dnSnap'].forEach(k=>{if(p[k]!==undefined)S[k]=p[k];});
       if(p.tiles&&p.tiles.length)S.tiles=p.tiles;
       if(p.dicons&&p.dicons.length)S.dicons=p.dicons;
       if(p.groups&&p.groups.length)S.groups=p.groups;
@@ -3867,6 +4123,7 @@ function loadS(){
       if(Array.isArray(p.gridOrder))S.gridOrder=p.gridOrder;
     }
   }catch(e){}
+  normalizeSettingsApp();
 }
 function saveS(){
   if(BOOT.guest)return;
@@ -4488,7 +4745,7 @@ async function readSettingsFile(f){
   }
   return {settings:JSON.parse(dec.decode(u8)),appdata:null};
 }
-function applyImportedSettings(obj){Object.assign(S,obj);saveS();applyTheme();renderAll();}
+function applyImportedSettings(obj){Object.assign(S,obj);normalizeSettingsApp();saveS();applyTheme();renderAll();if(S.openWins.some(w=>w.url==='__settings__'))populateSettingsModal();}
 let _pendingImport=null;
 async function doImport(inp){
   const f=inp.files[0];inp.value='';if(!f)return;
@@ -4886,6 +5143,8 @@ function uid(){return 'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,6)
 function tickClock(){
   const n=new Date();
   const m=n.getMinutes().toString().padStart(2,'0');
+  const sec=n.getSeconds().toString().padStart(2,'0');
+  const ss=(S.clockSeconds!==false)?(':'+sec):'';
   let h;
   if(S.clock24){h=n.getHours().toString().padStart(2,'0');}
   else{const hr=n.getHours();h=(hr%12||12)+'';}
@@ -4894,9 +5153,9 @@ function tickClock(){
   const mons=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const tbc=document.getElementById('tb-clock');
   {
-    const sec=n.getSeconds().toString().padStart(2,'0'),dd=n.getDate();
+    const dd=n.getDate();
     const ord=(dd%100>10&&dd%100<14)?'th':(['th','st','nd','rd'][dd%10]||'th');
-    const tstr=`${h}:${m}:${sec}${apm}`;
+    const tstr=`${h}:${m}${ss}${apm}`;
     const dc=document.getElementById('dnn-clock');if(dc)dc.textContent=S.theme==='defaultnewest'?tstr:'';
     if(S.theme==='defaultnewest'){
       tbc.innerHTML=`<div>${tstr}</div><div>${mons[n.getMonth()].slice(0,3)} ${dd}<sup>${ord}</sup> ${n.getFullYear()}</div>`;
@@ -4904,21 +5163,24 @@ function tickClock(){
   }
   if(S.theme==='defaultnewest'){/* handled above */}
   else if(isDN()){
-    tbc.textContent=n.toLocaleString(undefined,S.clock24?{hourCycle:'h23'}:{hour12:true});
+    const dnOpts=S.clock24
+      ?(S.clockSeconds!==false?{hourCycle:'h23'}:{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+      :(S.clockSeconds!==false?{hour12:true}:{year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+    tbc.textContent=n.toLocaleString(undefined,dnOpts);
   }else if(S.theme==='win10'){
-    tbc.innerHTML=`<div>${h}:${m}${apm}</div><div>${n.toLocaleDateString('en-US')}</div>`;
+    tbc.innerHTML=`<div>${h}:${m}${ss}${apm}</div><div>${n.toLocaleDateString('en-US')}</div>`;
   }else if(S.theme==='win7'){
-    tbc.innerHTML=`<div>${h}:${m}${apm}</div><div>${n.getMonth()+1}/${n.getDate()}/${n.getFullYear()}</div>`;
+    tbc.innerHTML=`<div>${h}:${m}${ss}${apm}</div><div>${n.getMonth()+1}/${n.getDate()}/${n.getFullYear()}</div>`;
   }else if(S.theme==='gnome'){
-    tbc.innerHTML=`<span>${days[n.getDay()].slice(0,3)} ${h}:${m}${apm}</span>`;
+    tbc.innerHTML=`<span>${days[n.getDay()].slice(0,3)} ${h}:${m}${ss}${apm}</span>`;
   }else{
-    tbc.innerHTML=`${h}:${m}${apm}<br><span style="font-size:10px;opacity:.65">${days[n.getDay()]}, ${mons[n.getMonth()]} ${n.getDate()}</span>`;
+    tbc.innerHTML=`${h}:${m}${ss}${apm}<br><span style="font-size:10px;opacity:.65">${days[n.getDay()]}, ${mons[n.getMonth()]} ${n.getDate()}</span>`;
   }
-  document.getElementById('lock-time').textContent=`${h}:${m}${apm}`;
+  document.getElementById('lock-time').textContent=`${h}:${m}${ss}${apm}`;
   document.getElementById('lock-date').textContent=`${days[n.getDay()]}, ${mons[n.getMonth()]} ${n.getDate()}`;
-  const andc=document.getElementById('and-clock');if(andc)andc.textContent=`${h}:${m}`;
+  const andc=document.getElementById('and-clock');if(andc)andc.textContent=`${h}:${m}${ss}`;
   const mbc=document.getElementById('mb-clock');
-  if(mbc){mbc.textContent=`${days[n.getDay()].slice(0,3)} ${mons[n.getMonth()].slice(0,3)} ${n.getDate()}  ${h}:${m}${apm}`;}
+  if(mbc){mbc.textContent=`${days[n.getDay()].slice(0,3)} ${mons[n.getMonth()].slice(0,3)} ${n.getDate()}  ${h}:${m}${ss}${apm}`;}
 }
 
 /* ══════════════════════════════════
@@ -6118,7 +6380,7 @@ function launchApp(app,fromStart=true){
   if(app.url==='__desktop__'){goDesktop();return;}
   if(app.url==='__taskmgr__'){openTaskManager();return;}
   if(app.url==='__physics__'){goDesktop();triggerWindowCrash();return;}
-  if(!app.url&&app.id==='app-set'){openModal('m-settings');return;}
+  if(app.url==='__settings__'||(!app.url&&app.id==='app-set')){openSettingsApp(fromStart);return;}
   if(!app.url){notify(`${app.name} has no URL.`);return;}
   goDesktop();
   const id='w'+(S.nextWin++);
@@ -6149,6 +6411,7 @@ function buildWindow(w,fullscreen){
   const appData=S.apps.find(a=>a.id===w.appId)||S.apps.find(a=>a.name===w.name&&a.icon===w.icon)||(w.url==='__msg__'?S.apps.find(a=>a.icon===w.icon):null)||null;
   const isTerm=w.url==='__terminal__';
   const isTM=w.url==='__taskmgr__';
+  const isSet=w.url==='__settings__';
   const isMsg=w.url==='__msg__';
   const res=Math.max(10,Math.min(200,(appData&&appData.resolution!=null)?appData.resolution:100));
   const zoom=res/100;
@@ -6159,12 +6422,12 @@ function buildWindow(w,fullscreen){
     <div class="win-tb" id="wtb-${w.id}">
       <div class="win-ico-wrap" id="wico-${w.id}"></div>
       <span class="win-title">${w.name}</span>
-      ${(!isTerm&&!isMsg&&res!==100)?`<span style="font-size:10px;color:rgba(255,255,255,.45);margin-right:4px;letter-spacing:.3px">${res}%</span>`:''}
+      ${(!isTerm&&!isTM&&!isSet&&!isMsg&&res!==100)?`<span style="font-size:10px;color:rgba(255,255,255,.45);margin-right:4px;letter-spacing:.3px">${res}%</span>`:''}
       <button class="win-ctrl" onclick="minWin('${w.id}')" title="Minimize">─</button>
       <button class="win-ctrl" onclick="maxWin('${w.id}')" title="Maximize">□</button>
       <button class="win-ctrl wc-close" onclick="closeWin('${w.id}')" title="Close">✕</button>
     </div>
-    ${isTerm?`
+    ${isSet?`<div class="tm-body set-body" id="wfw-${w.id}"></div>`:isTerm?`
     <div class="term-body" id="wfw-${w.id}">
       <div class="term-out" id="term-out-${w.id}"></div>
       <div class="term-inputrow">
@@ -6194,6 +6457,7 @@ function buildWindow(w,fullscreen){
   if(_gf)APPDATA.track(w,appData,_gf);
   if(isTerm)initTerminal(w.id);
   if(isTM)initTaskManager(w.id);
+  if(isSet)initSettingsApp(w.id);
   if(isMsg)initMessageWindow(w,el);
   bringFront(el);   // a newly opened window always appears in front of the others
 }
@@ -6715,7 +6979,7 @@ function closeWin(id){
   delete TERM_JS[id];
   SFX.play('windowClose');el.classList.remove('win-settled');wobbleKill(el);el.classList.add('win-closing');updateDockHide();
   crashBodies=crashBodies.filter(b=>b.el!==el);
-  setTimeout(()=>{el.remove();S.openWins=S.openWins.filter(w=>w.id!==id);renderTaskbar();if(BOOT.oneApp&&!S.openWins.length)shutDown();},160);
+  setTimeout(()=>{const sp=document.getElementById('settings-park'),ms=el.querySelector('#m-settings');if(sp&&ms){ms.style.display='none';sp.appendChild(ms);}el.remove();S.openWins=S.openWins.filter(w=>w.id!==id);renderTaskbar();if(BOOT.oneApp&&!S.openWins.length)shutDown();},160);
 }
 function toggleWin(id){
   const w=S.openWins.find(x=>x.id===id);if(!w)return;
@@ -7008,8 +7272,8 @@ function performReset(){
     S.wobbly=false;
     S.wobbleAmt=40;
     S.wobbleMode='compiz';
-    S.theme='defaultnewest';S.mix={};S.notifySound='';
-    S.clock24=false;
+    S.theme='defaultnewest';S.mix={};S.notifySound='';S.actionSounds={};
+    S.clock24=false;S.clockSeconds=true;
     S.viewport='auto';
     S.menuW=0;S.menuH=0;S.colorMode='dark';S.cursor='default';S.cursorHue=0;S.cursorSize=32;S.dnIconScale=1;S.dnSnap=true;
     S.tiles=JSON.parse(JSON.stringify(DEFAULT_TILES));
@@ -7047,6 +7311,7 @@ function performReset(){
   tickClock();
   renderAll();
   renderWin7StartMenu();
+  if(S.openWins.some(w=>w.url==='__settings__'))populateSettingsModal();
   closeModal();
 }
 
@@ -7104,6 +7369,55 @@ function renderWallpaperPresets(){
     g.appendChild(d);
   });
 }
+function renderActionSoundsUI(){
+  const wrap=document.getElementById('s-action-sounds');if(!wrap)return;
+  wrap.innerHTML='';
+  const map=(S.actionSounds&&typeof S.actionSounds==='object')?S.actionSounds:{};
+  const labelMap=Object.fromEntries(ACTION_SOUND_LABELS);
+  ACTION_SOUND_LABELS.forEach(([k,label])=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+    const lbl=document.createElement('span');lbl.className='f-label';lbl.style.cssText='margin:0;min-width:145px;flex:0 0 145px';lbl.textContent=label;
+    const sel=document.createElement('select');sel.className='f-sel no-sfx';sel.style.flex='1';sel.dataset.actionSound=k;sel.dataset.pickTitle=label+' sound';sel.dataset.pickPreview='actionSoundPreview';
+    const oDef=document.createElement('option');oDef.value='';oDef.textContent=DEFAULT_SOUND_FILES[k]?'Default':'Default (silent)';sel.appendChild(oDef);
+    if(DEFAULT_SOUND_FILES[k]){const oNone=document.createElement('option');oNone.value='none';oNone.textContent='None (silent)';sel.appendChild(oNone);}
+    const gAct=document.createElement('optgroup');gAct.label='Other actions';
+    ACTION_SOUND_LABELS.forEach(([ak,al])=>{
+      if(!DEFAULT_SOUND_FILES[ak])return;
+      const o=document.createElement('option');o.value='action:'+ak;o.textContent='Action: '+al;gAct.appendChild(o);
+    });
+    sel.appendChild(gAct);
+    const gNot=document.createElement('optgroup');gNot.label='Notification sounds';
+    NOTIFY_SOUNDS.forEach(n=>{
+      const o=document.createElement('option');o.value='notify:'+n;o.textContent='Notify: '+(n===NOTIFY_DEFAULT?'Palladium def':n.replace(/_/g,' '));gNot.appendChild(o);
+    });
+    sel.appendChild(gNot);
+    let cur=map[k]||'';
+    if(!cur&&k==='notify'&&S.notifySound)cur='notify:'+S.notifySound;
+    sel.value=cur;
+    if(k==='notify'){
+      sel.addEventListener('change',()=>{
+        const ns=document.getElementById('s-notify-sound');
+        if(ns&&sel.value.startsWith('notify:')){ns.value=sel.value.slice(7);if(typeof pkSync==='function')pkSync(ns);}
+      });
+    }
+    const play=document.createElement('button');play.type='button';play.className='btn-s no-sfx';play.textContent='Play';
+    play.onclick=()=>actionSoundPreview(sel.value,k);
+    row.append(lbl,sel,play);wrap.appendChild(row);
+  });
+  const ns=document.getElementById('s-notify-sound');
+  if(ns&&!ns.dataset.syncAct){
+    ns.dataset.syncAct='1';
+    ns.addEventListener('change',()=>{
+      const as=wrap.querySelector('select[data-action-sound="notify"]');
+      if(as){as.value='notify:'+ns.value;if(typeof pkSync==='function')pkSync(as);}
+    });
+  }
+}
+function resetActionSoundsUI(){
+  document.querySelectorAll('#s-action-sounds select[data-action-sound]').forEach(sel=>{sel.value='';if(typeof pkSync==='function')pkSync(sel);});
+  const ns=document.getElementById('s-notify-sound');if(ns){ns.value=NOTIFY_DEFAULT;if(typeof pkSync==='function')pkSync(ns);}
+}
 function populateSettingsModal(){
   const ts=document.getElementById('s-theme');ts.innerHTML='';
   Object.keys(THEMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=THEMES[k].name;o.selected=k===S.theme;ts.appendChild(o);});
@@ -7117,7 +7431,10 @@ function populateSettingsModal(){
   });
   {const ns=document.getElementById('s-notify-sound');ns.innerHTML='';
    NOTIFY_SOUNDS.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n===NOTIFY_DEFAULT?'Palladium def (default)':n.replace(/_/g,' ');ns.appendChild(o);});
-   ns.value=NOTIFY_SOUNDS.includes(S.notifySound)?S.notifySound:NOTIFY_DEFAULT;}
+   const curNotif=S.actionSounds&&S.actionSounds.notify;
+   if(curNotif&&curNotif.startsWith('notify:'))ns.value=curNotif.slice(7);
+   else ns.value=NOTIFY_SOUNDS.includes(S.notifySound)?S.notifySound:NOTIFY_DEFAULT;}
+  renderActionSoundsUI();
   document.getElementById('s-gnome-dock').checked=!!S.gnomeDock;
   document.getElementById('s-maxapps').checked=!!S.maxApps;
   document.getElementById('s-ipw').checked=S.ipWidgets!==false;
@@ -7129,6 +7446,7 @@ function populateSettingsModal(){
   document.getElementById('s-startimg').value=S.startBgImage||'';
   document.getElementById('s-deskimg').value=S.desktopBgImage||'';
   document.getElementById('s-clock').value=S.clock24?'24':'12';
+  document.getElementById('s-clock-sec').checked=S.clockSeconds!==false;
   {const vs=document.getElementById('s-viewport'),vc=document.getElementById('s-viewport-custom');
    const known=[...vs.options].some(o=>o.value===(S.viewport||'auto'));
    vs.value=known?(S.viewport||'auto'):'custom';
@@ -7196,8 +7514,11 @@ function saveSettings(){
    S.mix={};
    if(mw&&mw.value&&mw.value!==S.theme)S.mix.win=mw.value;
    if(mu&&mu.value&&mu.value!==S.theme)S.mix.ui=mu.value;}
-  S.notifySound=document.getElementById('s-notify-sound').value;
-  if(S.notifySound===NOTIFY_DEFAULT)S.notifySound='';
+  S.actionSounds={};
+  document.querySelectorAll('#s-action-sounds select[data-action-sound]').forEach(sel=>{if(sel.value)S.actionSounds[sel.dataset.actionSound]=sel.value;});
+  const nsVal=document.getElementById('s-notify-sound').value;
+  S.notifySound=nsVal===NOTIFY_DEFAULT?'':nsVal;
+  if(!S.actionSounds.notify&&S.notifySound)S.actionSounds.notify='notify:'+S.notifySound;
   S.gnomeDock=document.getElementById('s-gnome-dock').checked;
   S.maxApps=document.getElementById('s-maxapps').checked;
   S.ipWidgets=document.getElementById('s-ipw').checked;
@@ -7207,6 +7528,7 @@ function saveSettings(){
   S.startBgImage=document.getElementById('s-startimg').value.trim();
   S.desktopBgImage=document.getElementById('s-deskimg').value.trim();
   S.clock24=document.getElementById('s-clock').value==='24';
+  S.clockSeconds=document.getElementById('s-clock-sec').checked;
   {let v=document.getElementById('s-viewport').value;
    if(v==='custom'){v=document.getElementById('s-viewport-custom').value.trim().toLowerCase().replace(/[×x*,\s]+/,'x');}
    S.viewport=parseViewport(v)?v:'auto';
@@ -7226,7 +7548,7 @@ function saveSettings(){
   S.colorMode=document.getElementById('s-color-mode').value||'dark';
   S.dialogMode=document.getElementById('s-dialog-mode').value==='rewrite'?'rewrite':'native';
   S.cursor=CURP.id;S.cursorHue=CURP.hue;S.cursorSize=CURP.size;
-  saveS();applyViewport();applyTheme();tickClock();renderTiles();renderDesktopIcons();renderTaskbar();renderWin7StartMenu();closeModal();notify('Personalization applied!');
+  saveS();applyViewport();applyTheme();tickClock();renderTiles();renderDesktopIcons();renderTaskbar();renderWin7StartMenu();notify('Personalization applied!');
 }
 
 /* ══════════════════════════════════
@@ -7238,6 +7560,7 @@ document.getElementById('a-resolution').addEventListener('input',e=>{
   document.getElementById('a-res-preview').textContent=v+'%';
 });
 function openModal(id){
+  if(id==='m-settings'){openSettingsApp(false);return;}
   SFX.play(/error/.test(id)?'error':'modalOpen');
   document.getElementById('overlay').classList.add('on');
   document.querySelectorAll('.modal').forEach(m=>m.style.display='none');
@@ -7697,7 +8020,7 @@ function saveBootDefault(m){
     return true;
   }catch(e){return false;}
 }
-function grubApps(){return S.apps.filter(a=>a.url&&a.url!=='__desktop__'&&a.url!=='__physics__');}   // every app that opens in a window (Terminal and Task Manager included)
+function grubApps(){return S.apps.filter(a=>(a.url||a.id==='app-set')&&a.url!=='__desktop__'&&a.url!=='__physics__');}   // every app that opens in a window (Terminal and Task Manager included)
 function grubItems(){
   if(GS.view==='main')return GRUB_MAIN.slice();
   if(GS.view==='apps')return grubApps().map(a=>a.name).concat(['<< Back']);
@@ -7867,7 +8190,7 @@ function setupWillRun(){
 async function bootPreload(){
   // Preload everything and link it: wallpapers, app icons, profile pic, desktop/start bg, system sounds,
   // the intro video and (only if the setup wizard is about to run) the setup video.
-  // Local files (./wp/, ./sounds/, ./intro.mp4 …) are preloaded too, not just http(s) ones.
+  // Local files (./wp/, https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/, ./intro.mp4 …) are preloaded too, not just http(s) ones.
   const cur=[],rest=[];
   const addTo=(list,u)=>{if(!PRELOAD.skip(u)&&!cur.includes(u)&&!rest.includes(u))list.push(u);};
   addTo(cur,S.desktopBgImage);addTo(cur,S.startBgImage);addTo(cur,S.profilePic);
@@ -8228,7 +8551,7 @@ function setupImportFile(f){
     try{
       const d=imp.settings;
       if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad');
-      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','viewport','vpFit','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock','maxApps','ipWidgets','ipFab','dnIconScale','dnSnap'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
+      ['accent','startBgColor','startBgImage','desktopBgImage','pattern','username','profilePic','showCredit','wobbly','wobbleAmt','wobbleMode','theme','clock24','clockSeconds','viewport','vpFit','menuW','menuH','colorMode','titlebarHeight','panelSize','lite','cursor','cursorHue','cursorSize','gnomeDock','maxApps','ipWidgets','ipFab','dnIconScale','dnSnap'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k];});
       ['tiles','dicons','groups','tbPins'].forEach(k=>{if(Array.isArray(d[k])&&d[k].length)S[k]=d[k];});
       if(Array.isArray(d.apps)&&d.apps.length)S.apps=d.apps;
       setupPaintBg();
@@ -8813,6 +9136,115 @@ function powerBootManager(){
    TASK MANAGER  (app url: "__taskmgr__")
    Apps: see running apps, End Task, Start App.   Services: Stop (with a warning) / Start Service.
 ══════════════════════════════════ */
+function openSettingsApp(fromStart=false){
+  if(bootPhase!=='done')return;
+  const ex=S.openWins.find(w=>w.url==='__settings__'&&!document.getElementById(w.id)?.classList.contains('win-closing'));
+  if(ex){
+    goDesktop();
+    const el=document.getElementById(ex.id);
+    if(ex.minimized)toggleWin(ex.id);
+    else if(el)bringFront(el);
+    return;
+  }
+  goDesktop();
+  const app=getApp('app-set')||{id:'app-set',name:'Settings',icon:'gear',url:'__settings__'};
+  const id='w'+(S.nextWin++);
+  const w={id,name:app.name||'Settings',url:'__settings__',icon:app.icon||'gear',appId:app.id,minimized:false};
+  S.openWins.push(w);buildWindow(w,!!fromStart);renderTaskbar();SFX.play('windowOpen');
+}
+function closeSettingsApp(){
+  const ex=S.openWins.find(w=>w.url==='__settings__');
+  if(ex)closeWin(ex.id);
+}
+let _setCat='wallpaper';
+function setSelectCat(cat,drill=true){
+  _setCat=cat;
+  const panel=document.getElementById('m-settings');if(!panel)return;
+  const titles={wallpaper:'Wallpaper & style',theme:'Theme & layout',display:'Display & cursor',account:'Account & security',sound:'Sound',datetime:'Date & time',apps:'Apps & effects',system:'System & backup'};
+  panel.querySelectorAll('.set-cat').forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
+  panel.querySelectorAll('.set-page').forEach(pg=>pg.classList.toggle('on',pg.dataset.page===cat));
+  const sres=document.getElementById('set-sres');if(sres)sres.classList.remove('on');
+  const t=document.getElementById('set-page-title');if(t)t.textContent=titles[cat]||'Settings';
+  const det=document.getElementById('set-detail');if(det)det.scrollTop=0;
+  if(drill)panel.classList.add('set-drilled');
+}
+function setRenderSearch(q){
+  const panel=document.getElementById('m-settings'),sres=document.getElementById('set-sres'),clr=document.getElementById('set-search-clr');
+  if(!panel||!sres)return;
+  const qq=q.trim().toLowerCase();
+  if(clr)clr.classList.toggle('on',!!qq);
+  if(!qq){setSelectCat(_setCat,false);return;}
+  panel.classList.add('set-drilled');
+  const t=document.getElementById('set-page-title');if(t)t.textContent='Search results';
+  panel.querySelectorAll('.set-page').forEach(pg=>pg.classList.remove('on'));
+  sres.innerHTML='';sres.classList.add('on');
+  const seen=new Set();
+  panel.querySelectorAll('.set-page').forEach(pg=>{
+    const cat=pg.dataset.page;
+    const catBtn=panel.querySelector('.set-cat[data-cat="'+cat+'"]');
+    const catName=catBtn?catBtn.querySelector('b').textContent:cat;
+    const icoHtml=catBtn?catBtn.querySelector('.set-cat-ico').outerHTML:'';
+    pg.querySelectorAll('.f-label, .set-card-t').forEach(el=>{
+      const txt=el.textContent.trim();
+      if(!txt||!txt.toLowerCase().includes(qq))return;
+      const key=cat+'|'+txt;if(seen.has(key))return;seen.add(key);
+      const item=document.createElement('button');item.type='button';item.className='set-sr-item';
+      item.innerHTML=icoHtml+'<div><b></b><span></span></div>';
+      item.querySelector('b').textContent=txt;
+      item.querySelector('span').textContent=catName;
+      item.onclick=()=>{
+        const si=document.getElementById('set-search');if(si)si.value='';
+        if(clr)clr.classList.remove('on');
+        setSelectCat(cat,true);
+        requestAnimationFrame(()=>{
+          el.scrollIntoView({block:'center',behavior:'smooth'});
+          el.classList.add('set-hl');
+          setTimeout(()=>el.classList.remove('set-hl'),1400);
+        });
+      };
+      sres.appendChild(item);
+    });
+  });
+  if(!sres.children.length){
+    const empty=document.createElement('div');empty.className='tm-empty';empty.textContent='No settings match "'+q.trim()+'".';
+    sres.appendChild(empty);
+  }
+}
+function initSettingsApp(winId){
+  const host=document.getElementById('wfw-'+winId);
+  const panel=document.getElementById('m-settings');
+  if(!host||!panel)return;
+  host.appendChild(panel);
+  panel.style.display='flex';
+  if(!panel.dataset.wired){
+    panel.dataset.wired='1';
+    panel.querySelectorAll('.set-cat').forEach(b=>{
+      b.onclick=()=>{
+        const si=document.getElementById('set-search');if(si&&si.value){si.value='';}
+        setSelectCat(b.dataset.cat,true);
+      };
+    });
+    const back=document.getElementById('set-back');
+    if(back)back.onclick=()=>{
+      const si=document.getElementById('set-search');
+      if(si&&si.value){si.value='';setRenderSearch('');}
+      panel.classList.remove('set-drilled');
+    };
+    const si=document.getElementById('set-search'),clr=document.getElementById('set-search-clr');
+    if(si)si.addEventListener('input',()=>setRenderSearch(si.value));
+    if(clr)clr.onclick=()=>{if(si){si.value='';si.focus();}setRenderSearch('');};
+    if(window.ResizeObserver){
+      new ResizeObserver(()=>{
+        const w=panel.clientWidth;
+        if(w>0)panel.classList.toggle('set-narrow',w<660);
+      }).observe(panel);
+    }
+  }
+  const si=document.getElementById('set-search');if(si)si.value='';
+  setSelectCat(_setCat,false);
+  panel.classList.toggle('set-narrow',(panel.clientWidth||host.clientWidth||800)<660);
+  populateSettingsModal();
+}
 function openTaskManager(){
   if(bootPhase!=='done')return;
   const ex=S.openWins.find(w=>w.url==='__taskmgr__');
@@ -9219,11 +9651,11 @@ applyTheme=function(){
 /* ══════════════════════════════════
    CLOCK HOOK (Alarm Service)
    Rings the Clock app's alarms and timers from here, so they work even when the Clock window is closed.
-   Data is the Clock app's own localStorage entry (same origin). Sounds: ./sounds/alarm/<name>.ogg
+   Data is the Clock app's own localStorage entry (same origin). Sounds: https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/alarm/<name>.ogg
    The Clock app detects window.CLOCKHOOK and leaves ringing to this code while it is hosted in a window.
 ══════════════════════════════════ */
 const CLK={
-  KEY:'clock_app_v1',DIR:'./sounds/alarm/',APP:'app-clock',ring:null,aud:null,bIv:null,ctx:null,
+  KEY:'clock_app_v1',DIR:'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/alarm/',APP:'app-clock',ring:null,aud:null,bIv:null,ctx:null,
   load(){try{return JSON.parse(localStorage.getItem(CLK.KEY));}catch(e){return null;}},
   store(st){try{localStorage.setItem(CLK.KEY,JSON.stringify(st));}catch(e){}},
   beep(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{CLK.ctx=CLK.ctx||new AC();}catch(e){return;}
@@ -9612,7 +10044,7 @@ const AC={open:false,calOff:0,
     const h=S.clock24?n.getHours().toString().padStart(2,'0'):((n.getHours()%12||12)+'');
     const apm=S.clock24?'':(n.getHours()>=12?' PM':' AM');
     const t=document.getElementById('ac-time'),d=document.getElementById('ac-date');
-    if(t)t.textContent=`${h}:${m}${apm}`;
+    const ss=(S.clockSeconds!==false)?(':'+n.getSeconds().toString().padStart(2,'0')):'';if(t)t.textContent=`${h}:${m}${ss}${apm}`;
     if(d)d.textContent=n.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   },
   renderBattery(){
@@ -10048,7 +10480,7 @@ function ipClock(){
   else{h=String(n.getHours()%12||12);apm=n.getHours()>=12?' PM':' AM';}
   const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][n.getDay()]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getDate();
   const c=document.getElementById('ip-clock'),dt=document.getElementById('ip-date');
-  if(c)c.textContent=h+':'+m+apm;if(dt)dt.textContent=d;
+  const ss=(S.clockSeconds!==false)?(':'+String(n.getSeconds()).padStart(2,'0')):'';if(c)c.textContent=h+':'+m+ss+apm;if(dt)dt.textContent=d;
 }
 function ipSync(){
   const b=document.body,on=S.theme==='ipados';
@@ -10173,7 +10605,7 @@ function pkOpen(sel){
     const r=document.createElement('span');r.className='pk-radio';
     const l=document.createElement('span');l.textContent=o.textContent;
     it.appendChild(r);it.appendChild(l);
-    it.onclick=()=>{cur=o.value;items.forEach(x=>x.el.classList.toggle('sel',x.v===cur));if(prev&&typeof window[prev]==='function')try{window[prev](cur);}catch(e){}};
+    it.onclick=()=>{cur=o.value;items.forEach(x=>x.el.classList.toggle('sel',x.v===cur));if(prev&&typeof window[prev]==='function')try{window[prev](cur,sel);}catch(e){}};
     items.push({el:it,v:o.value});list.appendChild(it);
   });
   const foot=document.createElement('div');foot.className='pk-foot';

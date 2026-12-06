@@ -511,7 +511,7 @@ const DEFAULT_APPS = [
     url: './dm/sug.html?back=1',
     icon: 'gear',
     cat: 'Games',
-    iconUrl: 'https://avatars.fastly.steamstatic.com/6323b1e849243967b1c201993581ce6065e1b740_full.jpg',
+    iconUrl: './dm/index.png',
     resolution: 100
   },
   {

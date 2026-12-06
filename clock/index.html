@@ -65,7 +65,7 @@ main{flex:1;overflow:auto;padding:16px 16px 96px;position:relative}
 <script>
 /* ══ Clock app: alarms, world clock, timer, stopwatch (Material Design 2) ══
    The AOSP .ogg files live in sounds/alarm/ at the main.html level. */
-const SOUND_DIR='../sounds/alarm/';   // from main.html this folder is ./sounds/alarm/
+const SOUND_DIR='https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/alarm/';   // from main.html this folder is ./sounds/alarm/
 const FILES='Argon,Argon_48k,Awaken_48k,Barium,BeeBeep,BeepBeepBeep,BirdLoop,Bounce_48k,Buzzer,Carbon,Carbon_48k,Cesium,Copernicium,Curium,Drip_48k,Gallop_48k,Helium,Helium_48k,JPArgon,JPCarbon,JPHelium,Krypton,Krypton_48k,Neon,Neon_48k,Nudge_48k,Orbit_48k,Osmium,Osmium_48k,Oxygen,Oxygen_48k,Piezo,Platinum,Platinum_48k,Rise_48k,Rooster,RoosterV2,Scandium,Sway_48k,Timer_48k,Wag_48k'.split(',');
 const GROUPS=[['AOSP',[]],['Material',[]],['JP variants',[]]];
 FILES.forEach(f=>{let n=f,g=0;if(n.startsWith('JP')){n=n.slice(2);g=2}else if(n.endsWith('_48k')){n=n.slice(0,-4);g=1}GROUPS[g][1].push([f,n])});
