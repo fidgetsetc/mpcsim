@@ -527,7 +527,16 @@ const DEFAULT_APPS = [
   /* ── Games from gplay-tmp ── */
   {
     id: 'app-sb',
-    name: 'Soccer Bros',
+    name: 'Soccer Bros OG',
+    url: './sb/og/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './sb/index.png',
+    resolution: 100
+  },
+  {
+    id: 'app-sb',
+    name: 'Soccer Bros 2',
     url: './sb/index.html',
     icon: 'gamepad',
     cat: 'Games',
@@ -1083,17 +1092,16 @@ const DEFAULT_APPS = [
 ];
 const DEFAULT_TILES = [
   {id:'tl0',appId:'app-suggest', size:'small',   group:'Apps',        color:'#2d7d9a'},
-  {id:'tl1',appId:'app-desk', size:'small',   group:'Apps',        color:'#2d7d9a'},
-  {id:'tl2',appId:'app-set', size:'small',   group:'Apps',        color:'#2d7d9a'},
-  {id:'tl3',appId:'app-mc262', size:'small',   group:'Apps',        color:'#2d7d9a'},
+  {id:'tl2',appId:'app-bs', size:'small',   group:'Apps',        color:'#2d7d9a'},
+  {id:'tl3',appId:'app-tok', size:'small',   group:'Apps',        color:'#2d7d9a'},
   {id:'tl4',appId:'app-calc', size:'small',   group:'Apps',        color:'#2d7d9a'},
   {id:'tl5',appId:'app-yt', size:'small',   group:'Apps',        color:'#2d7d9a'},
-  {id:'tl6',appId:'app-ppt', size:'small',   group:'Apps',        color:'#2d7d9a'},
+  {id:'tl6',appId:'app-linux', size:'small',   group:'Apps',        color:'#2d7d9a'},
   {id:'tl7',appId:'app-ai', size:'small',   group:'Apps',        color:'#2d7d9a'},
   {id:'tl8',appId:'app-term', size:'small',   group:'Apps',        color:'#0c0c0c'},
-  {id:'tl9',appId:'app-crash', size:'small',   group:'Apps',        color:'#e74856'},
-  {id:'tl10',appId:'app-xwp', size:'small',   group:'Apps',        color:'#8e44ad'},
-  {id:'tl11',appId:'app-plug', size:'small',   group:'Apps',        color:'#744da9'},
+  {id:'tl9',appId:'app-wc', size:'small',   group:'Apps',        color:'#e74856'},
+  {id:'tl10',appId:'app-dm', size:'small',   group:'Apps',        color:'#8e44ad'},
+  {id:'tl11',appId:'app-gn', size:'small',   group:'Apps',        color:'#744da9'},
 
 ];
 const DEFAULT_DICONS = [
