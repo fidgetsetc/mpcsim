@@ -618,7 +618,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-gdr',
     name: 'Geometry Dash (Remake, shorter load)',
-    url: './big-tmp/playing/html/gd/inder.html',
+    url: './gd/inder.html',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/gd.png',
@@ -1069,6 +1069,15 @@ const DEFAULT_APPS = [
     icon: 'gear',
     cat: 'Games',
     iconUrl: './pt/images.jpg',
+    resolution: 100
+  },
+  {
+    id: 'app-',
+    name: 'BlockShot by MPCSim',
+    url: './bs/index.html',
+    icon: 'gear',
+    cat: 'Games',
+    iconUrl: './bs/index.png',
     resolution: 100
   },
 ];
