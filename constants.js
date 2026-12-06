@@ -683,7 +683,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-cc1',
     name: 'Cookie Clicker',
-    url: './dm/main.html#/class/cookie-clicker',
+    url: './dm/index.html#/class/cookie-clicker',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/cc1.webp',
@@ -692,7 +692,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-db',
     name: 'Drift Boss',
-    url: './dm/main.html#/class/drift-boss',
+    url: './dm/index.html#/class/drift-boss',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/db.webp',
@@ -719,7 +719,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-r3',
     name: 'Run 3',
-    url: './dm/main.html#/class/run-3',
+    url: './dm/index.html#/class/run-3',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/r3.png',
@@ -746,7 +746,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-smb',
     name: 'Mario Bros',
-    url: './dm/main.html#/class/super-mario-bros',
+    url: './dm/index.html#/class/super-mario-bros',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/smb.ico',
@@ -782,7 +782,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-uno',
     name: 'UNO! (DM Version)',
-    url: './dm/main.html#/class/uno',
+    url: './dm/index.html#/class/uno',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/uno.webp',
@@ -791,7 +791,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-jj',
     name: 'Jetpack Joyride',
-    url: './dm/main.html#/class/jetpack-joyride',
+    url: './dm/index.html#/class/jetpack-joyride',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/jj.webp',
@@ -827,7 +827,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-pvz',
     name: 'Plants vs Zombies',
-    url: './dm/main.html#/class/plants-vs-zombies',
+    url: './dm/index.html#/class/plants-vs-zombies',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gplay-tmp/img/pvz.webp',
@@ -921,7 +921,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-pvzhstm',
     name: 'Plants vs Zombies Hybrid Story Mod',
-    url: './dm/main.html#/class/plants-vs-zombie-hybrid-story-mod',
+    url: './dm/index.html#/class/plants-vs-zombie-hybrid-story-mod',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: '',
@@ -993,7 +993,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-l2f2',
     name: 'Learn 2 Fly 2',
-    url: './dm/main.html#/class/learn-2-fly-2',
+    url: './dm/index.html#/class/learn-2-fly-2',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: 'https://duckmath.com/lessons/learntofly2.webp',
@@ -1065,7 +1065,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-x3m',
     name: 'Moto X3M',
-    url: './dm/main.html#/class/moto-x3m',
+    url: './dm/index.html#/class/moto-x3m',
     icon: 'gear',
     cat: 'Games',
     iconUrl: 'https://duckmath.com/lessons/motox3m.webp',
