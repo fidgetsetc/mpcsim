@@ -840,7 +840,7 @@ const DEFAULT_APPS = [
   {
     id: 'app-fnf',
     name: 'F-N-F',
-    url: './big-tmp/playing/html/fnf/index.html',
+    url: './html/fnf/index.html',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './big-tmp/playing/img/fnf.webp',
@@ -1087,6 +1087,15 @@ const DEFAULT_APPS = [
     icon: 'gear',
     cat: 'Games',
     iconUrl: './bs/index.png',
+    resolution: 100
+  },
+  {
+    id: 'app-gus',
+    name: 'Gun Spin',
+    url: './dm/index.html#/class/gun-spin',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './gus/index.jpg',
     resolution: 100
   },
 ];

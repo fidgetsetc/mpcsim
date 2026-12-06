@@ -384,6 +384,42 @@
 			</center>
 	</div>
 
+	<script>
+		// The original page creates #loading but never hides it in this HTML.
+		// Let input pass through immediately, then remove the overlay once the
+		// OpenFL canvas has had time to initialize. Keep a failsafe for odd loads.
+		(function () {
+			var loading = document.getElementById('loading');
+			if (!loading) return;
+			loading.style.pointerEvents = 'none';
+
+			var hidden = false;
+			var canvasTimer = null;
+			var observer = null;
+			function hideLoading() {
+				if (hidden) return;
+				hidden = true;
+				loading.style.display = 'none';
+				loading.setAttribute('aria-hidden', 'true');
+				if (observer) observer.disconnect();
+				if (canvasTimer) clearTimeout(canvasTimer);
+			}
+
+			observer = new MutationObserver(function () {
+				var canvas = document.querySelector('#openfl-content canvas');
+				if (canvas && !canvasTimer) {
+					// Avoid hiding the splash during the first instant of canvas creation.
+					canvasTimer = setTimeout(hideLoading, 5000);
+				}
+			});
+			observer.observe(document.getElementById('openfl-content') || document.body,
+				{ childList: true, subtree: true });
+
+			// Failsafe: never leave the HTML loading artwork over the game forever.
+			setTimeout(hideLoading, 25000);
+		})();
+	</script>
+
 	<div id="game2" style="width: 100%; height: 100%; ">
 
 		<div id="openfl-content" 
