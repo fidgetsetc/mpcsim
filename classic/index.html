@@ -154,20 +154,245 @@ body.win-interacting .win-frame{pointer-events:none}
 .btn-s{background:#595959}
 .btn-s:hover{background:#6a6a6a}
 .btn-d{background:#c40000;margin-right:auto}
+
+.dn-cell .dn-name{flex:none;width:80px;text-align:center;font-size:15px;line-height:17px;min-height:34px;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere}
+.dn-cell .dn-name .dn-mq{display:inline;white-space:normal}
+.dn-cell .dn-name.dn-scrolling{display:block;height:34px;text-align:center;-webkit-line-clamp:unset;line-clamp:unset}
+.dn-cell .dn-name.dn-scrolling .dn-mq{display:block;white-space:normal}
+body.dn-open.dn-all:not(.dn-closing):not(.dn-all-closing) #dn-all .dn-cell .dn-name.dn-scrolling .dn-mq{animation:dn-marquee-y var(--dn-dur,4s) ease-in-out infinite alternate}
+@keyframes dn-marquee-y{0%,18%{transform:translateY(0)}82%,100%{transform:translateY(var(--dn-shift-y,0px))}}
+/* Scrolling (marquee) text for names too long for the Menu / All apps panels: always scrolls while the panel is shown */
+.dn-mq{display:inline-block;white-space:nowrap;will-change:transform}
+.dn-name.dn-scrolling{text-overflow:clip;text-align:left}
+.dn-name.dn-scrolling .dn-mq{animation:none}
+body.dn-open:not(.dn-closing) #dn-menu .dn-name.dn-scrolling .dn-mq,
+body.dn-open.dn-all:not(.dn-closing):not(.dn-all-closing) #dn-all .dn-name.dn-scrolling .dn-mq{animation:dn-marquee var(--dn-dur,4s) ease-in-out infinite alternate}
+@keyframes dn-marquee{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--dn-shift,0px))}}
+
+/* ═══════════════════════════════════════════════════════════════
+   DEFAULT (NEWEST) THEME
+   Flat square look: floating panel that docks full-width when a
+   window is maximized (like a KDE floating panel), big desktop
+   clock, square icons, "Menu" panel with Pinned / All apps pages
+   (button or swipe), square windows with hide / full / close.
+   Reuses the #dn-menu / #dn-all panels and their scripts.
+   ═══════════════════════════════════════════════════════════════ */
+body[data-theme="defaultnewest"]{
+  --font:Aptos,'Segoe UI Variable Text','Segoe UI',Arial,'Helvetica Neue',sans-serif;
+  --off-top:0px;--off-bot:48px;--fs-top:0px;--fs-bot:48px;
+  --dn-bar:#262626;--dn-panel:#262626;--dn-edge:#fff;--dn-win:#595959;--dn-tab:#222;--dn-cell:#595959;
+  --dn-menu-fg:#fff;--dn-tb-h:48px;--dn-left:41px;
+  --ui-bg:#404040;--ui-head:#000;--ui-hbd:#000;--ui-fg:#fff;--ui-sub:#c8c8c8;--ui-inp:#2b2b2b;--ui-bd:#8a8a8a;--ui-hov:#555;
+  --ui-sb:#595959;--ui-sbf:#fff;--ui-sbb:#6a6a6a;--ui-r:0px;--ui-ir:0px;--ui-br:0px;--ui-bt:1px;--ui-btc:#8a8a8a;--ui-border:2px solid #fff;--ui-sh:0 9px 32px rgba(0,0,0,.35);
+  --ctx-bg:#262626;--ctx-fg:#fff;--ctx-hov:#595959;--ctx-hfg:#fff;--ctx-r:0px;--ctx-pad:4px;--ctx-ip:7px 12px;--ctx-ir:0px;--ctx-fs:12px;--ctx-sep:#555;--ctx-bd:2px solid #fff;--ctx-bt:2px;--ctx-btc:#fff;--ctx-sh:0 5px 18px rgba(0,0,0,.4);
+  --nt-bg:#000;--nt-fg:#fff;--nt-r:0px;--nt-bl:3px;
+}
+body[data-theme="defaultnewest"] #start,
+body[data-theme="defaultnewest"] #apps-screen,
+body[data-theme="defaultnewest"] #apps-screen-win7{display:none!important}
+
+/* dialogs share the window look */
+body[data-theme="defaultnewest"] .modal-head{height:32px;padding:0 16px}
+body[data-theme="defaultnewest"] .modal-head h2{font-size:16px;font-weight:400}
+body[data-theme="defaultnewest"] .modal-body{background:var(--dn-win)}
+body[data-theme="defaultnewest"] .modal-foot{background:#000;border-top-color:#000}
+
+/* ── big desktop clock (top right) ── */
+#dnn-clock{display:none;position:absolute;z-index:1;top:12px;right:21px;color:#fff;font:900 40px/1.1 'Arial Black','Arial Rounded MT Bold',Arial,sans-serif;letter-spacing:.2px;white-space:nowrap;pointer-events:none;text-shadow:0 2px 4px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.45)}
+body[data-theme="defaultnewest"] #dnn-clock{display:block}
+
+/* ── desktop icons ── */
+body[data-theme="defaultnewest"] .desktop-icon{width:90px;height:128px;padding:0;gap:4px;justify-content:flex-start;border:0;border-radius:0}
+body[data-theme="defaultnewest"] .desktop-icon:hover{background:rgba(255,255,255,.14)}
+body[data-theme="defaultnewest"] .desktop-icon.selected{background:rgba(255,255,255,.26)}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap{width:90px;height:90px;box-sizing:border-box;border-radius:0!important;background:var(--dn-cell)!important;border:2px solid #fff;overflow:hidden;flex-shrink:0}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap img{width:100%!important;height:100%!important;object-fit:cover!important}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap i{font-size:39px!important}
+/* long desktop icon names scroll through their two lines (like the Menu / All apps names) instead of being cropped */
+body[data-theme="defaultnewest"] .desktop-icon .di-label .dn-dmq{display:block;white-space:normal;overflow-wrap:anywhere;will-change:transform}
+body[data-theme="defaultnewest"] .desktop-icon .di-label.dn-dscroll{height:34px;max-height:34px}
+body[data-theme="defaultnewest"] .desktop-icon .di-label.dn-dscroll .dn-dmq{animation:dn-marquee-y var(--dn-dur,4s) ease-in-out infinite alternate}
+body[data-theme="defaultnewest"] .desktop-icon.icon-dragging .di-label .dn-dmq{animation-play-state:paused}
+body[data-theme="defaultnewest"] .desktop-icon .di-label{width:90px;margin:0;padding:0 2px;color:#fff;font-size:14px;line-height:17px;max-height:35px;flex-shrink:0;overflow:hidden;text-align:center;background:none;border-radius:0;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+/* Default (newest): desktop icon size (right-click the desktop). --dn-isz = 0.75 / 1 / 1.25 / 1.5 */
+body[data-theme="defaultnewest"] .desktop-icon{width:max(90px,calc(90px*var(--dn-isz,1)));height:calc(38px + 90px*var(--dn-isz,1))}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap{width:calc(90px*var(--dn-isz,1));height:calc(90px*var(--dn-isz,1))}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap i{font-size:calc(39px*var(--dn-isz,1))!important}
+body[data-theme="defaultnewest"] .desktop-icon .di-label{width:max(90px,calc(90px*var(--dn-isz,1)))}
+body[data-theme="defaultnewest"] #desktop-credit{bottom:calc(var(--dn-tb-h) + 7px)}
+
+/* ── floating panel: docks to full width while a window is maximized ── */
+body[data-theme="defaultnewest"] #taskbar{align-self:flex-start;box-sizing:border-box;width:calc(100% - 49px);margin-left:25px;height:var(--dn-tb-h);padding:0 16px 0 15px;gap:0;align-items:flex-start;background:var(--dn-bar);border:0;border-radius:0;box-shadow:inset 0 0 0 2px #000;transition:width .22s ease,margin-left .22s ease,padding .22s ease}
+body.dnn-max[data-theme="defaultnewest"] #taskbar{width:100%;margin-left:0;padding:0 41px 0 40px;box-shadow:inset 0 1px 0 #000}
+body[data-theme="defaultnewest"] #start-orb{position:relative;box-sizing:border-box;width:152px;height:38px;flex-shrink:0;justify-content:flex-start;gap:8px;padding-left:12px;border:2px solid #fff;border-radius:0;background:var(--dn-cell);color:#fff;font-size:19px;line-height:1;white-space:nowrap}
+body[data-theme="defaultnewest"] #start-orb:hover{background:#6c6c6c}
+body[data-theme="defaultnewest"] #start-orb i{font-size:18px;color:#fff}
+body[data-theme="defaultnewest"] #start-orb::after{content:'Menu';font-size:19px}
+body[data-theme="defaultnewest"].dn-open #start-orb{background:#6c6c6c}
+/* running / pinned apps: centred in the panel */
+body[data-theme="defaultnewest"] #tb-apps{position:absolute;left:50%;top:6px;transform:translateX(-50%);flex:none;display:flex;gap:17px;padding:0;align-items:flex-start;overflow:hidden;max-width:calc(100% - 414px)}
+body[data-theme="defaultnewest"] .tb-btn{box-sizing:border-box;width:35px;height:35px;min-width:35px;max-width:35px;padding:0;margin:0;background:var(--dn-cell);border:2px solid #fff!important;border-radius:0;overflow:hidden;opacity:1;flex-shrink:0;transition:background .15s}
+body[data-theme="defaultnewest"] .tb-btn:hover{background:#6c6c6c}
+body[data-theme="defaultnewest"] .tb-btn.active{background:var(--dn-cell);box-shadow:inset 0 -4px 0 var(--accent,#0078d4)}
+body[data-theme="defaultnewest"] .tb-btn img.tbi{width:100%!important;height:100%!important;padding:3px;object-fit:contain}
+body[data-theme="defaultnewest"] .tb-btn i.tbi{font-size:16px!important;color:#fff!important}
+
+/* top edge of the taskbar buttons blends into the panel's black border */
+body[data-theme="defaultnewest"] #start-orb,
+body[data-theme="defaultnewest"] #tray-battery,
+body[data-theme="defaultnewest"] #tb-clock{border-top-color:#000}
+body[data-theme="defaultnewest"] .tb-btn{border-top-color:#000!important}
+/* tray: battery box + clock/date box */
+body[data-theme="defaultnewest"] #tb-right{display:flex;margin-left:auto;padding:0;gap:6px;align-items:flex-start}
+body[data-theme="defaultnewest"] #tray-battery{box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center;gap:0;width:61px;height:38px;padding:0;border:2px solid #fff;border-radius:0;background:var(--dn-cell);color:#fff;font-size:15px;line-height:17px}
+body[data-theme="defaultnewest"] #tray-battery i{font-size:11px}
+body[data-theme="defaultnewest"] #tray-battery:hover,body[data-theme="defaultnewest"] #tb-clock:hover{background:#6c6c6c}
+body[data-theme="defaultnewest"] #tb-clock{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;width:111px;height:38px;padding:0;border:2px solid #fff;background:var(--dn-cell);color:#fff;font-size:15px;line-height:18px;text-align:center;white-space:nowrap}
+body[data-theme="defaultnewest"] #tb-clock sup{font-size:10px;line-height:0;vertical-align:baseline;position:relative;top:-6px}
+body[data-theme="defaultnewest"] #tray-fs{height:38px;border-radius:0}
+body[data-theme="defaultnewest"] #action-center{right:25px;bottom:calc(var(--dn-tb-h,48px) + 5px)}
+/* same border as the Menu button (black top edge) - must come after the tray rules above */
+body[data-theme="defaultnewest"] #tray-battery,
+body[data-theme="defaultnewest"] #tb-clock{border-top-color:#000}
+
+/* ── Menu (Pinned) + All apps: two pages of one square panel ── */
+body[data-theme="defaultnewest"].dn-open #dn-menu{display:flex}
+body[data-theme="defaultnewest"].dn-open.dn-all #dn-all{display:flex}
+body[data-theme="defaultnewest"] #dn-menu,
+body[data-theme="defaultnewest"] #dn-all{box-sizing:border-box;left:var(--dn-left);bottom:calc(var(--dn-tb-h) + 1px);width:414px;height:408px;max-width:calc(var(--vw,100vw) - var(--dn-left) - 7px);max-height:calc(var(--vh,100vh) - var(--dn-tb-h) - 8px);padding:0;background:var(--dn-panel);border:2px solid #fff;border-radius:0;box-shadow:none;overflow:hidden}
+body[data-theme="defaultnewest"] #dn-menu{z-index:100;transform-origin:bottom left;animation:dnn-in .2s cubic-bezier(.2,.8,.3,1) both}
+body[data-theme="defaultnewest"] #dn-all{z-index:101;flex-direction:column;transform-origin:right bottom;animation:dnn-all-in .22s cubic-bezier(.2,.8,.3,1) both}
+body[data-theme="defaultnewest"].dn-closing #dn-menu{animation:dnn-out .15s ease-in both;pointer-events:none}
+body[data-theme="defaultnewest"].dn-closing #dn-all{animation:dnn-out .15s ease-in both;pointer-events:none}
+body[data-theme="defaultnewest"].dn-all-closing:not(.dn-closing) #dn-all{animation:dnn-all-out .15s ease-in both;pointer-events:none}
+@keyframes dnn-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes dnn-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(24px)}}
+/* All apps: the box never moves - it is revealed (wiped) inside the Menu box and its content slides in within it */
+@keyframes dnn-all-in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes dnn-all-kids-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes dnn-all-out{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes dnn-all-kids-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(28px)}}
+body[data-theme="defaultnewest"] #dn-all>*:not(.dnn-tab){animation:dnn-all-kids-in .22s cubic-bezier(.2,.8,.3,1) both}
+body[data-theme="defaultnewest"].dn-all-closing:not(.dn-closing) #dn-all>*:not(.dnn-tab){animation:dnn-all-kids-out .15s ease-in both}
+/* header: MENU (grey) + page name */
+.dnn-head,.dnn-tab,.dnn-m{display:none}
+body[data-theme="defaultnewest"] .dnn-head,
+body[data-theme="defaultnewest"] .dn-all-head{display:block;position:absolute;left:12px;top:9px;right:79px;padding:0;font-size:25px;line-height:30px;font-weight:300;color:#fff;white-space:nowrap}
+body[data-theme="defaultnewest"] .dnn-head span,
+body[data-theme="defaultnewest"] .dnn-m{display:inline;color:#a6a6a6;font-size:21px}
+/* vertical page tab on the edge */
+body[data-theme="defaultnewest"] .dnn-tab{display:flex;position:absolute;top:41px;box-sizing:border-box;width:29px;height:148px;padding:0;align-items:center;justify-content:center;background:#000;color:#fff;border:2px solid #fff;border-radius:0;font:19px/1 var(--font);cursor:pointer;writing-mode:vertical-rl;white-space:nowrap;z-index:3;transition:background .15s}
+body[data-theme="defaultnewest"] .dnn-tab:hover{background:#2a2a2a}
+body[data-theme="defaultnewest"] #dn-menu .dnn-tab{right:-2px;transform:rotate(180deg)}
+body[data-theme="defaultnewest"] #dn-all .dnn-tab{left:-2px}
+/* Power: small square button in the header corner */
+body[data-theme="defaultnewest"] .dn-btns{position:absolute;top:7px;right:9px;display:block;padding:0}
+body[data-theme="defaultnewest"] .dn-btns .dn-btn:first-child{display:none}
+body[data-theme="defaultnewest"] .dn-btn{width:63px;height:26px;margin:0;border:2px solid #fff;border-radius:0;font:15px var(--font)}
+/* pinned apps: 5 columns */
+body[data-theme="defaultnewest"] #dn-list{position:absolute;left:0;top:41px;right:33px;bottom:0;display:grid;grid-template-columns:repeat(var(--dn-cols,5),74px);grid-auto-rows:min-content;row-gap:12px;justify-content:start;align-content:start;padding:1px 0 12px 5px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+body[data-theme="defaultnewest"] #dn-list::-webkit-scrollbar,
+body[data-theme="defaultnewest"] #dn-grid::-webkit-scrollbar{display:none}
+body[data-theme="defaultnewest"] .dn-row,
+body[data-theme="defaultnewest"] .dn-cell{width:74px;height:auto;margin:0;padding:0 0 2px;flex-direction:column;align-items:center;gap:4px;border-radius:0}
+body[data-theme="defaultnewest"] .dn-row:hover,
+body[data-theme="defaultnewest"] .dn-cell:hover{background:rgba(255,255,255,.12)}
+body[data-theme="defaultnewest"] .dn-ico,
+body[data-theme="defaultnewest"] .dn-row .dn-ico,
+body[data-theme="defaultnewest"] .dn-cell .dn-ico{box-sizing:border-box;width:60px;height:60px;border-radius:0;background:var(--dn-cell);border:2px solid #fff}
+body[data-theme="defaultnewest"] .dn-ico i,
+body[data-theme="defaultnewest"] .dn-row .dn-ico i{font-size:25px!important}
+body[data-theme="defaultnewest"] .dn-row .dn-name,
+body[data-theme="defaultnewest"] .dn-cell .dn-name{flex:none;width:74px;text-align:center;font-size:14px;line-height:16px}
+body[data-theme="defaultnewest"] .dn-row .dn-name{height:16px}
+body[data-theme="defaultnewest"] .dn-cell .dn-name{min-height:16px}
+body[data-theme="defaultnewest"] .dn-cell .dn-name.dn-scrolling{height:32px}
+/* all apps: grid starts after the left tab */
+body[data-theme="defaultnewest"] #dn-grid{flex:1;min-height:0;margin-top:41px;padding:1px 3px 9px 42px;grid-template-columns:repeat(var(--dn-cols,5),74px);row-gap:12px;justify-content:start;align-content:start;scrollbar-width:none}
+body[data-theme="defaultnewest"] #dn-all p{flex:none;margin:0!important;padding:4px 11px 5px 42px;max-height:37px;overflow:auto;font-size:9px;line-height:11px;color:#a6a6a6;scrollbar-width:none}
+@media (max-width:560px){body[data-theme="defaultnewest"] #dn-grid{padding-left:48px}}
+
+/* ── windows ── */
+body[data-theme="defaultnewest"] .app-win{box-sizing:border-box;border:3px solid #000!important;border-radius:0;overflow:hidden;box-shadow:none;background:#0a0a0a}
+body[data-theme="defaultnewest"] .app-win.win-fs{left:0!important;width:100%!important;border:0!important;border-radius:0;box-shadow:none}
+body[data-theme="defaultnewest"] .win-tb{box-sizing:border-box;height:37px;padding:4px 0 0 16px;gap:0;align-items:flex-start;background:#0a0a0a;border:0}
+body[data-theme="defaultnewest"] .app-win.win-fs .win-tb{height:33px;padding:4px 0 0 18px}
+body[data-theme="defaultnewest"] .win-ico-wrap{display:none}
+body[data-theme="defaultnewest"] .win-title{flex:1;min-width:0;color:#fff;font-size:16px;font-weight:400;line-height:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-theme="defaultnewest"] .app-win.win-fs .win-title{line-height:26px;font-size:17px}
+body[data-theme="defaultnewest"] .win-tb>span:not(.win-title){line-height:28px}
+body[data-theme="defaultnewest"] .win-ctrl{position:relative;box-sizing:border-box;width:62px;height:28px;min-width:0;margin:0;padding:0;border:2px solid #000;border-radius:0;flex-shrink:0;background:#222;color:transparent;font-size:0;clip-path:none;transition:background .12s}
+body[data-theme="defaultnewest"] .app-win.win-fs .win-ctrl{height:26px}
+body[data-theme="defaultnewest"] .win-ctrl.wc-close{width:64px;background:#f00}
+body[data-theme="defaultnewest"] .win-ctrl:hover{background:#3c3c3c;color:transparent}
+body[data-theme="defaultnewest"] .win-ctrl.wc-close:hover{background:#ff3b3b;color:transparent}
+body[data-theme="defaultnewest"] .win-ctrl::after{font-size:15px;font-weight:400;line-height:1;color:#fff}
+body[data-theme="defaultnewest"] .win-ctrl[title="Minimize"]::after{content:'hide'}
+body[data-theme="defaultnewest"] .win-ctrl[title="Maximize"]::after{content:'full'}
+body[data-theme="defaultnewest"] .win-ctrl[title="Close"]::after{content:'close'}
+/* app area: grey, white outline, inset from the black frame */
+body[data-theme="defaultnewest"] .win-frame-wrap,
+body[data-theme="defaultnewest"] .term-body,
+body[data-theme="defaultnewest"] .tm-body{box-sizing:border-box;margin:0 2px 2px;border:2px solid #fff;background:var(--dn-win)}
+body[data-theme="defaultnewest"] .app-win.win-fs .win-frame-wrap,
+body[data-theme="defaultnewest"] .app-win.win-fs .term-body,
+body[data-theme="defaultnewest"] .app-win.win-fs .tm-body{margin:0 8px}
+body[data-theme="defaultnewest"] .rh{right:4px;bottom:4px;width:18px;height:18px}
+body[data-theme="defaultnewest"] .rh::after{display:none}
+body[data-theme="defaultnewest"] .app-win.win-fs .rh{display:none}
+/* no white outlines: around the app (iframe) area, and around icons (desktop, Menu / All apps, taskbar) */
+body[data-theme="defaultnewest"] .win-frame-wrap,
+body[data-theme="defaultnewest"] .term-body,
+body[data-theme="defaultnewest"] .tm-body{border:0!important}
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap,
+body[data-theme="defaultnewest"] .dn-ico,
+body[data-theme="defaultnewest"] .dn-row .dn-ico,
+body[data-theme="defaultnewest"] .dn-cell .dn-ico,
+body[data-theme="defaultnewest"] .tb-btn{border:0!important}
+/* no icon backgrounds (the taskbar buttons still highlight on hover) */
+body[data-theme="defaultnewest"] .desktop-icon .di-icon-wrap,
+body[data-theme="defaultnewest"] .dn-ico,
+body[data-theme="defaultnewest"] .dn-row .dn-ico,
+body[data-theme="defaultnewest"] .dn-cell .dn-ico,
+body[data-theme="defaultnewest"] .tb-btn:not(:hover){background:transparent!important}
+@media (prefers-reduced-motion:reduce){body[data-theme="defaultnewest"] .di-label .dn-dmq{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body[data-theme="defaultnewest"] #dn-menu,body[data-theme="defaultnewest"] #dn-all,body[data-theme="defaultnewest"] #dn-all>*{animation:none!important}}
+
+/* dialogs / context menu / notifications in the newest look (from main.html's theme engine) */
+body[data-theme="defaultnewest"] .modal{background:var(--ui-bg);color:var(--ui-fg);border-radius:var(--ui-r);border:var(--ui-border);border-top:var(--ui-bt) solid var(--ui-btc);box-shadow:var(--ui-sh);overflow:hidden}
+body[data-theme="defaultnewest"] .modal-head{background:var(--ui-head);border-bottom-color:var(--ui-hbd)}
+body[data-theme="defaultnewest"] .modal-head h2{color:var(--ui-fg)}
+body[data-theme="defaultnewest"] .modal-foot{background:var(--ui-head);border-top-color:var(--ui-hbd)}
+body[data-theme="defaultnewest"] .f-label{color:var(--ui-sub)}
+body[data-theme="defaultnewest"] .f-sel{background:var(--ui-inp);color:var(--ui-fg);border-color:var(--ui-bd);border-bottom-color:var(--accent,#0078d4);border-radius:var(--ui-ir)}
+body[data-theme="defaultnewest"] .f-sel option{background:var(--ui-inp);color:var(--ui-fg)}
+body[data-theme="defaultnewest"] .btn-s{background:var(--ui-sb);color:var(--ui-sbf);border-color:var(--ui-sbb);border-radius:var(--ui-br)}
+body[data-theme="defaultnewest"] .btn-p{border-radius:var(--ui-br)}
+body[data-theme="defaultnewest"] #ctx{background:var(--ctx-bg);border:var(--ctx-bd);border-top:var(--ctx-bt) solid var(--ctx-btc);border-radius:var(--ctx-r);padding:var(--ctx-pad);box-shadow:var(--ctx-sh)}
+body[data-theme="defaultnewest"] #ctx div{color:var(--ctx-fg);font-size:var(--ctx-fs);padding:var(--ctx-ip);border-radius:var(--ctx-ir)}
+body[data-theme="defaultnewest"] #ctx div:hover{background:var(--ctx-hov);color:var(--ctx-hfg)}
+body[data-theme="defaultnewest"] #ctx .sep{background:var(--ctx-sep);padding:0;height:1px;margin:3px 0;border-radius:0}
+body[data-theme="defaultnewest"] #ctx .sep:hover{background:var(--ctx-sep)}
+body[data-theme="defaultnewest"] #notifs{bottom:calc(var(--off-bot) + 10px)}
+body[data-theme="defaultnewest"] .notif{background:var(--nt-bg);color:var(--nt-fg);border-radius:var(--nt-r);border-left-width:var(--nt-bl)}
 </style>
 <script src="./constants.js"></script>
 </head>
-<body>
+<body data-theme="defaultnewest">
 
 <div id="desktop">
   <div id="desktop-bg"></div>
   <div id="desktop-icons-area"></div>
+  <div id="dnn-clock"></div>
   <div id="wins-layer"></div>
   <div id="dn-all">
-    <div class="dn-all-head">ALL APPS</div>
+    <button class="dnn-tab" onclick="dnToggleAll()" title="Menu">V MENU</button>
+    <div class="dn-all-head"><span class="dnn-m">MENU </span>ALL APPS</div>
     <div id="dn-grid"></div>
   </div>
   <div id="dn-menu">
+    <div class="dnn-head"><span>MENU</span> PINNED</div>
+    <button class="dnn-tab" onclick="dnToggleAll()" title="All apps">ALL APPS V</button>
     <div id="dn-list"></div>
     <div class="dn-btns">
       <button class="dn-btn" onclick="dnToggleAll()">All apps &gt;</button>
@@ -269,7 +494,7 @@ function faForKey(k) { return (ICON_LIB.find(x=>x.k===k)||ICON_LIB[0]).fa; }
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=()=>'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
-const TB_H=46;
+const TB_H=48;
 
 /* ── icons: app image if there is one, FA symbol otherwise ── */
 const BLACK=new Map();   // image src -> true when the icon is pure black (inverted on the dark icon tiles)
@@ -345,23 +570,24 @@ function renderWallpaperPresets(){
 
 /* ── clock ── */
 function tickClock(){
-  $('tb-clock').textContent=new Date().toLocaleString(undefined,S.clock24?{hourCycle:'h23'}:{hour12:true});
+  const n=new Date(),p2=v=>String(v).padStart(2,'0');
+  const h=S.clock24?p2(n.getHours()):String(n.getHours()%12||12);
+  const tstr=`${h}:${p2(n.getMinutes())}:${p2(n.getSeconds())}${S.clock24?'':(n.getHours()>=12?' PM':' AM')}`;
+  const mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dd=n.getDate(),ord=(dd%100>10&&dd%100<14)?'th':(['th','st','nd','rd'][dd%10]||'th');
+  $('dnn-clock').textContent=tstr;
+  $('tb-clock').innerHTML=`<div>${tstr}</div><div>${mons[n.getMonth()]} ${dd}<sup>${ord}</sup> ${n.getFullYear()}</div>`;
 }
 
 /* ── Menu + All apps panels ── */
 let _closeT=null,_allT=null;
 const body=document.body;
-function syncMenuHeight(){
-  const m=$('dn-menu');
-  const n=document.querySelectorAll('#dn-list .dn-row').length;
-  const h=Math.max(200,Math.min(14+n*45+72+TB_H+12,window.innerHeight-12));
-  m.style.height=h+'px';body.style.setProperty('--dn-mh',h+'px');
-}
+function syncMenuHeight(){$('dn-menu').style.removeProperty('height');body.style.removeProperty('--dn-mh');}
 window.addEventListener('resize',syncMenuHeight);
 function setMenu(open){
   if(!open&&body.classList.contains('dn-closing')&&_closeT)return;   // already closing: keep its timer
   clearTimeout(_closeT);_closeT=null;
-  if(open){body.classList.remove('dn-closing');body.classList.add('dn-open');syncMenuHeight();return;}
+  if(open){body.classList.remove('dn-closing');body.classList.add('dn-open');syncMenuHeight();dnMeasureLabels($('dn-list'));return;}
   if(!body.classList.contains('dn-open'))return;
   body.classList.add('dn-closing');
   _closeT=setTimeout(()=>{_closeT=null;body.classList.remove('dn-open','dn-all','dn-closing','dn-all-closing');},160);
@@ -372,10 +598,27 @@ function dnToggleAll(){
   if(body.classList.contains('dn-all')&&!body.classList.contains('dn-all-closing')){
     body.classList.add('dn-all-closing');
     _allT=setTimeout(()=>{_allT=null;body.classList.remove('dn-all','dn-all-closing');},160);
-  }else{body.classList.remove('dn-all-closing');body.classList.add('dn-all');}
+  }else{body.classList.remove('dn-all-closing');body.classList.add('dn-all');dnMeasureLabels($('dn-grid'));}
 }
 function dnIcon(app){const w=document.createElement('div');w.className='dn-ico';w.appendChild(makeIconEl(app,'',true));return w;}
-function dnLabel(app){const n=document.createElement('span');n.className='dn-name';n.textContent=app.name;return n;}
+function dnLabel(app){const n=document.createElement('span');n.className='dn-name';const t=document.createElement('span');t.className='dn-mq';t.textContent=app.name;n.appendChild(t);return n;}
+/* names too long for their box scroll (sideways in Menu, vertically in All apps); measured while the panel is shown */
+function dnMeasureLabels(root){
+  if(!root)return;
+  root.querySelectorAll('.dn-name').forEach(n=>{
+    const t=n.firstChild;if(!t)return;
+    n.classList.remove('dn-scrolling');
+    if(n.closest('.dn-cell')){
+      n.classList.add('dn-scrolling');
+      const overY=t.offsetHeight-n.clientHeight;
+      if(overY>1){n.style.setProperty('--dn-shift-y',(-overY)+'px');n.style.setProperty('--dn-dur',Math.max(2.5,overY/10+1.5).toFixed(1)+'s');}
+      else n.classList.remove('dn-scrolling');
+      return;
+    }
+    const over=t.offsetWidth-n.clientWidth;
+    if(over>1){n.style.setProperty('--dn-shift',(-over)+'px');n.style.setProperty('--dn-dur',Math.max(2.5,over/28+1.5).toFixed(1)+'s');n.classList.add('dn-scrolling');}
+  });
+}
 function renderMenu(){
   const list=$('dn-list'),grid=$('dn-grid');list.innerHTML='';grid.innerHTML='';
   const wire=(el,app)=>{
@@ -392,23 +635,69 @@ function renderMenu(){
     cell.appendChild(dnIcon(app));cell.appendChild(dnLabel(app));wire(cell,app);grid.appendChild(cell);
   });
   syncMenuHeight();
+  if(body.classList.contains('dn-open')){dnMeasureLabels($('dn-list'));if(body.classList.contains('dn-all'))dnMeasureLabels($('dn-grid'));}
 }
 
+/* swipe / two-finger scroll flips Menu <-> All apps */
+(function(){
+  let sx=0,sy=0,t0=0,down=false,which='',swiped=false;
+  document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('#dn-menu,#dn-all');if(!p)return;down=true;which=p.id;sx=e.clientX;sy=e.clientY;t0=Date.now();swiped=false;},true);
+  document.addEventListener('pointerup',e=>{
+    if(!down)return;down=false;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>900)return;
+    const allOpen=body.classList.contains('dn-all')&&!body.classList.contains('dn-all-closing');
+    if(which==='dn-menu'&&dx<0&&!allOpen){swiped=true;dnToggleAll();}
+    else if(which==='dn-all'&&dx>0&&allOpen){swiped=true;dnToggleAll();}
+  },true);
+  document.addEventListener('pointercancel',()=>{down=false;},true);
+  document.addEventListener('click',e=>{if(swiped){e.stopPropagation();e.preventDefault();swiped=false;}},true);
+})();
+(function(){
+  let acc=0,lastT=0,lock=0;
+  document.addEventListener('wheel',e=>{
+    const p=e.target.closest&&e.target.closest('#dn-menu,#dn-all');if(!p)return;
+    const k=e.deltaMode===1?16:e.deltaMode===2?400:1,dx=e.deltaX*k,dy=e.deltaY*k;
+    if(Math.abs(dx)<=Math.abs(dy))return;
+    e.preventDefault();
+    const now=Date.now();if(now<lock)return;if(now-lastT>250)acc=0;lastT=now;acc+=dx;if(Math.abs(acc)<40)return;
+    const allOpen=body.classList.contains('dn-all')&&!body.classList.contains('dn-all-closing'),want=acc>0;acc=0;
+    if(want&&!allOpen){lock=now+700;dnToggleAll();}else if(!want&&allOpen){lock=now+700;dnToggleAll();}
+  },{passive:false,capture:true});
+})();
+
 /* ── desktop icons ── */
-const ICON_W=82,ICON_H=107;
-function defaultIconPos(idx){
-  const rows=Math.max(1,Math.floor((window.innerHeight-58-TB_H-10)/105));
-  return {x:47+Math.floor(idx/rows)*88,y:58+(idx%rows)*105};
+const ICON_W=90,ICON_H=128,CELL_W=104,CELL_H=128;
+function gridRows(){return Math.max(1,Math.floor((window.innerHeight-25-TB_H-10)/CELL_H));}
+function defaultIconPos(idx){const rows=gridRows();return {x:25+Math.floor(idx/rows)*CELL_W,y:25+(idx%rows)*CELL_H};}
+// nearest free grid cell to (x,y); occ = Set of "col,row"
+function snapPos(x,y,occ){
+  const rows=gridRows(),gx=Math.max(0,Math.round((x-25)/CELL_W)),gy=Math.max(0,Math.min(rows-1,Math.round((y-25)/CELL_H)));
+  for(let d=0;d<=120;d++)for(let dx=-d;dx<=d;dx++)for(let dy=-d;dy<=d;dy++){
+    if(Math.max(Math.abs(dx),Math.abs(dy))!==d)continue;
+    const cx=gx+dx,cy=gy+dy;if(cx<0||cy<0||cy>=rows||occ.has(cx+','+cy))continue;
+    return {gx:cx,gy:cy,x:25+cx*CELL_W,y:25+cy*CELL_H};
+  }
+  return {gx,gy,x:25+gx*CELL_W,y:25+gy*CELL_H};
+}
+function occupied(skip){const o=new Set();S.dicons.forEach(d=>{if(d===skip||d.nx==null||d.ny==null)return;o.add(Math.round((d.nx-25)/CELL_W)+','+Math.round((d.ny-25)/CELL_H));});return o;}
+function alignAll(){
+  const occ=new Set();
+  [...S.dicons].sort((a,b)=>((a.nx||0)-(b.nx||0))||((a.ny||0)-(b.ny||0))).forEach(d=>{
+    const p=snapPos(d.nx==null?25:d.nx,d.ny==null?25:d.ny,occ);occ.add(p.gx+','+p.gy);d.nx=p.x;d.ny=p.y;
+  });
+  saveS();renderDesktopIcons();
 }
 function renderDesktopIcons(){
   const area=$('desktop-icons-area');area.innerHTML='';
   S.dicons.forEach((di,idx)=>{
     const app=getApp(di.appId);if(!app)return;
-    if(di.dx==null||di.dy==null){const p=defaultIconPos(idx);di.dx=p.x;di.dy=p.y;}
+    if(di.nx==null||di.ny==null){const p=defaultIconPos(idx);di.nx=p.x;di.ny=p.y;}
     const el=document.createElement('div');el.className='desktop-icon';el.dataset.id=di.id;
-    el.style.left=di.dx+'px';el.style.top=di.dy+'px';el.style.animationDelay=(idx*40)+'ms';
+    el.style.left=di.nx+'px';el.style.top=di.ny+'px';el.style.animationDelay=(idx*40)+'ms';
     const iw=document.createElement('div');iw.className='di-icon-wrap';iw.appendChild(makeIconEl(app,'',true));
-    const lbl=document.createElement('div');lbl.className='di-label';lbl.textContent=app.name;
+    const lbl=document.createElement('div');lbl.className='di-label';
+    const t=document.createElement('span');t.className='dn-dmq';t.textContent=app.name;lbl.appendChild(t);
     el.appendChild(iw);el.appendChild(lbl);
     el.ondblclick=()=>launchApp(app,false);
     el.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();showCtx(e,[
@@ -419,7 +708,22 @@ function renderDesktopIcons(){
     area.appendChild(el);
   });
   saveS();
+  requestAnimationFrame(()=>measureDesktopLabels(area));
 }
+/* desktop icon names that need more than two lines scroll vertically through them */
+function measureDesktopLabels(root){
+  if(!root)return;
+  root.querySelectorAll('.di-label').forEach(n=>{
+    const t=n.querySelector('.dn-dmq');if(!t)return;
+    if(!n.offsetWidth){delete n.dataset.dm;return;}
+    n.dataset.dm='1';n.classList.add('dn-dscroll');
+    const overY=t.offsetHeight-n.clientHeight;
+    if(overY>1){n.style.setProperty('--dn-shift-y',(-overY)+'px');n.style.setProperty('--dn-dur',Math.max(2.5,overY/10+1.5).toFixed(1)+'s');}
+    else n.classList.remove('dn-dscroll');
+  });
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>measureDesktopLabels($('desktop-icons-area')));
+window.addEventListener('resize',()=>measureDesktopLabels($('desktop-icons-area')));
 let iconDrag=null;
 function startIconDrag(e,di,el){
   if(e.button!==0)return;
@@ -492,7 +796,7 @@ function buildWindow(w,fullscreen){
   [['Minimize','─',()=>minWin(w.id)],['Maximize','□',()=>maxWin(w.id)],['Close','✕',()=>closeWin(w.id),'wc-close']].forEach(([t,s,fn,c])=>{
     const b=document.createElement('button');b.className='win-ctrl'+(c?' '+c:'');b.title=t;b.textContent=s;b.onclick=fn;tb.appendChild(b);
   });
-  const wrap=document.createElement('div');wrap.style.cssText='flex:1;overflow:hidden;position:relative';
+  const wrap=document.createElement('div');wrap.className='win-frame-wrap';wrap.style.cssText='flex:1;overflow:hidden;position:relative';
   const f=document.createElement('iframe');f.className='win-frame';f.src=w.url;
   f.style.cssText=`position:absolute;top:0;left:0;width:${zoom!==1?Math.round(100/zoom)+'%':'100%'};height:${zoom!==1?Math.round(100/zoom)+'%':'100%'};transform-origin:top left;transform:scale(${zoom});border:none`;
   f.setAttribute('allow','fullscreen; pointer-lock; autoplay; gamepad; keyboard-map; clipboard-write');
@@ -527,7 +831,7 @@ document.addEventListener('mousemove',e=>{
     if(!iconDrag.moved&&(Math.abs(dx)>4||Math.abs(dy)>4)){iconDrag.moved=true;iconDrag.el.classList.add('icon-dragging');}
     if(iconDrag.moved){
       const a=$('desktop-icons-area');
-      iconDrag.el.style.left=Math.max(0,Math.min(iconDrag.ol+dx,a.clientWidth-ICON_W))+'px';
+      iconDrag.el.style.left=Math.max(0,Math.min(iconDrag.ol+dx,a.clientWidth-iconDrag.el.offsetWidth))+'px';
       iconDrag.el.style.top=Math.max(0,Math.min(iconDrag.ot+dy,a.clientHeight-ICON_H))+'px';
     }
   }
@@ -543,7 +847,12 @@ document.addEventListener('mousemove',e=>{
 });
 document.addEventListener('mouseup',()=>{
   if(iconDrag){
-    if(iconDrag.moved){iconDrag.di.dx=iconDrag.el.offsetLeft;iconDrag.di.dy=iconDrag.el.offsetTop;iconDrag.el.classList.remove('icon-dragging');saveS();}
+    if(iconDrag.moved){
+      const sp=snapPos(iconDrag.el.offsetLeft,iconDrag.el.offsetTop,occupied(iconDrag.di)),el=iconDrag.el;
+      iconDrag.di.nx=sp.x;iconDrag.di.ny=sp.y;
+      el.style.transition='left .12s ease,top .12s ease';el.style.left=sp.x+'px';el.style.top=sp.y+'px';setTimeout(()=>{el.style.transition='';},180);
+      el.classList.remove('icon-dragging');saveS();
+    }
     iconDrag=null;
   }
   winDrag=winResize=null;body.classList.remove('win-interacting');
@@ -610,6 +919,7 @@ $('desktop').addEventListener('contextmenu',e=>{
   e.preventDefault();
   showCtx(e,[
     {label:'Personalize',ico:'fa-solid fa-sliders',fn:openModal},
+    {label:'Align icons now',ico:'fa-solid fa-table-cells',fn:alignAll},
     {label:'Fullscreen',ico:'fa-solid fa-expand',fn:goFullscreen},
     '-',
     {label:'Restart',ico:'fa-solid fa-rotate-right',fn:()=>location.reload()},
@@ -668,11 +978,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='F1'){e.preventDefault();openModal();}
 });
 
+/* taskbar panel docks to full width while a window is maximised */
+function dnnSync(){
+  const fs=S.openWins.some(w=>{if(w.minimized)return false;const e=$(w.id);return !!e&&e.classList.contains('win-fs')&&!e.classList.contains('win-closing');});
+  body.classList.toggle('dnn-max',fs);
+}
+setInterval(dnnSync,120);
+setInterval(()=>{const a=$('desktop-icons-area');if([...a.querySelectorAll('.di-label')].some(n=>!n.dataset.dm&&n.offsetWidth))measureDesktopLabels(a);},700);
+
 /* ── start ── */
 loadS();
 applyAccent();
 (function(){   // use the menu button icon from constants.js if it defines one
-  try{if(typeof THEMES!=='undefined'&&THEMES.defaultnew&&THEMES.defaultnew.orb)$('start-orb').innerHTML=`<i class="${THEMES.defaultnew.orb}"></i>`;}catch(e){}
+  try{if(typeof THEMES!=='undefined'&&(THEMES.defaultnewest||THEMES.defaultnew)&&(THEMES.defaultnewest||THEMES.defaultnew).orb)$('start-orb').innerHTML=`<i class="${(THEMES.defaultnewest||THEMES.defaultnew).orb}"></i>`;}catch(e){}
 })();
 renderMenu();renderDesktopIcons();renderTaskbar();
 tickClock();setInterval(tickClock,1000);

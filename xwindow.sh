@@ -1,0 +1,1 @@
+python3 -c "import tkinter as tk; root = tk.Tk(); root.title('X Window'); root.configure(bg='white'); root.geometry('250x350'); root.mainloop()"
