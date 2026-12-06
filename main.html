@@ -284,60 +284,12 @@ body[data-color-mode="light"] .tm-dlg{background:#fff;color:#212121;border-color
 .tm-search{width:100%;box-sizing:border-box;padding:7px 10px;margin-bottom:8px;border-radius:5px;border:1px solid rgba(128,128,128,.4);background:rgba(128,128,128,.14);color:inherit;font:inherit}
 .tm-pick{max-height:300px;overflow:auto}
 .tm-pick .tm-row{cursor:pointer}
-/* ── Settings (built-in Android-style app, url "__settings__") ── */
-.set-app{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;height:100%;overflow:hidden;font-family:'Google Sans','Roboto',var(--font,'Segoe UI',sans-serif)}
-.set-shell{display:flex;flex:1;min-height:0;overflow:hidden}
-.set-nav{width:250px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid rgba(128,128,128,.22);background:rgba(0,0,0,.14);overflow:hidden}
-body[data-color-mode="light"] .set-nav{background:rgba(0,0,0,.035)}
-.set-nav-top{padding:12px 12px 8px;flex-shrink:0}
-.set-search-wrap{position:relative;display:flex;align-items:center}
-.set-search-wrap i{position:absolute;left:12px;font-size:13px;opacity:.6;pointer-events:none}
-.set-search{width:100%;box-sizing:border-box;padding:8px 28px 8px 34px;border-radius:20px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:13px;outline:none}
-.set-search:focus{border-color:var(--accent,#0078d4);background:rgba(128,128,128,.2)}
-.set-search-clr{position:absolute;right:8px;background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font-size:12px;padding:4px;display:none}
-.set-search-clr.on{display:block}
-.set-cats{flex:1;overflow-y:auto;padding:4px 8px 12px;display:flex;flex-direction:column;gap:2px}
-.set-cats::-webkit-scrollbar,.set-detail::-webkit-scrollbar{width:5px}
-.set-cats::-webkit-scrollbar-thumb,.set-detail::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:3px}
-.set-cat{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;cursor:pointer;border:0;background:transparent;color:inherit;text-align:left;width:100%;font:inherit;transition:background .12s}
-.set-cat:hover{background:rgba(128,128,128,.14)}
-.set-cat.on{background:color-mix(in srgb,var(--accent,#0078d4) 22%,transparent);font-weight:500}
-.set-cat-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0}
-.set-cat-txt{flex:1;min-width:0}
-.set-cat-txt b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-cat-txt span{display:block;font-size:11px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-.set-cat-arr{font-size:11px;opacity:.4;display:none}
-.set-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.set-dhead{display:flex;align-items:center;gap:10px;padding:14px 20px 10px;flex-shrink:0;border-bottom:1px solid rgba(128,128,128,.16)}
-.set-back{display:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(128,128,128,.14);color:inherit;cursor:pointer;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.set-back:hover{background:rgba(128,128,128,.26)}
-.set-dhead h2{margin:0;font-size:20px;font-weight:400;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-detail{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px}
-.set-page{display:none;flex-direction:column;gap:14px;max-width:680px}
-.set-page.on{display:flex}
-.set-card{background:rgba(128,128,128,.1);border:1px solid rgba(128,128,128,.18);border-radius:16px;padding:14px 16px}
-body[data-color-mode="light"] .set-card{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.09)}
-.set-card-t{font-size:12px;font-weight:600;color:var(--accent,#0078d4);letter-spacing:.3px;margin:0 0 10px}
-.set-card .f-label:first-of-type{margin-top:0}
-.set-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.set-actions button{border-radius:20px;padding:8px 16px}
-.set-notice{margin:0;font-size:12.5px;line-height:1.5;opacity:.85}
-.set-sres{display:none;flex-direction:column;gap:8px;max-width:680px}
-.set-sres.on{display:flex}
-.set-sr-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(128,128,128,.1);border:1px solid rgba(128,128,128,.18);cursor:pointer;text-align:left;color:inherit;font:inherit}
-.set-sr-item:hover{background:rgba(128,128,128,.2)}
-.set-sr-item b{display:block;font-size:13.5px;font-weight:500}
-.set-sr-item span{display:block;font-size:11.5px;opacity:.65}
-.set-app .modal-foot{padding:10px 18px;border-left:0!important;border-right:0!important;border-bottom:0!important;background:rgba(0,0,0,.18);border-top:1px solid rgba(128,128,128,.22);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0}
+/* ── Settings (built-in windowed app, url "__settings__") ── */
+.set-app{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;height:100%;overflow:hidden}
+.set-app .modal-body{flex:1;min-height:0;overflow-y:auto;padding:18px 22px}
+.set-notice{margin:0 0 12px;font-size:12.5px;line-height:1.5;opacity:.85}
+.set-app .modal-foot{padding:12px 18px;border-left:0!important;border-right:0!important;border-bottom:0!important;background:rgba(0,0,0,.18);border-top:1px solid rgba(128,128,128,.22);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0}
 body[data-color-mode="light"] .set-app .modal-foot{background:rgba(0,0,0,.04)}
-.set-app .modal-foot .btn-p,.set-app .modal-foot .btn-s{border-radius:20px;padding:7px 20px}
-.set-hl{outline:2px solid var(--accent,#0078d4);outline-offset:4px;border-radius:8px;transition:outline-color .4s}
-/* Narrow window: single-pane Android phone drill-down */
-.set-app.set-narrow .set-nav{width:100%;border-right:0}
-.set-app.set-narrow .set-cat-arr{display:block}
-.set-app.set-narrow:not(.set-drilled) .set-main{display:none}
-.set-app.set-narrow.set-drilled .set-nav{display:none}
-.set-app.set-narrow.set-drilled .set-back{display:flex}
 /* services that were stopped from Task Manager */
 body.svc-nowall #desktop-bg,body.svc-nowall #start-bg-layer,body.svc-nowall #lockscreen,body.svc-nowall .tile-desktop-bg{background-image:none!important}
 body.svc-nowall #desktop-bg{background-color:#000!important}
@@ -1707,13 +1659,20 @@ body.lite .pv img.pv-b{animation-duration:6s!important;animation-timing-function
     iconUrl: 'https://cdn-icons-png.flaticon.com/512/10782/10782398.png',
     resolution: 100
   };
+  var SETTINGS_APP={
+    id: 'app-set',
+    name: 'Settings',
+    url: '__settings__',
+    icon: 'gear',
+    cat: 'System'
+  };
   var FALLBACKS={
-    DEFAULT_APPS:function(){return [SUGGEST_APP];},
-    DEFAULT_TILES:function(){return [{id:'t-suggest',appId:'app-suggest',size:'small',group:'Apps',color:'#0078d4'}];},
-    DEFAULT_DICONS:function(){return [{id:'di-suggest',appId:'app-suggest'}];},
+    DEFAULT_APPS:function(){return [SUGGEST_APP,SETTINGS_APP];},
+    DEFAULT_TILES:function(){return [{id:'t-suggest',appId:'app-suggest',size:'small',group:'Apps',color:'#0078d4'},{id:'t-set',appId:'app-set',size:'small',group:'Apps',color:'#0078d4'}];},
+    DEFAULT_DICONS:function(){return [{id:'di-suggest',appId:'app-suggest'},{id:'di-set',appId:'app-set'}];},
     DEFAULT_GROUPS:function(){return ['Apps'];},
     WALLPAPER_PRESETS:function(){return [{name:'Default',url:'',light:false}];},
-    THEMES:function(){return {'default':{name:'Metro',alias:['metro'],orb:'fa-brands fa-windows',panel:false,startBg:false,previews:[]}};},
+    THEMES:function(){return {'defaultnewest':{name:'Default',alias:['default','defaultnewest'],orb:'fa-solid fa-grip',panel:true,startBg:false,previews:[]}};},
     TILE_COLORS:function(){return ['#0078d4'];},
     ACCENT_COLORS:function(){return ['#0078d4','#e81123','#107c10','#ffb900','#8e8cd8','#00b7c3','#ff8c00','#e3008c'];},
     BG_COLORS:function(){return ['#0d1f3c','#1a1a1a','#2d1b4e','#0f3d2e','#3b1d1d','#202020'];},
@@ -2716,315 +2675,170 @@ body.ip-fab-on #ip-fab{display:block}
 <!-- Parked container for the Settings app DOM when its window is closed -->
 <div id="settings-park" style="display:none">
   <div class="set-app" id="m-settings" style="display:none">
-    <div class="set-shell">
-      <aside class="set-nav">
-        <div class="set-nav-top">
-          <div class="set-search-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input class="set-search no-sfx" id="set-search" type="text" placeholder="Search settings" autocomplete="off" spellcheck="false">
-            <button type="button" class="set-search-clr no-sfx" id="set-search-clr" title="Clear"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-        </div>
-        <div class="set-cats" id="set-cats">
-          <button type="button" class="set-cat on" data-cat="wallpaper">
-            <span class="set-cat-ico" style="background:#0078d4"><i class="fa-solid fa-palette"></i></span>
-            <span class="set-cat-txt"><b>Wallpaper &amp; style</b><span>Colors, wallpapers, Start pattern</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="theme">
-            <span class="set-cat-ico" style="background:#744da9"><i class="fa-solid fa-layer-group"></i></span>
-            <span class="set-cat-txt"><b>Theme &amp; layout</b><span>OS theme, mix parts, panels</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="display">
-            <span class="set-cat-ico" style="background:#0099bc"><i class="fa-solid fa-display"></i></span>
-            <span class="set-cat-txt"><b>Display &amp; cursor</b><span>Resolution, scaling, cursor</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="account">
-            <span class="set-cat-ico" style="background:#107c10"><i class="fa-solid fa-shield-halved"></i></span>
-            <span class="set-cat-txt"><b>Account &amp; security</b><span>Username, avatar, lock screen</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="sound">
-            <span class="set-cat-ico" style="background:#e74856"><i class="fa-solid fa-volume-high"></i></span>
-            <span class="set-cat-txt"><b>Sound</b><span>Volume, system sounds, alerts</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="datetime">
-            <span class="set-cat-ico" style="background:#00897b"><i class="fa-solid fa-clock"></i></span>
-            <span class="set-cat-txt"><b>Date &amp; time</b><span>Clock format</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="apps">
-            <span class="set-cat-ico" style="background:#ff8c00"><i class="fa-solid fa-sliders"></i></span>
-            <span class="set-cat-txt"><b>Apps &amp; effects</b><span>App dialogs, wobbly windows</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-          <button type="button" class="set-cat" data-cat="system">
-            <span class="set-cat-ico" style="background:#5c6bc0"><i class="fa-solid fa-gear"></i></span>
-            <span class="set-cat-txt"><b>System &amp; backup</b><span>Export, import, setup, reset</span></span>
-            <i class="fa-solid fa-chevron-right set-cat-arr"></i>
-          </button>
-        </div>
-      </aside>
-      <div class="set-main">
-        <div class="set-dhead">
-          <button type="button" class="set-back no-sfx" id="set-back" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
-          <h2 id="set-page-title">Wallpaper &amp; style</h2>
-        </div>
-        <div class="set-detail" id="set-detail">
-          <div class="set-sres" id="set-sres"></div>
-
-          <!-- 1: Wallpaper & style -->
-          <div class="set-page on" data-page="wallpaper">
-            <div class="set-card">
-              <div class="set-card-t">Colors &amp; appearance</div>
-              <span class="f-label">Color mode</span>
-              <select class="f-sel" id="s-color-mode">
-                <option value="dark">Dark</option>
-                <option value="light">Light</option>
-                <option value="system">System</option>
-              </select>
-              <span class="f-label">Accent color</span>
-              <div class="color-grid" id="g-accent"></div>
-              <span class="f-label">Start background color</span>
-              <div class="color-grid" id="g-startbg"></div>
-              <span class="f-label">Start pattern</span>
-              <div class="pat-grid" id="g-pattern"></div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">Wallpapers</div>
-              <span class="f-label">Preset wallpapers</span>
-              <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers (suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
-              <div class="wp-grid" id="g-wallpaper-presets"></div>
-              <span class="f-label">Start background image URL</span>
-              <input class="f-inp" type="url" id="s-startimg" placeholder="https://example.com/image.jpg">
-              <span class="f-label">Desktop background image URL</span>
-              <input class="f-inp" type="url" id="s-deskimg" placeholder="https://example.com/image.jpg">
-              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="s-showcredit" style="width:auto;"> Show wallpaper credit text
-              </label>
-            </div>
-          </div>
-
-          <!-- 2: Theme & layout -->
-          <div class="set-page" data-page="theme">
-            <div class="set-card">
-              <div class="set-card-t">OS theme</div>
-              <span class="f-label">Theme</span>
-              <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
-              <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
-              <div id="gnome-dock-row" style="display:none">
-                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                  <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
-                </label>
-              </div>
-              <div id="maxapps-row" style="display:none">
-                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                  <input type="checkbox" id="s-maxapps" style="width:auto;"> Open apps maximized, without a title bar
-                </label>
-                <div class="wp-hint" id="maxapps-hint"></div>
-              </div>
-              <div id="ipw-row" style="display:none">
-                <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                  <input type="checkbox" id="s-ipw" style="width:auto;"> Show widgets on the home screen
-                </label>
-              </div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">Mix theme parts</div>
-              <div class="wp-hint" style="margin-top:0;margin-bottom:10px">Keep the theme above for the taskbar, Start menu and layout, but borrow the look of individual parts from other themes.</div>
-              <span class="f-label">Windows (title bars, borders, buttons)</span>
-              <select class="f-sel" id="s-mix-win"></select>
-              <span class="f-label">Dialogs, menus &amp; notifications</span>
-              <select class="f-sel" id="s-mix-ui"></select>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">Panel &amp; menu dimensions</div>
-              <span class="f-label">Panel size — taskbar / shelf / dock height (px, 0 = theme default)</span>
-              <input class="f-inp" type="number" id="s-panel-size" placeholder="theme default" min="0" max="200" style="width:140px">
-              <span class="f-label">Menu panel width (px, 0 = theme default)</span>
-              <input class="f-inp" type="number" id="s-menu-w" placeholder="600" min="0" max="2000" style="width:140px">
-              <span class="f-label">Menu panel height (px, 0 = theme default)</span>
-              <input class="f-inp" type="number" id="s-menu-h" placeholder="413" min="0" max="2000" style="width:140px">
-            </div>
-          </div>
-
-          <!-- 3: Display & cursor -->
-          <div class="set-page" data-page="display">
-            <div class="set-card">
-              <div class="set-card-t">Screen resolution</div>
-              <span class="f-label">Screen resolution (forces a virtual resolution; choose below whether it stretches or fits)</span>
-              <select class="f-sel" id="s-viewport" onchange="document.getElementById('s-viewport-custom').style.display=this.value==='custom'?'block':'none'">
-                <option value="auto">Auto (match window)</option>
-                <option value="640x360">640 × 360</option>
-                <option value="640x480">640 × 480</option>
-                <option value="800x600">800 × 600</option>
-                <option value="1024x576">1024 × 576</option>
-                <option value="1024x768">1024 × 768</option>
-                <option value="1280x720">1280 × 720</option>
-                <option value="1366x768">1366 × 768</option>
-                <option value="1600x900">1600 × 900</option>
-                <option value="1920x1080">1920 × 1080</option>
-                <option value="custom">Custom…</option>
-              </select>
-              <input class="f-inp" type="text" id="s-viewport-custom" placeholder="e.g. 1152x648" style="display:none;margin-top:6px">
-              <span class="f-label">Resolution scaling</span>
-              <select class="f-sel" id="s-vpfit">
-                <option value="stretch">Stretch to fill the screen</option>
-                <option value="fit">Fit to screen (keep proportions, black bars)</option>
-              </select>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">Pointer &amp; cursor</div>
-              <span class="f-label">Cursor</span>
-              <div class="cur-grid" id="g-cursor"></div>
-              <div class="wp-hint cursor-miss" id="cursor-miss" style="display:none;color:#e0a030"></div>
-              <div id="cursor-hue-row" class="cursor-hue-row">
-                <span class="f-label">Cursor color shift <span class="cursor-hue-val" id="s-cursor-hue-val">0</span>°</span>
-                <div class="hue-wrap"><input type="range" class="no-sfx cursor-hue-slider" id="s-cursor-hue" min="0" max="359" value="0" oninput="cursorHueInput(this.value)"></div>
-              </div>
-              <span class="f-label">Cursor size <span class="cursor-size-val" id="s-cursor-size-val">32</span>px</span>
-              <input class="f-inp no-sfx cursor-size-slider" type="range" id="s-cursor-size" min="16" max="96" step="2" value="32" oninput="cursorSizeInput(this.value)">
-              <div class="wp-hint">The colored cursors start out red; the color shift rotates them around the color wheel. Applies when you press Apply. Apps loaded from other websites keep the system cursor inside their windows.</div>
-            </div>
-          </div>
-
-          <!-- 4: Account & security -->
-          <div class="set-page" data-page="account">
-            <div class="set-card">
-              <div class="set-card-t">User profile</div>
-              <span class="f-label">Username</span>
-              <input class="f-inp" type="text" id="s-user" placeholder="User">
-              <span class="f-label">Profile picture URL</span>
-              <input class="f-inp" type="url" id="s-profile-pic" placeholder="https://example.com/avatar.jpg">
-              <div id="profile-pic-preview" style="margin-top:8px;width:64px;height:64px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:32px;border:1px solid #ccc;overflow:hidden;">
-                <i class="fa-solid fa-user"></i>
-              </div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t"><i class="fa-solid fa-lock" style="margin-right:6px"></i>Lock screen password</div>
-              <div id="s-lock-status"></div>
-              <input class="f-inp s-lock-inp" type="password" id="s-lock-cur" placeholder="Current password" autocomplete="off" style="display:none">
-              <input class="f-inp s-lock-inp" type="password" id="s-lock-new" placeholder="New password" autocomplete="off">
-              <input class="f-inp s-lock-inp" type="password" id="s-lock-new2" placeholder="Confirm new password" autocomplete="off">
-              <div class="s-lock-btns">
-                <button class="btn-p" type="button" id="s-lock-set" onclick="lockSetPassword()">Set password</button>
-                <button class="btn-s" type="button" id="s-lock-remove" onclick="lockRemovePassword()" style="display:none">Remove password</button>
-                <button class="btn-s" type="button" id="s-lock-now" onclick="powerLock()" style="display:none"><i class="fa-solid fa-lock"></i> Lock now</button>
-              </div>
-              <div class="wp-hint">When a password is set, the lock screen asks for it before letting you in. It is stored (hashed) in this browser only.</div>
-            </div>
-          </div>
-
-          <!-- 5: Sound -->
-          <div class="set-page" data-page="sound">
-            <div class="set-card">
-              <div class="set-card-t">Audio &amp; notifications</div>
-              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="s-sound" style="width:auto;" onchange="document.getElementById('sound-vol-row').style.opacity=this.checked?'1':'.4'"> System sounds
-              </label>
-              <div id="sound-vol-row">
-                <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
-                <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
-              </div>
-              <span class="f-label">Notification sound</span>
-              <div style="display:flex;gap:8px;align-items:center">
-                <select class="f-sel no-sfx" id="s-notify-sound" style="flex:1" data-pick-preview="notifyPreview"></select>
-                <button type="button" class="btn-s no-sfx" onclick="notifyPreview(document.getElementById('s-notify-sound').value)">Play</button>
-              </div>
-              <div class="wp-hint">Sound used when a notification appears. Palladium def is the default. Files are read from https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/notify/.</div>
-              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
-              </label>
-              <div class="wp-hint">Plays an extremely quiet, inaudible sound in the background so slower computers don't put the audio device to sleep and clip the start of sounds. Takes effect when you press Apply.</div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t" style="display:flex;align-items:center;justify-content:space-between">
-                <span>Action sounds</span>
-                <button type="button" class="btn-s no-sfx" style="padding:4px 12px;font-size:11px;border-radius:14px" onclick="resetActionSoundsUI()">Reset all</button>
-              </div>
-              <div class="wp-hint" style="margin-top:0;margin-bottom:10px">Choose any other action's sound, a notification sound, or silence for each system action.</div>
-              <div id="s-action-sounds" style="display:flex;flex-direction:column;gap:8px"></div>
-            </div>
-          </div>
-
-          <!-- 6: Date & time -->
-          <div class="set-page" data-page="datetime">
-            <div class="set-card">
-              <div class="set-card-t">Clock</div>
-              <span class="f-label">Time format</span>
-              <select class="f-sel" id="s-clock">
-                <option value="12">12-hour (default)</option>
-                <option value="24">24-hour</option>
-              </select>
-              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="s-clock-sec" style="width:auto;"> Show seconds in clock
-              </label>
-            </div>
-          </div>
-
-          <!-- 6: Apps & effects -->
-          <div class="set-page" data-page="apps">
-            <div class="set-card">
-              <div class="set-card-t">Window animations</div>
-              <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="s-wobbly" style="width:auto;" onchange="document.getElementById('wobble-amt-row').style.opacity=this.checked?'1':'.4'"> Wobbly windows (jiggle while dragging)
-              </label>
-              <div id="wobble-mode-row">
-                <span class="f-label">Wobble style</span>
-                <select class="f-sel" id="s-wobble-mode">
-                  <option value="compiz">Compiz (spring-mesh wobble)</option>
-                  <option value="proto">Prototype MCP wobbly windows</option>
-                </select>
-              </div>
-              <div id="wobble-amt-row" style="opacity:.4">
-                <span class="f-label">Wobbliness <span id="s-wobble-val">40</span>%</span>
-                <input class="f-inp" type="range" min="0" max="100" id="s-wobble-amt" oninput="document.getElementById('s-wobble-val').textContent=this.value">
-              </div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">App behavior</div>
-              <span class="f-label">App dialogs (confirm / prompt)</span>
-              <select class="f-sel" id="s-dialog-mode">
-                <option value="native">Show normally (browser dialog)</option>
-                <option value="rewrite">Show in windows — rewrites the app's code (experimental)</option>
-              </select>
-              <div class="wp-hint">alert() always opens in a window of its own. confirm() and prompt() wait for an answer, so by default they show the browser's dialog. "Show in windows" rewrites apps from this site as they load so these two can use a window with real OK / Cancel buttons and an input field; anything it cannot rewrite still shows the browser's dialog. Applies to apps opened after you press Apply.</div>
-            </div>
-          </div>
-
-          <!-- 7: System & backup -->
-          <div class="set-page" data-page="system">
-            <div class="set-card">
-              <div class="set-card-t">Backup &amp; restore</div>
-              <p class="set-notice" style="margin-bottom:10px">Export your configuration and optional app data as a ZIP archive, or restore from a previous backup.</p>
-              <div class="set-actions">
-                <button type="button" class="btn-s" onclick="doExport()"><i class="fa fa-download"></i> Export</button>
-                <button type="button" class="btn-s" onclick="document.getElementById('imp-file').click()"><i class="fa fa-upload"></i> Import</button>
-                <input type="file" id="imp-file" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="doImport(this)">
-              </div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">Setup &amp; reset</div>
-              <p class="set-notice" style="margin-bottom:10px">Re-run the initial setup wizard or reset parts of mpcsim back to their defaults.</p>
-              <div class="set-actions">
-                <button type="button" class="btn-s" onclick="closeSettingsApp();runSetupAgain()"><i class="fa fa-wand-magic-sparkles"></i> Run Setup</button>
-                <button type="button" class="btn-s" onclick="openModal('m-reset')"><i class="fa fa-redo"></i> Reset</button>
-              </div>
-            </div>
-            <div class="set-card">
-              <div class="set-card-t">About mpcsim</div>
-              <p class="set-notice">Remember: This service is provided for completely free. There isn't a way to donate, but if you know how to code, you can help in our GitHub repository: fidgetsetc/mpcsim. You can also help by coding plugins and submitting them in our DC server: tAvCFWFUJs. Plugins will be added if I find them nice!</p>
-            </div>
-          </div>
-        </div>
+    <div class="modal-body">
+      <p class="set-notice">Remember: This service is provided for completely free. There isn't a way to donate, but if you know how to code, you can help in our GitHub repository: fidgetsetc/mpcsim. You can also help by coding plugins and submitting them in our DC server: tAvCFWFUJs. Plugins will be added if I find them nice!</p>
+      <span class="f-label">Accent color</span>
+      <div class="color-grid" id="g-accent"></div>
+      <span class="f-label">Start background color</span>
+      <div class="color-grid" id="g-startbg"></div>
+      <span class="f-label">Start pattern</span>
+      <div class="pat-grid" id="g-pattern"></div>
+      <span class="f-label">Theme</span>
+      <select class="f-sel" id="s-theme" onchange="themeRowsUpdate(this.value)"></select>
+      <div class="wp-hint">Independent of wallpaper. Restyles the taskbar, Start menu, windows, menus, dialogs and notifications.</div>
+      <span class="f-label">Mix theme parts</span>
+      <div class="wp-hint">Keep the theme above for the taskbar, Start menu and layout, but borrow the look of individual parts from other themes.</div>
+      <span class="f-label">Windows (title bars, borders, buttons)</span>
+      <select class="f-sel" id="s-mix-win"></select>
+      <span class="f-label">Dialogs, menus &amp; notifications</span>
+      <select class="f-sel" id="s-mix-ui"></select>
+      <div id="gnome-dock-row" style="display:none">
+        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="s-gnome-dock" style="width:auto;"> Show the dock on the desktop (like the Dash to Dock extension)
+        </label>
       </div>
+      <div id="maxapps-row" style="display:none">
+        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="s-maxapps" style="width:auto;"> Open apps maximized, without a title bar
+        </label>
+        <div class="wp-hint" id="maxapps-hint"></div>
+      </div>
+      <div id="ipw-row" style="display:none">
+        <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="s-ipw" style="width:auto;"> Show widgets on the home screen
+        </label>
+      </div>
+      <span class="f-label">Preset wallpapers</span>
+      <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers(suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
+      <div class="wp-grid" id="g-wallpaper-presets"></div>
+      <div class="wp-hint">If these do not suffice, go into Extra Wallpapers, there you can find more wallpapers(suggest extra wallpapers in Suggest), and import your own if your extra wallpaper suggestion was rejected.</div>
+      <span class="f-label">Start background image URL</span>
+      <input class="f-inp" type="url" id="s-startimg" placeholder="https://example.com/image.jpg">
+      <span class="f-label">Desktop background image URL</span>
+      <input class="f-inp" type="url" id="s-deskimg" placeholder="https://example.com/image.jpg">
+      <span class="f-label">Screen resolution (forces a virtual resolution; choose below whether it stretches or fits)</span>
+      <select class="f-sel" id="s-viewport" onchange="document.getElementById('s-viewport-custom').style.display=this.value==='custom'?'block':'none'">
+        <option value="auto">Auto (match window)</option>
+        <option value="640x360">640 × 360</option>
+        <option value="640x480">640 × 480</option>
+        <option value="800x600">800 × 600</option>
+        <option value="1024x576">1024 × 576</option>
+        <option value="1024x768">1024 × 768</option>
+        <option value="1280x720">1280 × 720</option>
+        <option value="1366x768">1366 × 768</option>
+        <option value="1600x900">1600 × 900</option>
+        <option value="1920x1080">1920 × 1080</option>
+        <option value="custom">Custom…</option>
+      </select>
+      <input class="f-inp" type="text" id="s-viewport-custom" placeholder="e.g. 1152x648" style="display:none;margin-top:6px">
+      <span class="f-label">Resolution scaling</span>
+      <select class="f-sel" id="s-vpfit">
+        <option value="stretch">Stretch to fill the screen</option>
+        <option value="fit">Fit to screen (keep proportions, black bars)</option>
+      </select>
+      <span class="f-label">Time format</span>
+      <select class="f-sel" id="s-clock">
+        <option value="12">12-hour (default)</option>
+        <option value="24">24-hour</option>
+      </select>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-clock-sec" style="width:auto;"> Show seconds in clock
+      </label>
+      <span class="f-label">Username</span>
+      <input class="f-inp" type="text" id="s-user" placeholder="User">
+      <span class="f-label">Profile picture URL</span>
+      <input class="f-inp" type="url" id="s-profile-pic" placeholder="https://example.com/avatar.jpg">
+      <div id="profile-pic-preview" style="margin-top:8px;width:64px;height:64px;border-radius:4px;background:#eee;display:flex;align-items:center;justify-content:center;color:#999;font-size:32px;border:1px solid #ccc;overflow:hidden;">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <span class="f-label"><i class="fa-solid fa-lock"></i> Lock screen password</span>
+      <div id="s-lock-status"></div>
+      <input class="f-inp s-lock-inp" type="password" id="s-lock-cur" placeholder="Current password" autocomplete="off" style="display:none">
+      <input class="f-inp s-lock-inp" type="password" id="s-lock-new" placeholder="New password" autocomplete="off">
+      <input class="f-inp s-lock-inp" type="password" id="s-lock-new2" placeholder="Confirm new password" autocomplete="off">
+      <div class="s-lock-btns">
+        <button class="btn-p" type="button" id="s-lock-set" onclick="lockSetPassword()">Set password</button>
+        <button class="btn-s" type="button" id="s-lock-remove" onclick="lockRemovePassword()" style="display:none">Remove password</button>
+        <button class="btn-s" type="button" id="s-lock-now" onclick="powerLock()" style="display:none"><i class="fa-solid fa-lock"></i> Lock now</button>
+      </div>
+      <div class="wp-hint">When a password is set, the lock screen asks for it before letting you in. It is stored (hashed) in this browser only.</div>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-showcredit" style="width:auto;"> Show wallpaper credit text
+      </label>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-wobbly" style="width:auto;" onchange="document.getElementById('wobble-amt-row').style.opacity=this.checked?'1':'.4'"> Wobbly windows (jiggle while dragging)
+      </label>
+      <div id="wobble-mode-row">
+        <span class="f-label">Wobble style</span>
+        <select class="f-sel" id="s-wobble-mode">
+          <option value="compiz">Compiz (spring-mesh wobble)</option>
+          <option value="proto">Prototype MCP wobbly windows</option>
+        </select>
+      </div>
+      <div id="wobble-amt-row" style="opacity:.4">
+        <span class="f-label">Wobbliness <span id="s-wobble-val">40</span>%</span>
+        <input class="f-inp" type="range" min="0" max="100" id="s-wobble-amt" oninput="document.getElementById('s-wobble-val').textContent=this.value">
+      </div>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-sound" style="width:auto;" onchange="document.getElementById('sound-vol-row').style.opacity=this.checked?'1':'.4'"> System sounds
+      </label>
+      <div id="sound-vol-row">
+        <span class="f-label">Volume <span id="s-sound-val">70</span>%</span>
+        <input class="f-inp no-sfx" type="range" min="0" max="100" id="s-sound-vol" oninput="document.getElementById('s-sound-val').textContent=this.value" onchange="SFX.play('notify',{vol:this.value/100})">
+      </div>
+      <span class="f-label">Notification sound</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="f-sel no-sfx" id="s-notify-sound" style="flex:1" data-pick-preview="notifyPreview"></select>
+        <button type="button" class="btn-s no-sfx" onclick="notifyPreview(document.getElementById('s-notify-sound').value)">Play</button>
+      </div>
+      <div class="wp-hint">Sound used when a notification appears. Palladium def is the default. Files are read from ./sounds/notify/.</div>
+      <label class="f-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="s-keepalive" style="width:auto;"> Keep audio awake (prevents sound cut-off)
+      </label>
+      <div class="wp-hint">Plays an extremely quiet, inaudible sound in the background so slower computers don't put the audio device to sleep and clip the start of sounds. Takes effect when you press Apply.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;margin-bottom:6px">
+        <span class="f-label" style="margin:0">Action sounds</span>
+        <button type="button" class="btn-s no-sfx" style="padding:4px 12px;font-size:11px;border-radius:14px" onclick="resetActionSoundsUI()">Reset all</button>
+      </div>
+      <div class="wp-hint" style="margin-top:0;margin-bottom:10px">Choose any other action's sound, a notification sound, or silence for each system action.</div>
+      <div id="s-action-sounds" style="display:flex;flex-direction:column;gap:8px"></div>
+      <span class="f-label">Panel size — taskbar / shelf / dock height (px, 0 = theme default)</span>
+      <input class="f-inp" type="number" id="s-panel-size" placeholder="theme default" min="0" max="200" style="width:120px">
+      <span class="f-label">Menu panel width (px, 0 = theme default)</span>
+      <input class="f-inp" type="number" id="s-menu-w" placeholder="600" min="0" max="2000" style="width:120px">
+      <span class="f-label">Menu panel height (px, 0 = theme default)</span>
+      <input class="f-inp" type="number" id="s-menu-h" placeholder="413" min="0" max="2000" style="width:120px">
+      <span class="f-label">Cursor</span>
+      <div class="cur-grid" id="g-cursor"></div>
+      <div class="wp-hint cursor-miss" id="cursor-miss" style="display:none;color:#e0a030"></div>
+      <div id="cursor-hue-row" class="cursor-hue-row">
+        <span class="f-label">Cursor color shift <span class="cursor-hue-val" id="s-cursor-hue-val">0</span>°</span>
+        <div class="hue-wrap"><input type="range" class="no-sfx cursor-hue-slider" id="s-cursor-hue" min="0" max="359" value="0" oninput="cursorHueInput(this.value)"></div>
+      </div>
+      <span class="f-label">Cursor size <span class="cursor-size-val" id="s-cursor-size-val">32</span>px</span>
+      <input class="f-inp no-sfx cursor-size-slider" type="range" id="s-cursor-size" min="16" max="96" step="2" value="32" oninput="cursorSizeInput(this.value)">
+      <div class="wp-hint">The colored cursors start out red; the color shift rotates them around the color wheel. Applies when you press Apply. Apps loaded from other websites keep the system cursor inside their windows.</div>
+      <span class="f-label">Color mode</span>
+      <select class="f-sel" id="s-color-mode">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System</option>
+      </select>
+      <span class="f-label">App dialogs (confirm / prompt)</span>
+      <select class="f-sel" id="s-dialog-mode">
+        <option value="native">Show normally (browser dialog)</option>
+        <option value="rewrite">Show in windows — rewrites the app's code (experimental)</option>
+      </select>
+      <div class="wp-hint">alert() always opens in a window of its own. confirm() and prompt() wait for an answer, so by default they show the browser's dialog. "Show in windows" rewrites apps from this site as they load so these two can use a window with real OK / Cancel buttons and an input field; anything it cannot rewrite still shows the browser's dialog. Applies to apps opened after you press Apply.</div>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn-s" onclick="closeSettingsApp()">Close</button>
+      <button type="button" class="btn-s" onclick="doExport()"><i class="fa fa-download"></i> Export</button>
+      <button type="button" class="btn-s" onclick="document.getElementById('imp-file').click()"><i class="fa fa-upload"></i> Import</button>
+      <input type="file" id="imp-file" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="doImport(this)">
+      <button type="button" class="btn-s" onclick="openModal('m-reset')"><i class="fa fa-redo"></i> Reset</button>
+      <button type="button" class="btn-s" onclick="closeSettingsApp();runSetupAgain()" style="margin-right:auto;"><i class="fa fa-wand-magic-sparkles"></i> Setup</button>
       <button type="button" class="btn-p" onclick="saveSettings()">Apply</button>
+      <button type="button" class="btn-s" onclick="closeSettingsApp()">Cancel</button>
     </div>
   </div>
 </div>
@@ -4958,7 +4772,7 @@ function applyThemeMix(th){
 }
 let _lastTheme;
 function applyThemeLook(){
-  if(!THEMES[S.theme])S.theme='default';
+  if(!THEMES[S.theme])S.theme=THEMES.defaultnewest?'defaultnewest':(THEMES.default?'default':Object.keys(THEMES)[0]);
   const th=S.theme,cfg=THEMES[th];
   const themeChanged=_lastTheme!==undefined&&_lastTheme!==th;
   _lastTheme=th;
@@ -9156,93 +8970,12 @@ function closeSettingsApp(){
   const ex=S.openWins.find(w=>w.url==='__settings__');
   if(ex)closeWin(ex.id);
 }
-let _setCat='wallpaper';
-function setSelectCat(cat,drill=true){
-  _setCat=cat;
-  const panel=document.getElementById('m-settings');if(!panel)return;
-  const titles={wallpaper:'Wallpaper & style',theme:'Theme & layout',display:'Display & cursor',account:'Account & security',sound:'Sound',datetime:'Date & time',apps:'Apps & effects',system:'System & backup'};
-  panel.querySelectorAll('.set-cat').forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
-  panel.querySelectorAll('.set-page').forEach(pg=>pg.classList.toggle('on',pg.dataset.page===cat));
-  const sres=document.getElementById('set-sres');if(sres)sres.classList.remove('on');
-  const t=document.getElementById('set-page-title');if(t)t.textContent=titles[cat]||'Settings';
-  const det=document.getElementById('set-detail');if(det)det.scrollTop=0;
-  if(drill)panel.classList.add('set-drilled');
-}
-function setRenderSearch(q){
-  const panel=document.getElementById('m-settings'),sres=document.getElementById('set-sres'),clr=document.getElementById('set-search-clr');
-  if(!panel||!sres)return;
-  const qq=q.trim().toLowerCase();
-  if(clr)clr.classList.toggle('on',!!qq);
-  if(!qq){setSelectCat(_setCat,false);return;}
-  panel.classList.add('set-drilled');
-  const t=document.getElementById('set-page-title');if(t)t.textContent='Search results';
-  panel.querySelectorAll('.set-page').forEach(pg=>pg.classList.remove('on'));
-  sres.innerHTML='';sres.classList.add('on');
-  const seen=new Set();
-  panel.querySelectorAll('.set-page').forEach(pg=>{
-    const cat=pg.dataset.page;
-    const catBtn=panel.querySelector('.set-cat[data-cat="'+cat+'"]');
-    const catName=catBtn?catBtn.querySelector('b').textContent:cat;
-    const icoHtml=catBtn?catBtn.querySelector('.set-cat-ico').outerHTML:'';
-    pg.querySelectorAll('.f-label, .set-card-t').forEach(el=>{
-      const txt=el.textContent.trim();
-      if(!txt||!txt.toLowerCase().includes(qq))return;
-      const key=cat+'|'+txt;if(seen.has(key))return;seen.add(key);
-      const item=document.createElement('button');item.type='button';item.className='set-sr-item';
-      item.innerHTML=icoHtml+'<div><b></b><span></span></div>';
-      item.querySelector('b').textContent=txt;
-      item.querySelector('span').textContent=catName;
-      item.onclick=()=>{
-        const si=document.getElementById('set-search');if(si)si.value='';
-        if(clr)clr.classList.remove('on');
-        setSelectCat(cat,true);
-        requestAnimationFrame(()=>{
-          el.scrollIntoView({block:'center',behavior:'smooth'});
-          el.classList.add('set-hl');
-          setTimeout(()=>el.classList.remove('set-hl'),1400);
-        });
-      };
-      sres.appendChild(item);
-    });
-  });
-  if(!sres.children.length){
-    const empty=document.createElement('div');empty.className='tm-empty';empty.textContent='No settings match "'+q.trim()+'".';
-    sres.appendChild(empty);
-  }
-}
 function initSettingsApp(winId){
   const host=document.getElementById('wfw-'+winId);
   const panel=document.getElementById('m-settings');
   if(!host||!panel)return;
   host.appendChild(panel);
   panel.style.display='flex';
-  if(!panel.dataset.wired){
-    panel.dataset.wired='1';
-    panel.querySelectorAll('.set-cat').forEach(b=>{
-      b.onclick=()=>{
-        const si=document.getElementById('set-search');if(si&&si.value){si.value='';}
-        setSelectCat(b.dataset.cat,true);
-      };
-    });
-    const back=document.getElementById('set-back');
-    if(back)back.onclick=()=>{
-      const si=document.getElementById('set-search');
-      if(si&&si.value){si.value='';setRenderSearch('');}
-      panel.classList.remove('set-drilled');
-    };
-    const si=document.getElementById('set-search'),clr=document.getElementById('set-search-clr');
-    if(si)si.addEventListener('input',()=>setRenderSearch(si.value));
-    if(clr)clr.onclick=()=>{if(si){si.value='';si.focus();}setRenderSearch('');};
-    if(window.ResizeObserver){
-      new ResizeObserver(()=>{
-        const w=panel.clientWidth;
-        if(w>0)panel.classList.toggle('set-narrow',w<660);
-      }).observe(panel);
-    }
-  }
-  const si=document.getElementById('set-search');if(si)si.value='';
-  setSelectCat(_setCat,false);
-  panel.classList.toggle('set-narrow',(panel.clientWidth||host.clientWidth||800)<660);
   populateSettingsModal();
 }
 function openTaskManager(){
