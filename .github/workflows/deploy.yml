@@ -42,12 +42,20 @@ jobs:
 
           accounts = {}
           current_account = None
+          skip_section = False
 
           with open("domains.txt", encoding="utf-8-sig") as f:
               for line_number, raw in enumerate(f, 1):
                   line = raw.strip()
 
                   if not line:
+                      continue
+
+                  # Recognize the # other section, whose domains are not deployed.
+                  if re.fullmatch(r"#\s*other\s*", line, re.IGNORECASE):
+                      skip_section = True
+                      current_account = None
+                      print("Skipping # other section", file=sys.stderr)
                       continue
 
                   # Recognize account headers.
@@ -61,6 +69,7 @@ jobs:
                       current_account = re.sub(
                           r"\s+", "", match.group(1)
                       ).capitalize()
+                      skip_section = False
 
                       accounts.setdefault(current_account, [])
                       print(f"Found account: {current_account}", file=sys.stderr)
@@ -68,6 +77,9 @@ jobs:
 
                   # Ignore other comments.
                   if line.startswith("#"):
+                      continue
+
+                  if skip_section:
                       continue
 
                   if current_account is None:

@@ -65,3 +65,5 @@ latertimesfivti1q.surge.sh
 du8ewu03urfdiw9304yheg.surge.sh
 nowitstimetono18289939292938293.surge.sh
 spidermanwebultispider963.surge.sh
+# Other
+mpcsim.is-my.app
