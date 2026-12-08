@@ -1000,12 +1000,39 @@ const DEFAULT_APPS = [
     resolution: 100
   },
   {
+    id: 'app-l2f',
+    name: 'Learn 2 Fly 1',
+    url: './ltf/1.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './ltf/1.html',
+    resolution: 100
+  },
+  {
     id: 'app-l2f2',
     name: 'Learn 2 Fly 2',
     url: './dm/index.html#/class/learn-2-fly-2',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: 'https://duckmath.com/lessons/learntofly2.webp',
+    resolution: 100
+  },
+  {
+    id: 'app-l2f3',
+    name: 'Learn 2 Fly 3',
+    url: './ltf/3.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './ltf/3.webp',
+    resolution: 100
+  },
+  {
+    id: 'app-l2fi',
+    name: 'Learn 2 Fly Idle',
+    url: './ltf/idle.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './ltf/idle.webp',
     resolution: 100
   },
   {
@@ -1105,6 +1132,24 @@ const DEFAULT_APPS = [
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './gus/index.jpg',
+    resolution: 100
+  },
+  {
+    id: 'app-mtd',
+    name: 'myTeardrop',
+    url: './mtd/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './mtd/index.webp',
+    resolution: 100
+  },
+  {
+    id: 'app-sr3d',
+    name: 'Snow Rider 3D',
+    url: './sr3d/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './sr3d/index.webp',
     resolution: 100
   },
 ];
