@@ -3360,7 +3360,7 @@ const SOUND_FILES={
   unlock:        'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/unlock.ogg',          // lock screen dismissed / logging in
   padlock:          'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/openpadlock.ogg',            // Open padlock screen
   lock:          'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/lock.ogg',            // Power > Lock
-  shutdown:      'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/shutdown.ogg',        // Power > Shut Down (plays with the outro video)
+  shutdown:      '',        // Power > Shut Down (plays with the outro video)
   startOpen:     'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/open_menu.ogg',      // Start screen / Menu panel opens
   startClose:    'https://cdn.jsdelivr.net/gh/fidgetsetc/mpcgamestore@main/sounds/close_menu.wav',     // Start screen / Menu panel closes
   appsOpen:      '',       // All apps list opens
@@ -8834,7 +8834,7 @@ SETUP_R.misc=function(body){
 /* ══════════════════════════════════
    SHUT DOWN — outro video, then the tab closes
 ══════════════════════════════════ */
-const OUTRO_VIDEO='./outro.mp4';   // put your outro video here (or change this path)
+const OUTRO_VIDEO='./shutdown.mp4';   // put your outro video here (or change this path)
 let shuttingDown=false;
 function shutDown(){
   if(shuttingDown)return;
@@ -8858,6 +8858,12 @@ function showShutdownScreen(){
     v.style.display='none';ov.classList.remove('playing');
     spin.style.display='none';txt.style.display='block';
     txt.textContent=' ';
+    if(window.parent&&window.parent!==window){
+      try{window.parent.postMessage('close-main','*');}catch(e){}
+      if(window.top&&window.top!==window&&window.top!==window.parent){
+        try{window.top.postMessage('close-main','*');}catch(e){}
+      }
+    }
     try{window.close();}catch(e){}
     // browsers only let scripts close tabs they opened, so fall back to a blank page
     setTimeout(()=>{location.replace('about:blank');},600);

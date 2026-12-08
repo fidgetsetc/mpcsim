@@ -170,6 +170,26 @@ function openMain() {
 }
 
   function closeMain() {
+    var fsEl =
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement;
+    if (fsEl) {
+      var exitFs =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.mozCancelFullScreen ||
+        document.msExitFullscreen;
+      if (exitFs) {
+        try {
+          var p = exitFs.call(document);
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } catch (e) {}
+      }
+    }
+    var fsPrompt = document.getElementById("fullscreen-return-prompt");
+    if (fsPrompt) fsPrompt.remove();
     if (!frame) return;
     frame.remove();
     frame = null;
