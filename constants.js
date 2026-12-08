@@ -252,6 +252,16 @@ const DEFAULT_APPS = [
     resolution: 100
   },
   {
+    id: 'app-go',
+    name: 'Game Opinion',
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSfjZnYM93PxxNjn5SyivWzGlcFKa5EHUdewHjrJq4qdlU5ydQ/viewform?usp=publish-editor',
+    icon: 'gear',
+    cat: 'Tools',
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/10782/10782398.png',
+    resolution: 100
+  },
+  
+  {
     id: 'app-ie',
     name: 'Internet',
     url: './browse/index.html',
