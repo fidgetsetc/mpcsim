@@ -314,7 +314,7 @@ const DEFAULT_APPS = [
     url: './read/index.html',
     icon: 'book',
     cat: 'Entertainment',
-    iconUrl: '',
+    iconUrl: './newimg/image4.png',
     resolution: 100
   },
 
@@ -343,7 +343,7 @@ const DEFAULT_APPS = [
     url: './extrawp/index.html',
     icon: 'image',
     cat: 'Tools',
-    iconUrl: '',
+    iconUrl: './newimg/image1.png',
     resolution: 100
   },
   {
@@ -352,7 +352,7 @@ const DEFAULT_APPS = [
     url: './plugins/index.html',
     icon: 'puzzle',
     cat: 'Tools',
-    iconUrl: '',
+    iconUrl: './newimg/image2.png',
     resolution: 100
   },
 
@@ -372,7 +372,7 @@ const DEFAULT_APPS = [
     url: '__desktop__',
     icon: 'desktop',
     cat: 'System',
-    iconUrl: '',
+    iconUrl: './desktop/index.png',
     resolution: 100
   },
   {
@@ -381,7 +381,7 @@ const DEFAULT_APPS = [
     url: '__terminal__',
     icon: 'terminal',
     cat: 'System',
-    iconUrl: '',
+    iconUrl: './console/index.webp',
     resolution: 100
   },
   {
@@ -389,7 +389,16 @@ const DEFAULT_APPS = [
     name:'Task Manager', 
     url:'__taskmgr__', 
     icon:'chart', 
-    cat:'System'
+    cat:'System',
+    iconUrl: './taskmgr/index.png'
+  },
+  {
+    id:'app-key', 
+    name:'Keyboard Shortcuts', 
+    url: './shortcut/index.html', 
+    icon:'chart', 
+    cat:'System',
+    iconUrl: './shortcut/index.webp'
   },
 
   /* ── Chat ── */
@@ -410,7 +419,7 @@ const DEFAULT_APPS = [
     url: '__physics__',
     icon: 'bolt',
     cat: 'Fun',
-    iconUrl: '',
+    iconUrl: './newimg/image3.png',
     resolution: 100
   },
   {

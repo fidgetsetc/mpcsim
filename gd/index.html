@@ -332,10 +332,47 @@ to{transform:translateX(-50%);}
 }
 
 #app{
+position:fixed;
+inset:0;
+}
+
+#logoDock{display:none !important;}
+
+/* ---- full-screen loader (covers the game until its own loading screen) ---- */
+#loader{
+position:fixed;
+inset:0;
+z-index:5;
 display:flex;
 flex-direction:column;
-height:100vh;
+align-items:center;
+justify-content:center;
+gap:34px;
+opacity:0;
+pointer-events:none;
+transition:opacity .45s linear;
 }
+
+#loader.in{opacity:1;}
+
+#loader.done{
+opacity:0;
+transition:opacity .6s linear;
+}
+
+#loaderLogo{
+max-height:200px;
+max-width:70vw;
+width:auto;
+height:auto;
+}
+
+#loader .abtrack{width:min(46vw,420px);height:10px;}
+#loader .abfill{transition:width .15s;}
+#loader .ablabel{width:100px;font-size:11px;}
+#loader .abpct{font-size:12px;}
+
+
 
 #logoDock{
 flex:0 0 auto;
@@ -356,22 +393,18 @@ height:auto;
 }
 
 #stage{
-flex:1 1 auto;
-min-height:0;
-display:flex;
-justify-content:center;
-align-items:center;
-transform:translateY(-170%);
-transition:transform .55s cubic-bezier(.2,.85,.25,1);
+position:fixed;
+inset:0;
+z-index:0;
 }
 
-#stage.in{transform:translateY(0);}
-
 canvas{
-max-width:96vw;
-max-height:100%;
-width:auto;
-height:auto;
+position:absolute;
+inset:0;
+max-width:none;
+max-height:none;
+width:100%;
+height:100%;
 background:#000;
 image-rendering:pixelated;
 outline:none;
@@ -381,23 +414,29 @@ touch-action:none;
 }
 
 #midbar{
-flex:0 0 auto;
+position:fixed;
+right:8px;
+bottom:8px;
+z-index:6;
 display:flex;
 align-items:center;
-justify-content:center;
 gap:12px;
-padding:8px 0 6px;
+padding:6px 8px;
 font-size:12px;
 color:#aaa;
+background:rgba(0,0,0,.45);
+border-radius:6px;
 opacity:0;
-transform:translateY(120%);
-transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .45s;
+pointer-events:none;
+transition:opacity .45s;
 }
 
 #midbar.in{
-opacity:1;
-transform:translateY(0);
+opacity:.35;
+pointer-events:auto;
 }
+
+#midbar.in:hover{opacity:1;}
 
 #bars{
 display:flex;
@@ -496,7 +535,11 @@ flex:0 0 auto;
 }
 
 #console{
-flex:0 0 auto;
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:7;
 height:18vh;
 min-height:90px;
 max-height:200px;
@@ -554,7 +597,8 @@ transform:translateY(-13vh) scale(.32);
 }
 
 #loadFly{
-margin-bottom:30vh;
+margin-top:auto;
+margin-bottom:0;
 cursor:pointer;
 user-select:none;
 -webkit-tap-highlight-color:transparent;
@@ -614,6 +658,43 @@ width:100%;
 height:100%;
 }
 
+
+#resPicker{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+margin-top:clamp(36px,7vh,72px);
+margin-bottom:14vh;
+padding:0 12px;
+text-align:center;
+font-size:12px;
+color:#bbb;
+}
+#resPicker label{display:flex;align-items:center;gap:8px;}
+#resPicker select{
+background:#111;
+color:#eee;
+border:1px solid #555;
+border-radius:5px;
+font:inherit;
+font-size:13px;
+padding:5px 8px;
+cursor:pointer;
+}
+#resPicker select:focus{outline:1px solid #8cf;}
+#resWarn{
+display:none;
+max-width:min(92vw,420px);
+background:#2a1c00;
+border:1px solid #c80;
+color:#ffd9a0;
+border-radius:6px;
+padding:6px 10px;
+line-height:1.35;
+}
+#resWarn.on{display:block;}
+
 #errOverlay{
 position:fixed;
 left:50%;
@@ -640,8 +721,6 @@ display:block;
 <body>
 
 <div id="errOverlay" role="alert"></div>
-<div id="bg"></div>
-
 <div id="app">
 
 <div id="logoDock">
@@ -652,7 +731,16 @@ display:block;
 <canvas id="canvas" width="1920" height="1080"></canvas>
 </div>
 
-<div id="midbar">
+<div id="loader">
+
+<div id="bg"></div>
+
+<img id="loaderLogo" src="ref/logo.png" alt="logo" onerror="this.style.display='none'">
+
+<p>This will take a while. Once it loads once, it takes shorter time next time.</p>
+<p>On MPCSim, you can select 'hide' or '-' to hide the game while it loads.</p>
+
+<div id="loaderBars">
 
 <div id="bars">
 
@@ -681,6 +769,12 @@ display:block;
 <span class="abpct" id="bootPct">0%</span>
 </div>
 
+</div>
+
+</div>
+
+<div id="midbar">
+
 <div id="fps">
 <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
 <rect x="1.2" y="2" width="13.6" height="9" rx="1.6" fill="none" stroke="#888" stroke-width="1.4"/>
@@ -690,13 +784,8 @@ display:block;
 <span id="fpsval">-- fps</span>
 </div>
 
-<button id="fsBtn" type="button">Fullscreen</button>
 
-<button id="clearBtn" type="button" title="Delete saved progress and login">
-Clear cache
-</button>
-
-<span id="credit">from bog, &lt;3</span>
+<span id="credit">from bog, &lt;3, tweaked by MPCSim</span>
 
 </div>
 
@@ -713,6 +802,19 @@ Clear cache
 <div id="loadFly">
 <img src="ref/load.png" alt="load"
 onerror="this.parentElement.textContent='LOADING…';this.remove()">
+</div>
+
+<div id="resPicker">
+<label for="resSel">Resolution
+<select id="resSel">
+<option value="1024x576">1024 x 576</option>
+<option value="1280x720">1280 x 720</option>
+<option value="1366x768">1366 x 768</option>
+<option value="1600x900">1600 x 900</option>
+<option value="1920x1080" selected>1920 x 1080</option>
+</select>
+</label>
+<div id="resWarn" role="alert"></div>
 </div>
 
 </div>
@@ -1229,9 +1331,27 @@ boot.classList.add('done');
 setTimeout(function(){
 boot.style.display='none';
 },520);
+
+gdRevealLoader();
+}
+
+var gdRevealTimer=null;
+
+function gdRevealLoader(){
+
+var ld=document.getElementById('loader');
+
+if(ld)ld.classList.add('done');
+
+setTimeout(function(){
+if(ld&&ld.classList.contains('done'))ld.style.display='none';
+},700);
 }
 
 function setProgress(p,exact){
+
+if(p>=92&&!gdRevealTimer&&!gdProgDone)
+gdRevealTimer=setTimeout(gdRevealLoader,3000);
 
 if(gdProgDone&&p<100)
 return;
@@ -1280,6 +1400,18 @@ if(boot){
 
 boot.classList.remove('on');
 boot.classList.remove('done');
+}
+
+var ld2=document.getElementById('loader');
+
+if(ld2){
+ld2.style.display='';
+ld2.classList.remove('done');
+}
+
+if(gdRevealTimer){
+clearTimeout(gdRevealTimer);
+gdRevealTimer=null;
 }
 
 setAssetBar(
@@ -2030,7 +2162,152 @@ say(
 }
 };
 
+
+var GD_RES=[[1024,576],[1280,720],[1366,768],[1600,900],[1920,1080]];
+var GD_RES_WARN=1.25;
+
+function gdResParse(v){
+var m=/^(\d+)x(\d+)$/.exec(v||'');
+if(!m)return null;
+for(var i=0;i<GD_RES.length;i++)
+if(GD_RES[i][0]==+m[1]&&GD_RES[i][1]==+m[2])return GD_RES[i];
+return null;
+}
+
+function gdResTooBig(r){
+return r[0]>window.innerWidth*GD_RES_WARN||
+r[1]>window.innerHeight*GD_RES_WARN;
+}
+
+function gdResSelected(){
+var sel=document.getElementById('resSel');
+return gdResParse(sel&&sel.value)||[1920,1080];
+}
+
+var GD_BASE_W=1920,GD_BASE_H=1080;
+
+(function(){
+var hooked=false;
+window.__gdInstallResScale=function(){
+if(hooked)return;
+hooked=true;
+var gameCanvas=document.getElementById('canvas');
+function wrapProto(Proto){
+if(!Proto)return;
+var origBind=Proto.bindFramebuffer;
+var origViewport=Proto.viewport;
+var origScissor=Proto.scissor;
+var origBlit=Proto.blitFramebuffer;
+if(origBind){
+Proto.bindFramebuffer=function(target,fb){
+if(this.canvas===gameCanvas&&(target===0x8D40||target===0x8CA9)){
+this.__gdDrawFbo=fb||null;
+}
+return origBind.call(this,target,fb);
+};
+}
+if(origViewport){
+Proto.viewport=function(x,y,w,h){
+if(this.canvas===gameCanvas&&!this.__gdDrawFbo){
+var dw=this.drawingBufferWidth,dh=this.drawingBufferHeight;
+if(dw!==GD_BASE_W||dh!==GD_BASE_H){
+var sx=dw/GD_BASE_W,sy=dh/GD_BASE_H;
+x=Math.round(x*sx);
+y=Math.round(y*sy);
+w=w>0?Math.max(1,Math.round(w*sx)):0;
+h=h>0?Math.max(1,Math.round(h*sy)):0;
+}
+}
+return origViewport.call(this,x,y,w,h);
+};
+}
+if(origScissor){
+Proto.scissor=function(x,y,w,h){
+if(this.canvas===gameCanvas&&!this.__gdDrawFbo){
+var dw=this.drawingBufferWidth,dh=this.drawingBufferHeight;
+if(dw!==GD_BASE_W||dh!==GD_BASE_H){
+var sx=dw/GD_BASE_W,sy=dh/GD_BASE_H;
+x=Math.round(x*sx);
+y=Math.round(y*sy);
+w=w>0?Math.max(1,Math.round(w*sx)):0;
+h=h>0?Math.max(1,Math.round(h*sy)):0;
+}
+}
+return origScissor.call(this,x,y,w,h);
+};
+}
+if(origBlit){
+Proto.blitFramebuffer=function(sx0,sy0,sx1,sy1,dx0,dy0,dx1,dy1,mask,filter){
+if(this.canvas===gameCanvas&&!this.__gdDrawFbo){
+var dw=this.drawingBufferWidth,dh=this.drawingBufferHeight;
+if(dw!==GD_BASE_W||dh!==GD_BASE_H){
+var sx=dw/GD_BASE_W,sy=dh/GD_BASE_H;
+dx0=Math.round(dx0*sx);
+dy0=Math.round(dy0*sy);
+dx1=Math.round(dx1*sx);
+dy1=Math.round(dy1*sy);
+}
+}
+return origBlit.call(this,sx0,sy0,sx1,sy1,dx0,dy0,dx1,dy1,mask,filter);
+};
+}
+}
+if(window.WebGL2RenderingContext)wrapProto(WebGL2RenderingContext.prototype);
+if(window.WebGLRenderingContext)wrapProto(WebGLRenderingContext.prototype);
+};
+})();
+
+function gdResApply(){
+if(window.__gdInstallResScale)window.__gdInstallResScale();
+var r=gdResSelected();
+var c=document.getElementById('canvas');
+if(c&&(c.width!==r[0]||c.height!==r[1])){
+c.width=r[0];
+c.height=r[1];
+}
+return r;
+}
+
+function gdResUpdateUI(){
+var sel=document.getElementById('resSel');
+var warn=document.getElementById('resWarn');
+if(!sel||!warn)return;
+for(var i=0;i<sel.options.length;i++){
+var o=sel.options[i];
+var p=gdResParse(o.value);
+var base=p[0]+' x '+p[1];
+o.textContent=gdResTooBig(p)?'\u26A0 '+base:base;
+}
+var r=gdResSelected();
+if(gdResTooBig(r)){
+warn.textContent=
+'Warning: '+r[0]+' x '+r[1]+' is much larger than your window ('+
+window.innerWidth+' x '+window.innerHeight+
+'). It may run slowly and the game will be scaled down to fit.';
+warn.classList.add('on');
+}else{
+warn.textContent='';
+warn.classList.remove('on');
+}
+}
+
+(function(){
+var sel=document.getElementById('resSel');
+if(!sel)return;
+try{
+var saved=gdResParse(localStorage.getItem('gdResolution'));
+if(saved)sel.value=saved[0]+'x'+saved[1];
+}catch(e){}
+sel.addEventListener('change',function(){
+try{localStorage.setItem('gdResolution',sel.value);}catch(e){}
+gdResUpdateUI();
+});
+window.addEventListener('resize',gdResUpdateUI);
+gdResUpdateUI();
+})();
+
 var started=false;
+
 
 function gdStart(){
 
@@ -2038,6 +2315,12 @@ if(started)
 return;
 
 started=true;
+
+gdResApply();
+window.__gdResolution=gdResSelected();
+
+var rp=document.getElementById('resPicker');
+if(rp)rp.style.visibility='hidden';
 
 window.__gdLoadStarted=true;
 
@@ -2088,7 +2371,7 @@ document.getElementById(
 
 setTimeout(function(){
 document.getElementById(
-'stage'
+'loader'
 ).classList.add('in');
 },430);
 
@@ -2182,6 +2465,7 @@ function(e){
 
 if(
 !started&&
+!(e.target&&e.target.closest&&e.target.closest('#resPicker'))&&
 (
 e.code==='Space'||
 e.code==='Enter'||
@@ -2249,9 +2533,9 @@ const r=el.getBoundingClientRect();
 const x=Math.max(
 0,
 Math.min(
-1919,
+(GD_BASE_W-1),
 Math.round(
-(e.clientX-r.left)*1920/r.width
+(e.clientX-r.left)*GD_BASE_W/r.width
 )
 )
 );
@@ -2259,9 +2543,9 @@ Math.round(
 const y=Math.max(
   0,
   Math.min(
-    1079,
+    (GD_BASE_H-1),
     Math.round(
-      (e.clientY-r.top)*1080/r.height
+      (e.clientY-r.top)*GD_BASE_H/r.height
     )
   )
 );
@@ -2774,9 +3058,9 @@ var r=el.getBoundingClientRect();
 var x=Math.max(
 0,
 Math.min(
-1919,
+(GD_BASE_W-1),
 Math.round(
-(t.clientX-r.left)*1920/r.width
+(t.clientX-r.left)*GD_BASE_W/r.width
 )
 )
 );
@@ -2784,9 +3068,9 @@ Math.round(
 var y=Math.max(
 0,
 Math.min(
-1079,
+(GD_BASE_H-1),
 Math.round(
-(t.clientY-r.top)*1080/r.height
+(t.clientY-r.top)*GD_BASE_H/r.height
 )
 )
 );

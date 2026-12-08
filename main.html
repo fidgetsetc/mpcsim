@@ -3210,6 +3210,9 @@ function cacheAsset(url){
 function getCachedAsset(url){
   return ASSET_CACHE.has(url)?ASSET_CACHE.get(url):url;
 }
+/* App icons with no custom iconUrl use this image instead of a FontAwesome glyph (themes keep their own icons) */
+const GENERIC_APP_ICON='./generic/image1.png';
+function appIconUrl(app){return (app&&app.iconUrl)||GENERIC_APP_ICON;}
 
 /* ══════════════════════════════════
    ICON DEFINITIONS  (FA class strings)
@@ -3292,6 +3295,9 @@ function makeFaIconEl(app, size='medium') {
 // If an <img> icon fails to load, swap it for a FontAwesome <i> built by mk() (no broken image / alt text)
 function iconFallback(img, mk, onFail) {
   img.onerror = () => {
+    // a custom icon that fails to load is swapped for the generic app icon first; only if that fails too, the FA glyph is used
+    const cur = img.getAttribute('src');
+    if (cur !== GENERIC_APP_ICON && cur !== getCachedAsset(GENERIC_APP_ICON)) { img.src = getCachedAsset(GENERIC_APP_ICON); return; }
     img.onerror = null;
     if (!img.parentNode) return;
     const el = mk();
@@ -3301,10 +3307,10 @@ function iconFallback(img, mk, onFail) {
   };
 }
 function makeIconEl(app, size='medium', onFail) {
-  if (app && app.iconUrl) {
+  {
     const img = document.createElement('img');
     iconFallback(img, () => makeFaIconEl(app, size), onFail);
-    img.src = getCachedAsset(app.iconUrl);
+    img.src = getCachedAsset(appIconUrl(app));
     img.alt = app.name || '';
     img.style.cssText = 'pointer-events:none;object-fit:contain;';
     if (size === 'small')       { img.style.width = '22px'; img.style.height = '22px'; }
@@ -3317,7 +3323,6 @@ function makeIconEl(app, size='medium', onFail) {
     else                        { img.style.width = '36px'; img.style.height = '36px'; }
     return img;
   }
-  return makeFaIconEl(app, size);
 }
 
 
@@ -5081,14 +5086,11 @@ function doUnlock(){
 }
 function w7Icon(app,small){
   const wrap=document.createElement('div');wrap.className='w7-ico';
-  if(app&&app.iconUrl){
+  {
     const img=document.createElement('img');
     iconFallback(img,()=>{const f=document.createElement('i');f.className=faForKey((app&&app.icon)||'globe');return f;});
-    img.src=getCachedAsset(app.iconUrl);
+    img.src=getCachedAsset(appIconUrl(app));
     wrap.appendChild(img);
-  }else{
-    wrap.classList.add('w7-ico-fa');
-    const ico=document.createElement('i');ico.className=faForKey((app&&app.icon)||'globe');wrap.appendChild(ico);
   }
   return wrap;
 }
@@ -5450,9 +5452,9 @@ function lgDockMove(id,beforeId){
 }
 function lgIcon(app){
   const iw=document.createElement('div');iw.className='w11-pin-icon';
-  iw.style.background=app.iconUrl?'transparent':S.accent;
+  iw.style.background=appIconUrl(app)?'transparent':S.accent;
   const ico=makeIconEl(app,'medium',()=>{iw.style.background=S.accent;});
-  if(!app.iconUrl)ico.className+=' tile-fa';
+  ;
   iw.appendChild(ico);return iw;
 }
 function lgOpen(app){
@@ -5619,8 +5621,8 @@ function renderPinnedGrid(){
     const el=document.createElement('div');el.className='w11-pin-item';
     el.style.animation=`tile-pop .2s cubic-bezier(.2,.8,.4,1) ${Math.min(idx*22,350)}ms both`;idx++;
     const iw=document.createElement('div');iw.className='w11-pin-icon';
-    iw.style.background=app.iconUrl?'transparent':getTileColor(td);
-    const ico=makeIconEl(app,'medium',()=>{iw.style.background=getTileColor(td);});if(!app.iconUrl)ico.className+=' tile-fa';
+    iw.style.background=appIconUrl(app)?'transparent':getTileColor(td);
+    const ico=makeIconEl(app,'medium',()=>{iw.style.background=getTileColor(td);});;
     iw.appendChild(ico);
     const nm=document.createElement('div');nm.className='w11-pin-name';nm.textContent=app.name;
     el.appendChild(iw);el.appendChild(nm);
@@ -5665,7 +5667,7 @@ function makeTileEl(td,app){
     const iw=document.createElement('div');iw.style.cssText='pointer-events:none;display:flex;align-items:center;justify-content:center;';
     const iconSize = td.size==='small'?'small':td.size==='large'?'large':td.size==='wide'?'wide':'medium';
     const iconNode = makeIconEl(app, iconSize);
-    if (!app.iconUrl) iconNode.className += ' tile-fa';
+    
     iw.appendChild(iconNode);el.appendChild(iw);
   }
   const nm=document.createElement('div');nm.className='tile-name';nm.textContent=app.name;
@@ -5828,8 +5830,8 @@ function renderDesktopIcons(){
     el.style.left=di[kx]+'px';el.style.top=di[ky]+'px';
     el.style.animation=`icon-in .2s ease ${idx*40}ms both`;
     const iw=document.createElement('div');iw.className='di-icon-wrap';
-    iw.style.background=app.iconUrl?'transparent':S.accent;
-    iw.style.borderRadius=app.iconUrl?'4px':'0';
+    iw.style.background=appIconUrl(app)?'transparent':S.accent;
+    iw.style.borderRadius=appIconUrl(app)?'4px':'0';
     const ico=makeIconEl(app,'di',()=>{iw.style.background=S.accent;iw.style.borderRadius='0';});iw.appendChild(ico);
     const lbl=document.createElement('div');lbl.className='di-label';
     if(S.theme==='defaultnewest'){const t=document.createElement('span');t.className='dn-dmq';t.textContent=app.name;lbl.appendChild(t);}
@@ -5996,10 +5998,10 @@ function renderAppsWin7Content(category){
     // Icon
     const iconWrap=document.createElement('div');
     iconWrap.style.cssText='width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;';
-    if(app.iconUrl){
+    if(true){
       const img=document.createElement('img');
       iconFallback(img,()=>{const f=document.createElement('i');f.className=faForKey(app.icon||'globe');f.style.fontSize='11px';return f;});
-      img.src=getCachedAsset(app.iconUrl);
+      img.src=getCachedAsset(appIconUrl(app));
       img.style.cssText='width:100%;height:100%;object-fit:contain;';
       iconWrap.appendChild(img);
     }else{
@@ -6034,8 +6036,8 @@ function renderAppsGrid(filter){
   S.apps.filter(a=>!q||a.name.toLowerCase().includes(q)||a.cat.toLowerCase().includes(q)).forEach(app=>{
     const el=document.createElement('div');el.className='app-entry';
     const iw=document.createElement('div');iw.className='ae-icon-wrap';
-    iw.style.background=app.iconUrl?'transparent':S.accent;
-    iw.style.borderRadius=app.iconUrl?'4px':'0';
+    iw.style.background=appIconUrl(app)?'transparent':S.accent;
+    iw.style.borderRadius=appIconUrl(app)?'4px':'0';
     const ico=makeIconEl(app,'ae',()=>{iw.style.background=S.accent;iw.style.borderRadius='0';});iw.appendChild(ico);
     const nm=document.createElement('div');nm.className='ae-name';nm.textContent=app.name;
     const ct=document.createElement('div');ct.className='ae-cat';ct.textContent=app.cat;
@@ -7964,6 +7966,24 @@ function grubKey(e){
 }
 function bootShow(id){document.querySelectorAll('.boot-screen').forEach(e=>e.classList.toggle('on',e.id===id));bootStartVideo.style.display='none';bootVideo.style.display='none';bootEndVideo.style.display='none';}
 function bootSleep(ms){return new Promise(r=>setTimeout(r,ms));}
+/* ── New apps since last use: compare the app list against the one saved last time (no saved list = first run, no notification) ── */
+const KNOWN_APPS_KEY='mpc_known_apps';
+function readKnownApps(){try{const d=localStorage.getItem(KNOWN_APPS_KEY);if(d===null)return null;const a=JSON.parse(d);return Array.isArray(a)?a:null;}catch(e){return null;}}
+function saveKnownApps(){if(BOOT.guest)return;try{localStorage.setItem(KNOWN_APPS_KEY,JSON.stringify(S.apps.map(a=>a.id)));}catch(e){}}
+function announceNewApps(){
+  if(BOOT.guest)return;
+  const prev=readKnownApps();
+  if(prev){
+    const seen=new Set(prev);
+    const fresh=S.apps.filter(a=>a&&a.id&&!seen.has(a.id));
+    if(fresh.length){
+      const names=fresh.map(a=>a.name||'App'),shown=names.slice(0,5).join(', ')+(names.length>5?' and '+(names.length-5)+' more':'');
+      notify((fresh.length===1?'New app added: ':fresh.length+' new apps added: ')+shown,8000);
+    }
+  }
+  saveKnownApps();
+  addEventListener('pagehide',saveKnownApps);   // apps the person adds/installs themselves count as known next time
+}
 function bootFinish(){
   if(bootPhase==='done')return;
   bootEndPlaying=false;
@@ -7974,6 +7994,7 @@ function bootFinish(){
   try{maybeStartSetup();}catch(e){console.error('setup wizard',e);}   // first-run setup wizard (covers the screen before the boot overlay fades)
   scheduleIconInvert();
   bootLaunchOneApp();
+  try{announceNewApps();}catch(e){console.error('new apps check',e);}
   setTimeout(flushNotifs,700);
   try{bootStartVideo.pause();}catch(e){}try{bootVideo.pause();}catch(e){}try{bootEndVideo.pause();}catch(e){}
   bootEl.classList.add('boot-out');bootEl.classList.remove('playing');
@@ -8009,7 +8030,7 @@ async function bootPreload(){
   const addTo=(list,u)=>{if(!PRELOAD.skip(u)&&!cur.includes(u)&&!rest.includes(u))list.push(u);};
   addTo(cur,S.desktopBgImage);addTo(cur,S.startBgImage);addTo(cur,S.profilePic);
   if(!S.lite){   // performance mode: skip the app icons, the wallpaper presets and the videos (they load when needed)
-    S.apps.forEach(a=>addTo(rest,a.iconUrl));
+    S.apps.forEach(a=>addTo(rest,appIconUrl(a)));
     WALLPAPER_PRESETS.forEach(p=>addTo(rest,p.url));
   }
   const sounds=[...new Set(Object.values(SOUND_FILES).filter(Boolean))];
@@ -10040,6 +10061,150 @@ function renderW10Left(filter){
   document.getElementById('tb-search').closest('#taskbar').addEventListener('mousedown',e=>{if(e.target!==inp&&inp.value){inp.value='';}});
 })();
 </script>
+<script id="shortcuts-script">
+/* ══════════════════════════════════
+   KEYBOARD SHORTCUTS  (all use Alt+Shift)
+   L  Lock                    R  Rotate screen (0/90/180/270)     I  Invert colors
+   C  Close app (top window)
+   Enter+1  Open Setup        Enter+2  Close Setup
+   Enter+3  show service keys; Enter+3+(1-8) stops that service
+   Keys are matched by physical key (e.code) so Option/Shift characters on Mac don't matter.
+══════════════════════════════════ */
+(function(){
+  let enterHeld=false,svcMenuOn=false,rot=0,inverted=false;
+  const root=document.documentElement;
+
+  function applyScreenFx(){
+    const w=window.innerWidth,h=window.innerHeight;
+    root.style.filter=inverted?'invert(1) hue-rotate(180deg)':'';
+    if(rot===0){
+      ['position','top','left','width','height','transform','transformOrigin'].forEach(p=>root.style[p]='');
+      return;
+    }
+    root.style.position='fixed';root.style.top='0';root.style.left='0';root.style.transformOrigin='0 0';
+    if(rot===180){root.style.width=w+'px';root.style.height=h+'px';root.style.transform=`translate(${w}px,${h}px) rotate(180deg)`;}
+    else if(rot===90){root.style.width=h+'px';root.style.height=w+'px';root.style.transform=`translate(${w}px,0) rotate(90deg)`;}
+    else{root.style.width=h+'px';root.style.height=w+'px';root.style.transform=`translate(0,${h}px) rotate(-90deg)`;}
+  }
+  window.addEventListener('resize',()=>{if(rot)applyScreenFx();});
+
+  function toast(msg){try{notify(msg);}catch(e){}}
+  const ready=()=>typeof bootPhase!=='undefined'&&bootPhase==='done';
+  const locked=()=>typeof currentView!=='undefined'&&currentView==='lock';
+
+  /* corner overlay listing service keys */
+  let menu=null;
+  function showSvcMenu(){
+    if(!menu){
+      menu=document.createElement('div');
+      menu.style.cssText='position:fixed;top:12px;right:12px;z-index:2147483000;background:rgba(0,0,0,.85);color:#fff;font:12px/1.6 "Segoe UI",sans-serif;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:6px;pointer-events:none;min-width:210px';
+      document.body.appendChild(menu);
+    }
+    menu.innerHTML='<div style="font-weight:600;margin-bottom:4px">Close a service</div>'+
+      SVC.defs.map((d,i)=>`<div style="${SVC.on[d.id]?'':'opacity:.45;text-decoration:line-through'}"><b>${i+1}</b> &nbsp;${d.name}</div>`).join('')+
+      '<div style="opacity:.6;margin-top:4px">Hold Alt+Shift+Enter+3, then press a number</div>';
+    menu.style.display='block';svcMenuOn=true;
+  }
+  function hideSvcMenu(){if(menu)menu.style.display='none';svcMenuOn=false;}
+
+  function closeTopApp(){
+    let top=null,z=-1;
+    S.openWins.forEach(w=>{
+      const el=document.getElementById(w.id);
+      if(!el||w.minimized||el.classList.contains('win-closing'))return;
+      const zi=parseInt(el.style.zIndex)||1;
+      if(zi>=z){z=zi;top=w;}
+    });
+    if(top)closeWin(top.id);else toast('No app to close');
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter')enterHeld=true;
+    if(!e.altKey||!e.shiftKey||e.ctrlKey||e.metaKey)return;
+    const c=e.code;
+    const handled=['KeyL','KeyR','KeyI','KeyC','Enter','NumpadEnter'].includes(c)||(enterHeld&&/^(Digit|Numpad)\d$/.test(c));
+    if(!handled)return;
+    e.preventDefault();e.stopPropagation();
+    if(e.repeat)return;
+    if(c==='Enter'||c==='NumpadEnter')return;
+    if(!ready())return;
+
+    if(c==='KeyR'){rot=(rot+90)%360;applyScreenFx();return;}
+    if(c==='KeyI'){inverted=!inverted;applyScreenFx();return;}
+    if(c==='KeyL'){if(!locked())powerLock();return;}
+
+    // everything below could bypass the lock screen, so it is blocked while locked
+    if(locked())return;
+    if(c==='KeyC'){closeTopApp();return;}
+
+    if(enterHeld){
+      const n=c.replace(/\D/g,'');
+      if(svcMenuOn&&n!=='3'){            // 3 is held: the number picks a service
+        const d=SVC.defs[+n-1];
+        if(d){
+          if(SVC.on[d.id]){SVC.stop(d.id);toast(d.name+' stopped');}
+          else toast(d.name+' is already stopped');
+          showSvcMenu();
+        }
+      }else if(n==='1'){
+        if(SETUP.running)toast('Setup is already open');
+        else if(typeof BOOT!=='undefined'&&(BOOT.guest||BOOT.oneApp))toast('Setup is unavailable in this session');
+        else runSetupAgain();
+      }else if(n==='2'){
+        if(SETUP.running){setupLeave();setupFinish(true);}
+      }else if(n==='3'){
+        showSvcMenu();
+      }
+    }
+  },true);
+
+  document.addEventListener('keyup',e=>{
+    if(e.key==='Enter'){enterHeld=false;hideSvcMenu();}
+    if(e.code==='Digit3'||e.code==='Numpad3'||e.key==='Alt'||e.key==='Shift')hideSvcMenu();
+  },true);
+  window.addEventListener('blur',()=>{enterHeld=false;hideSvcMenu();});
+})();
+
+/* ══════════════════════════════════
+   SHORTCUTS REGISTRY + BRIDGE  (feeds the Shortcuts app)
+   window.SHORTCUTS.register('Group',{keys:['Ctrl','K'],desc:'Do thing',sub:'optional detail'}) -> id
+   window.SHORTCUTS.unregister(id)      window.SHORTCUTS.list() -> [{g,items:[{k,d,s}]}]
+   The Shortcuts app (any origin, loaded in a window) sends {type:'shortcuts:hello'} and gets back
+   {type:'shortcuts:list',groups,services}. Open apps are re-sent the list whenever it or a service changes.
+══════════════════════════════════ */
+(function(){
+  const items=[];let nid=1;
+  const SH=window.SHORTCUTS={
+    register(g,o){const id=nid++;items.push({id,g:String(g),k:(o.keys||[]).map(String),d:String(o.desc||''),s:String(o.sub||'')});push();return id;},
+    unregister(id){const n=items.findIndex(x=>x.id===id);if(n>=0){items.splice(n,1);push();}},
+    list(){const m=new Map();items.forEach(x=>{if(!m.has(x.g))m.set(x.g,[]);m.get(x.g).push({k:x.k,d:x.d,s:x.s});});return [...m].map(([g,i])=>({g,items:i}));},
+    services(){return SVC.defs.map((d,n)=>({n:n+1,name:d.name,on:!!SVC.on[d.id]}));},
+    payload(){return {type:'shortcuts:list',groups:SH.list(),services:SH.services()};},
+  };
+  function push(){
+    const m=SH.payload();
+    document.querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage(m,'*');}catch(e){}});
+  }
+  SVC.subs.add(push);
+  window.addEventListener('message',e=>{
+    const d=e.data;if(!d||typeof d!=='object'||d.type!=='shortcuts:hello')return;
+    try{e.source.postMessage(SH.payload(),'*');}catch(_){}
+  });
+  const AS=['Alt','Shift'];
+  SH.register('Screen',{keys:[...AS,'L'],desc:'Lock',sub:'Show the lock screen'});
+  SH.register('Screen',{keys:[...AS,'R'],desc:'Rotate screen',sub:'Cycles 0°, 90°, 180°, 270°'});
+  SH.register('Screen',{keys:[...AS,'I'],desc:'Invert',sub:'Toggle inverted colors'});
+  SH.register('Apps',{keys:[...AS,'C'],desc:'Close app',sub:'Closes the top-most open window'});
+  SH.register('Setup',{keys:[...AS,'Enter','1'],desc:'Open Setup',sub:'Runs the setup wizard again'});
+  SH.register('Setup',{keys:[...AS,'Enter','2'],desc:'Close Setup',sub:'Leaves setup without the confirm dialog'});
+  SH.register('Services',{keys:[...AS,'Enter','3'],desc:'Show service keys',sub:'Lists the services in the screen corner'});
+  SH.register('Services',{keys:[...AS,'Enter','3','1–'+SVC.defs.length],desc:'Close a service',sub:'Hold 3, then press the service’s number'});
+  SH.register('System',{keys:['Ctrl','Shift','Esc'],desc:'Task Manager',sub:'Also Ctrl+Alt+Shift+M'});
+  SH.register('System',{keys:['Ctrl','Alt','V'],desc:'Clipboard panel',sub:'Toggles the clipboard history'});
+  if(!(typeof BOOT!=='undefined'&&BOOT.oneApp))SH.register('System',{keys:['F1'],desc:'Settings',sub:'Opens the settings window'});
+  SH.register('System',{keys:['Esc'],desc:'Dismiss',sub:'Closes menus, dialogs and the Start screen'});
+})();
+</script>
 <script id="ipados-theme-script">
 /* ═══════════════════════════════════════════════════════════════
    iPadOS theme + maximized-apps mode
@@ -10068,10 +10233,10 @@ window.ipHome=ipHome;
 /* ── App Library ── */
 const AL={open:null};
 function ipIcon(app){
-  const w=document.createElement('div');w.className='ip-ico'+(app.iconUrl?' ip-img':'');
-  w.style.background=app.iconUrl?'transparent':S.accent;
+  const w=document.createElement('div');w.className='ip-ico ip-img';
+  w.style.background=appIconUrl(app)?'transparent':S.accent;
   const ico=makeIconEl(app,'medium',()=>{w.style.background=S.accent;w.classList.remove('ip-img');});
-  if(!app.iconUrl)ico.className+=' tile-fa';
+  ;
   w.appendChild(ico);return w;
 }
 function ipSuggest(all){

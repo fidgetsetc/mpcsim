@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortcuts</title>
+<meta name="claude:search" content="A keyboard shortcuts reference for MPCSim. Lists the Alt+Shift shortcuts for locking, rotating, inverting, opening and closing Setup, stopping services and closing apps, with a filter box. Also known as a cheat sheet or keybinds list.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1b1f24;--muted:#5d6670;--line:#d9dde2;--key:#e9ecf0;--keyb:#c4cad1;--accent:#0078d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181d;--card:#1f242b;--text:#eceff3;--muted:#9aa4af;--line:#323a43;--key:#2c333b;--keyb:#444e59}}
+:root[data-theme="dark"]{--bg:#15181d;--card:#1f242b;--text:#eceff3;--muted:#9aa4af;--line:#323a43;--key:#2c333b;--keyb:#444e59}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+#q{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);font:inherit;margin-bottom:16px}
+#q:focus{outline:2px solid var(--accent);outline-offset:-1px}
+h2{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:20px 0 8px}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:6px}
+.row .d{flex:1;min-width:0}
+.row .d small{display:block;color:var(--muted);font-size:12px}
+.keys{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+kbd{background:var(--key);border:1px solid var(--keyb);border-bottom-width:2px;border-radius:4px;padding:1px 7px;font:600 12px/1.6 'Segoe UI',system-ui,sans-serif;white-space:nowrap}
+.plus{color:var(--muted);font-size:12px}
+.note{color:var(--muted);font-size:12px;margin-top:18px}
+#none{display:none;color:var(--muted);text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Shortcuts</h1>
+  <p class="sub">Keyboard shortcuts for MPCSim. They work anywhere in the system once it has finished booting.</p>
+  <input id="q" type="search" placeholder="Filter shortcuts…" autocomplete="off">
+  <div id="list"></div>
+  <div id="none">No shortcuts match.</div>
+  <p class="note" id="stat"></p>
+  <p class="note">Hold the keys together. Service shortcuts (Enter+1/2/3) are blocked while the screen is locked. Rotate may make window dragging inaccurate until you rotate back to 0°.</p>
+</main>
+<script>
+/* Live data comes from MPCSim over postMessage; FALLBACK is shown when the page is opened on its own. */
+const FALLBACK={groups:[
+ {g:'Screen',items:[{k:['Alt','Shift','L'],d:'Lock',s:'Show the lock screen'},{k:['Alt','Shift','R'],d:'Rotate screen',s:'Cycles 0°, 90°, 180°, 270°'},{k:['Alt','Shift','I'],d:'Invert',s:'Toggle inverted colors'}]},
+ {g:'Apps',items:[{k:['Alt','Shift','C'],d:'Close app',s:'Closes the top-most open window'}]},
+ {g:'Setup',items:[{k:['Alt','Shift','Enter','1'],d:'Open Setup',s:'Runs the setup wizard again'},{k:['Alt','Shift','Enter','2'],d:'Close Setup',s:'Leaves setup without the confirm dialog'}]},
+ {g:'Services',items:[{k:['Alt','Shift','Enter','3'],d:'Show service keys',s:'Lists the services in the screen corner'},{k:['Alt','Shift','Enter','3','1–8'],d:'Close a service',s:'Hold 3, then press the service’s number'}]}],
+ services:[]};
+let DATA=FALLBACK,live=false;
+const list=document.getElementById('list'),none=document.getElementById('none'),q=document.getElementById('q'),stat=document.getElementById('stat');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function render(){
+  const f=q.value.trim().toLowerCase();
+  list.innerHTML='';let n=0;
+  DATA.groups.forEach(gr=>{
+    const rows=gr.items.filter(r=>!f||(r.d+' '+r.s+' '+r.k.join(' ')).toLowerCase().includes(f));
+    if(!rows.length)return;
+    list.appendChild(el('h2','',gr.g));
+    rows.forEach(r=>{
+      n++;const row=el('div','row'),d=el('div','d',r.d);if(r.s)d.appendChild(el('small','',r.s));
+      const keys=el('div','keys');
+      r.k.forEach((k,idx)=>{if(idx)keys.appendChild(el('span','plus','+'));keys.appendChild(el('kbd','',k));});
+      row.append(d,keys);list.appendChild(row);
+    });
+  });
+  const sv=(DATA.services||[]).filter(s=>!f||s.name.toLowerCase().includes(f)||'service numbers'.includes(f)||String(s.n)===f);
+  if(sv.length){
+    list.appendChild(el('h2','','Service numbers'));
+    sv.forEach(s=>{
+      n++;const row=el('div','row'),d=el('div','d',s.name);d.appendChild(el('small','',s.on?'Running':'Stopped'));
+      if(!s.on)row.style.opacity='.55';
+      const keys=el('div','keys');keys.appendChild(el('kbd','',String(s.n)));row.append(d,keys);list.appendChild(row);
+    });
+  }
+  none.style.display=n?'none':'block';
+  stat.textContent=live?'Live from MPCSim':'Standalone view (open inside MPCSim for live shortcuts)';
+}
+window.addEventListener('message',e=>{
+  if(e.source!==window.parent)return;
+  const m=e.data;if(!m||m.type!=='shortcuts:list'||!Array.isArray(m.groups))return;
+  DATA={groups:m.groups,services:Array.isArray(m.services)?m.services:[]};live=true;render();
+});
+q.addEventListener('input',render);
+render();
+if(window.parent!==window){
+  const ask=()=>{try{window.parent.postMessage({type:'shortcuts:hello'},'*');}catch(e){}};
+  ask();setTimeout(()=>{if(!live)ask();},800);
+}
+</script>
+</body>
+</html>
