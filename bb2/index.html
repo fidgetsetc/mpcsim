@@ -12,8 +12,8 @@
         }
 
         html, body {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             background-color: #0f0f11;
             display: flex;
             justify-content: center;
@@ -25,6 +25,7 @@
             position: relative;
             width: 1532px;
             height: 707px;
+            flex-shrink: 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -33,8 +34,8 @@
         iframe {
             width: 1532px;
             height: 707px;
+            flex-shrink: 0;
             border: none;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             background-color: #ffffff;
             transform-origin: center center;
         }
@@ -58,15 +59,17 @@
 
             const scaleX = windowWidth / BASE_WIDTH;
             const scaleY = windowHeight / BASE_HEIGHT;
-            
-            // Allows scaling BOTH smaller AND larger than 1.0 (100%)
-            const scale = Math.min(scaleX, scaleY);
+
+            // Cover behavior: fills the entire viewport without stretching,
+            // cropping left/right on narrower screens and top/bottom on wider screens.
+            const scale = Math.max(scaleX, scaleY);
 
             frame.style.transform = `scale(${scale})`;
         }
 
         window.addEventListener('resize', scaleIframe);
         window.addEventListener('load', scaleIframe);
+        scaleIframe();
     </script>
 </body>
 </html>
