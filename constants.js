@@ -9,7 +9,8 @@ const TILE_COLORS = ['#0078d4','#107c10','#e81123','#744da9','#e3008c','#ff8c00'
 const PATTERNS = ['None','Waves','Dots','Lines','Squares','Cross'];
 // Hardcoded preset wallpapers — edit/add entries here to customize the gallery shown in Personalize.
 const WALLPAPER_PRESETS = [
-  {name:'MPCSim (0, default)',   url:'./wp/def0.png'},
+  {name:'MPCSim (0.1, default)',   url:'./wp/def1.png'},
+  {name:'MPCSim (0)',   url:'./wp/def0.png'},
   {name:'MPCSim Holiday',   url:'./wp/holiday.png'},
   {name:'MPCSim (1)',   url:'./wp/image1.jpg'},
   {name:'MPCSim (2)',   url:'./wp/image2.jpg'},
@@ -1162,6 +1163,16 @@ const DEFAULT_APPS = [
     iconUrl: './sr3d/index.webp',
     resolution: 100
   },
+  {
+    id: 'app-ls',
+    name: 'Biтlifе (ish)',
+    url: './dm/index.html#/class/life-simulator',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: './bit/index.webp',
+    resolution: 100
+  },
+  
 ];
 const DEFAULT_TILES = [
   {id:'tl0',appId:'app-suggest', size:'small',   group:'Apps',        color:'#2d7d9a'},
