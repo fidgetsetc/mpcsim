@@ -1164,15 +1164,23 @@ const DEFAULT_APPS = [
     resolution: 100
   },
   {
-    id: 'app-ls',
-    name: 'Biтlifе (ish)',
+    id: 'app-lsgeneric',
+    name: 'Life Simulator',
     url: './dm/index.html#/class/life-simulator',
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './bit/index.webp',
     resolution: 100
   },
-  
+  {
+    id: 'app-dd',
+    name: 'Drive Destroy',
+    url: './dd/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: '',
+    resolution: 100
+  },
 ];
 const DEFAULT_TILES = [
   {id:'tl0',appId:'app-suggest', size:'small',   group:'Apps',        color:'#2d7d9a'},

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drive Destroy</title>
+<meta name="claude:search" content="A joke physics game where you throw and scratch a hard drive and its platter, then plug it in to see if it smokes or boots. If it boots, a file manager shows made-up files and you earn points to buy tools and power-ups. Material Design style UI with an opening safety disclaimer.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff1;--surf:#fff;--txt:#212121;--mut:#616161;--pri:#3949ab;--onpri:#fff;--acc:#ff6f00;--table:#cfd8dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--surf:#1e1e1e;--txt:#eee;--mut:#aaa;--pri:#7986cb;--onpri:#111;--acc:#ffb74d;--table:#263238;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--surf:#1e1e1e;--txt:#eee;--mut:#aaa;--pri:#7986cb;--onpri:#111;--acc:#ffb74d;--table:#263238;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.5 Roboto,system-ui,sans-serif}
+header{background:var(--pri);color:var(--onpri);padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+header h1{font-size:20px;font-weight:500;margin:0;flex:1}
+.chip{background:rgba(255,255,255,.2);border-radius:16px;padding:4px 12px;font-weight:500}
+main{max-width:960px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr 260px}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+.card{background:var(--surf);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.2),0 1px 1px rgba(0,0,0,.14);padding:12px}
+canvas{width:100%;height:460px;cursor:none;display:block;background:var(--table);border-radius:4px;touch-action:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button{font:500 14px Roboto,sans-serif;letter-spacing:.03em;border:0;border-radius:4px;padding:9px 16px;cursor:pointer;background:var(--pri);color:var(--onpri);box-shadow:0 2px 2px rgba(0,0,0,.2)}
+button.flat{background:none;color:var(--pri);box-shadow:none}
+button.on{background:var(--acc);color:#111}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{height:6px;background:rgba(127,127,127,.3);border-radius:3px;flex:1;min-width:80px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px;width:0}
+h2{font-size:16px;font-weight:500;margin:0 0 8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(127,127,127,.2)}
+.item small{color:var(--mut);display:block}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dialog{background:var(--surf);border-radius:4px;max-width:480px;width:100%;padding:24px;box-shadow:0 11px 15px rgba(0,0,0,.3)}
+.dialog h2{font-size:20px}
+.files{max-height:260px;overflow:auto;margin:8px 0;border:1px solid rgba(127,127,127,.3);border-radius:4px}
+.files div{padding:6px 10px;border-bottom:1px solid rgba(127,127,127,.15)}
+.files div::before{content:none}
+.hide{display:none}
+.pc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.mon{width:min(440px,88vw)}
+.screen{background:#fafafa;color:#212121;border:14px solid #263238;border-radius:10px;height:270px;overflow:auto;padding:12px}
+.screen h2{font-size:16px}.screen .files{max-height:170px}
+.stand{width:90px;height:36px;background:#37474f;margin:0 auto;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.cable{width:36px;height:4px;background:#212121}
+#hd{width:220px;height:160px}
+.prog{height:4px;background:#c5cae9;margin-top:12px}.prog i{display:block;height:100%;background:#3949ab;width:0}
+#scrimfm{overflow:auto}
+#snack{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#323232;color:#fff;padding:12px 20px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+</style></head><body>
+<header><h1>Drive Destroy</h1><span class="chip" id="pts">0 pts</span><span class="chip" id="num">Drive 1</span></header>
+<main>
+<section class="card">
+<canvas id="c"></canvas>
+<p id="hint" style="color:var(--mut);margin:8px 0 0">Pick a tool from the tray. Hold the screwdriver on each screw to unscrew the lid, or knock them loose with damage. Grab the platter with your hand to pull it out.</p>
+<div class="row"><span style="color:var(--mut)">Damage</span><div class="bar"><i id="dmg"></i></div>
+<button id="plug" disabled>Plug into PC</button><button id="next" class="flat hide">Get next drive</button></div>
+</section>
+<aside class="card"><h2>Shop</h2><div id="shop"></div><p style="color:var(--mut);margin:10px 0 0">Active: <span id="act">none</span></p><button id="reset" class="flat" style="margin-top:10px">Reset progress</button></aside>
+</main>
+<div class="scrim" id="warn"><div class="dialog"><h2>⚠️ Read this first</h2>
+<p>Warning: Do NOT destroy or scratch your hard drive in real life. It will ruin your hard drive. This game is based off of a joke that scratching or destroying a hard drive will write data to it potentially making things that haven't released yet. This joke doesn't happen in real life, and is not to actually be done. Please, only do this in games. Do not risk a hard drive over wanting something from a GAME to happen in real life.</p>
+<div class="row" style="justify-content:flex-end"><button id="ok">I understand</button></div></div></div>
+<div class="scrim hide" id="fm"><div><div class="pc"><div class="mon"><div class="screen" id="screen"></div><div class="stand"></div></div><div class="cable"></div><canvas id="hd" width="440" height="320"></canvas></div>
+<div class="row" style="justify-content:center"><button id="fmClose">Collect points</button></div></div></div>
+<div id="snack"></div>
+<script>
+// ===== Define your files here: name and size in MB =====
+// More damage makes bigger files more likely to show up.
+const FILES = [
+  {name:"patch_notes_v99.txt", size:0.02},
+  {name:"windows_12_enterprise_eval-install.esd", size:8000},
+  {name:"IDFB_3.mp4", size:853},
+  {name:"Portal3_Trailer.mp4", size:850},
+  {name:"TF3_Source.7z", size:6800},
+  {name:"HalfLife3_compiled.zip", size:68000},
+  {name:"GTA_VI_PC_Port.exe", size:150000},
+  {name:"android3.0_clean-source.zip", size:11319},
+  {name:"windows10sourcecode.zip", size:319315},
+];
+// ========================================================
+const SORTED=[...FILES].sort((a,b)=>a.size-b.size);
+const fmtSize=mb=>mb>=1024?(mb/1024).toFixed(1)+" GB":mb>=1?Math.round(mb)+" MB":Math.max(1,Math.round(mb*1024))+" KB";
+function pickFile(dmg){const k=Math.max(.3,2.5-dmg/40),i=Math.min(SORTED.length-1,Math.floor(Math.random()**k*SORTED.length));return SORTED[i]}
+const $=id=>document.getElementById(id),cv=$("c"),TRAY=64,PL={x:-30,y:0};let cx=cv.getContext("2d");
+let W,H,points=0,driveNo=1,damage=0,done=false,smoke=[],objs,drive,plat,tool="hand",P={x:-99,y:-99},down=false,grab=null,last=null,lastT=null;
+const TOOLS=[{id:"hand",i:"✋",n:"Hand"},{id:"screw",i:"🪛",n:"Screwdriver"},{id:"hammer",i:"🔨",n:"Hammer"},{id:"drill",i:"⚡",n:"Power drill"}];
+const owned={hand:1,screw:1},buff={surge:0,dbl:0};
+// progress is kept in localStorage (wrapped in try/catch so the game still runs where storage is blocked)
+const SAVE="driveDestroySave";let seenWarn=false;
+try{const d=JSON.parse(localStorage.getItem(SAVE)||"null");if(d){points=d.points|0;driveNo=d.driveNo||1;Object.assign(owned,d.owned||{});Object.assign(buff,d.buff||{});seenWarn=!!d.seenWarn}}catch(e){}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({points,driveNo,owned,buff,seenWarn}))}catch(e){}}
+const SHOP=[{id:"hammer",name:"Hammer",d:"Click to smash and crack",c:60,type:"tool"},
+ {id:"drill",name:"Power drill",d:"Scratches 3× deeper",c:150,type:"tool"},
+ {id:"surge",name:"Surge protector",d:"Halves the smoke chance on your next plug-in",c:40,type:"buff"},
+ {id:"dbl",name:"Double points",d:"Next boot pays 2×",c:60,type:"buff"}];
+const SCREWS=[[-98,-63],[0,-63],[98,-63],[-98,63],[0,63],[98,63]];
+function newDrive(){drive={k:"drive",x:W*.45,y:(H-TRAY)*.5,vx:0,vy:0,w:220,h:150,screws:SCREWS.map(()=>0),lid:true,pin:true,marks:[]};
+ plat={k:"plat",r:56,x:0,y:0,vx:0,vy:0,marks:[]};objs=[drive];damage=0;done=false;smoke=[];ui();}
+function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;}
+const hw=o=>o.k=="plat"?o.r:o.w/2,hh=o=>o.k=="plat"?o.r:o.h/2;
+const hit=(o,x,y)=>o.k=="plat"?Math.hypot(x-o.x,y-o.y)<o.r:Math.abs(x-o.x)<o.w/2&&Math.abs(y-o.y)<o.h/2;
+const inPlat=(x,y)=>drive.pin&&!drive.lid&&Math.hypot(x-drive.x-PL.x,y-drive.y-PL.y)<plat.r;
+function addDmg(n,x,y){if(done)return;damage=Math.min(100,damage+n);ui();if(drive.lid&&n>0)loosen(n,x,y)}
+// damage to a closed drive can shake screws loose; a hammer hit right on a screw loosens it a lot more
+function loosen(n,x,y){const open=SCREWS.map((_,i)=>i).filter(i=>drive.screws[i]<1);if(!open.length)return;
+ let i=open[Math.floor(Math.random()*open.length)],amt=n*.04;
+ if(x!=null){const near=open.find(j=>Math.hypot(x-drive.x-SCREWS[j][0],y-drive.y-SCREWS[j][1])<20);if(near!=null){i=near;amt+=.35}}
+ drive.screws[i]=Math.min(1,drive.screws[i]+amt);
+ if(drive.screws[i]>=1){if(drive.screws.every(v=>v>=1))popLid();else snack("A screw rattled loose!")}}
+// surface under the pointer: which object gets marks, and local coords
+function surf(x,y){for(const o of [...objs].reverse()){if(!hit(o,x,y))continue;
+ if(o===drive&&inPlat(x,y))return{o:plat,lx:x-drive.x-PL.x,ly:y-drive.y-PL.y};
+ return{o,lx:x-o.x,ly:y-o.y}}return null}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.onpointerdown=e=>{P=pos(e);cv.setPointerCapture(e.pointerId);
+ if(P.y>H-TRAY){const t=TOOLS[Math.floor(P.x/80)];if(t&&owned[t.id])tool=t.id;else if(t)snack(t.n+" is in the shop");return}
+ down=true;last={...P};lastT=surf(P.x,P.y);
+ if(tool=="hand"){const o=[...objs].reverse().find(o=>hit(o,P.x,P.y));
+  if(o===drive&&inPlat(P.x,P.y)){drive.pin=false;plat.x=drive.x+PL.x;plat.y=drive.y+PL.y;objs.push(plat);grab=plat}else grab=o||null}
+ if(tool=="hammer"&&lastT&&!done){const {o,lx,ly}=lastT;
+  for(let i=0;i<4;i++){const a=Math.random()*6.28,l=12+Math.random()*20;o.marks.push([lx,ly,lx+Math.cos(a)*l,ly+Math.sin(a)*l])}
+  addDmg(o.k=="plat"?8:o.k=="lid"?0:4,o===drive?P.x:null,o===drive?P.y:null);const b=o===plat&&drive.pin?drive:o;b.vy-=3;b.vx+=(Math.random()-.5)*4}};
+cv.onpointermove=e=>{P=pos(e);if(!down)return;const dx=P.x-last.x,dy=P.y-last.y;
+ if(tool=="hand"&&grab){grab.x+=dx;grab.y+=dy;grab.vx=dx;grab.vy=dy}
+ if(tool=="screw"||tool=="drill"){const s=surf(P.x,P.y);
+  if(s&&lastT&&s.o===lastT.o&&!done){s.o.marks.push([lastT.lx,lastT.ly,s.lx,s.ly]);
+   const m=tool=="drill"?3:1,k=s.o.k=="plat"?1:s.o.k=="lid"?0:.3;addDmg(Math.hypot(dx,dy)*.04*m*k)}lastT=s}
+ last={...P}};
+cv.onpointerup=cv.onpointercancel=()=>{down=false;grab=null};
+cv.onpointerleave=()=>{if(!down)P={x:-99,y:-99}};
+function popLid(){drive.lid=false;objs.push({k:"lid",x:drive.x,y:drive.y,w:220,h:150,vx:4,vy:-9,marks:drive.marks,screws:SCREWS.map(()=>1)});drive.marks=[];snack("Lid off! The platter is exposed.")}
+function step(){const F=H-TRAY;
+ if(down&&tool=="screw"&&drive.lid)SCREWS.forEach((s,i)=>{if(drive.screws[i]<1&&Math.hypot(P.x-drive.x-s[0],P.y-drive.y-s[1])<14){drive.screws[i]+=.03;if(drive.screws.every(v=>v>=1))popLid()}});
+ for(const o of objs){if(o===grab)continue;o.vy+=.5;o.x+=o.vx;o.y+=o.vy;o.vx*=.995;
+  const bump=v=>{const s=Math.abs(v);if(s>9&&o.k!="lid"){addDmg((s-9)*.5);const a=Math.random()*6.28,t=o.k=="drive"&&!drive.lid&&drive.pin?plat:o;t.marks.push([0,0,Math.cos(a)*40,Math.sin(a)*40])}};
+  if(o.y+hh(o)>F){o.y=F-hh(o);bump(o.vy);o.vy*=-.4;o.vx*=.85}
+  if(o.y-hh(o)<0){o.y=hh(o);bump(o.vy);o.vy*=-.5}
+  if(o.x-hw(o)<0){o.x=hw(o);bump(o.vx);o.vx*=-.5}
+  if(o.x+hw(o)>W){o.x=W-hw(o);bump(o.vx);o.vx*=-.5}}
+ for(const s of smoke){s.y-=s.v;s.r+=.4;s.a-=.004}smoke=smoke.filter(s=>s.a>0)}
+function marks(m){cx.strokeStyle="rgba(30,30,30,.75)";cx.lineWidth=1.4;cx.beginPath();for(const s of m){cx.moveTo(s[0],s[1]);cx.lineTo(s[2],s[3])}cx.stroke()}
+function rr(x,y,w,h,r,c){cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()}
+function drawDrill(x,y,s){rr(x-8*s,y-8*s,22*s,11*s,3*s,"#ff6f00");rr(x+3*s,y+2*s,8*s,14*s,2*s,"#37474f");rr(x+1*s,y+2*s,3*s,5*s,1*s,"#212121");
+ rr(x-14*s,y-6*s,7*s,7*s,1*s,"#546e7a");cx.strokeStyle="#9e9e9e";cx.lineWidth=2*s;cx.lineCap="round";cx.beginPath();cx.moveTo(x-14*s,y-2.5*s);cx.lineTo(x-24*s,y-2.5*s);cx.stroke()}
+function drawPlat(p){const g=cx.createRadialGradient(-18,-18,4,0,0,p.r);g.addColorStop(0,"#ffffff");g.addColorStop(.6,"#cfd8dc");g.addColorStop(1,"#90a4ae");
+ cx.fillStyle=g;cx.beginPath();cx.arc(0,0,p.r,0,6.28);cx.fill();cx.strokeStyle="rgba(0,0,0,.15)";cx.beginPath();cx.arc(0,0,p.r*.7,0,6.28);cx.stroke();
+ cx.fillStyle="#78909c";cx.beginPath();cx.arc(0,0,14,0,6.28);cx.fill();cx.fillStyle="#455a64";cx.beginPath();cx.arc(0,0,5,0,6.28);cx.fill();marks(p.marks)}
+function drawLid(o,scr){const g=cx.createLinearGradient(-110,-75,110,75);g.addColorStop(0,"#cfd8dc");g.addColorStop(1,"#90a4ae");
+ rr(-110,-75,220,150,10,g);rr(-60,-38,104,70,3,"#fafafa");cx.fillStyle="#263238";cx.font="700 12px Roboto";cx.textAlign="left";
+ cx.fillText("BARRACUDA",-52,-20);cx.font="400 9px Roboto";cx.fillText("3.5\u2033 SATA · 2TB · 7200 RPM",-52,-6);cx.fillText("S/N WRK-"+(1000+driveNo),-52,8);
+ SCREWS.forEach((s,i)=>{cx.save();cx.translate(s[0],s[1]);if(scr[i]>=1){cx.fillStyle="#37474f";cx.beginPath();cx.arc(0,0,4,0,6.28);cx.fill()}
+  else{cx.rotate(scr[i]*12);cx.fillStyle="#607d8b";cx.beginPath();cx.arc(0,0,6,0,6.28);cx.fill();cx.strokeStyle="#263238";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-3,0);cx.lineTo(3,0);cx.moveTo(0,-3);cx.lineTo(0,3);cx.stroke()}cx.restore()});marks(o.marks)}
+function drawDrive(o){rr(-110,-75,220,150,10,"#78909c");rr(-102,-67,204,134,8,"#455a64");
+ for(let i=0;i<7;i++)rr(108,-30+i*9,6,5,1,"#212121");
+ if(o.lid)return drawLid(o,o.screws);
+ rr(55,15,38,34,4,"#263238");
+ if(o.pin){cx.save();cx.translate(PL.x,PL.y);drawPlat(plat);cx.restore()}
+ cx.strokeStyle="#bdbdbd";cx.lineWidth=7;cx.lineCap="round";cx.beginPath();cx.moveTo(75,40);cx.lineTo(PL.x+30,-18);cx.stroke();
+ cx.fillStyle="#9e9e9e";cx.beginPath();cx.arc(75,40,10,0,6.28);cx.fill();marks(o.marks)}
+function draw(){cx.clearRect(0,0,W,H);
+ for(const o of objs){cx.save();cx.translate(o.x,o.y);o.k=="drive"?drawDrive(o):o.k=="lid"?drawLid(o,o.screws):drawPlat(o);cx.restore()}
+ for(const s of smoke){cx.fillStyle=`rgba(90,90,90,${s.a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}
+ const css=getComputedStyle(document.documentElement);cx.fillStyle=css.getPropertyValue("--surf");cx.fillRect(0,H-TRAY,W,TRAY);
+ TOOLS.forEach((t,i)=>{const x=i*80;if(t.id==tool)rr(x+4,H-TRAY+4,72,TRAY-8,6,css.getPropertyValue("--acc"));
+  cx.globalAlpha=owned[t.id]?1:.3;cx.font="24px sans-serif";cx.textAlign="center";if(t.id=="drill")drawDrill(x+44,H-TRAY+24,1.1);else cx.fillText(t.i,x+40,H-TRAY+32);
+  cx.font="500 11px Roboto";cx.fillStyle=css.getPropertyValue("--txt");cx.fillText(t.n,x+40,H-12);cx.globalAlpha=1});
+ if(P.x>0){cx.font="30px sans-serif";const ic=TOOLS.find(t=>t.id==tool).i;
+  if(tool=="screw"){cx.textAlign="left";cx.textBaseline="top";cx.fillText(ic,P.x-3,P.y-3);cx.textBaseline="alphabetic"}
+  else if(tool=="drill")drawDrill(P.x+24*1.4,P.y+2.5*1.4,1.4);
+  else{cx.textAlign="center";cx.fillText(ic,P.x,P.y+10)}}}
+function snack(t){const s=$("snack");s.textContent=t;s.style.opacity=1;clearTimeout(s.t);s.t=setTimeout(()=>s.style.opacity=0,2600)}
+function ui(){save();$("pts").textContent=points+" pts";$("num").textContent="Drive "+driveNo;$("dmg").style.width=damage+"%";$("plug").disabled=done||damage<1;
+ $("act").textContent=[buff.surge&&"Surge protector",buff.dbl&&"Double points"].filter(Boolean).join(", ")||"none";
+ $("shop").innerHTML=SHOP.map(i=>{const have=i.type=="tool"?owned[i.id]:buff[i.id];
+  return `<div class="item"><div>${i.name}<small>${i.d}</small></div><button data-id="${i.id}" ${have||points<i.c?"disabled":""}>${have?(i.type=="tool"?"Owned":"Active"):i.c}</button></div>`}).join("")}
+$("shop").onclick=e=>{const id=e.target.dataset.id;if(!id)return;const i=SHOP.find(s=>s.id==id);if(points<i.c)return;
+ points-=i.c;if(i.type=="tool"){owned[id]=1;tool=id}else buff[id]=1;snack(i.name+" bought");ui()};
+const hcx=$("hd").getContext("2d");let hsm=[],smoking=false;
+function drawHD(){hcx.setTransform(1,0,0,1,0,0);hcx.clearRect(0,0,440,320);hcx.setTransform(1.8,0,0,1.8,220,160);
+ const k=cx;cx=hcx;cx.save();cx.translate(-drive.x,-drive.y);cx.restore();drawDrive(drive);
+ if(smoking&&Math.random()<.6)hsm.push({x:(Math.random()-.5)*160,y:(Math.random()-.5)*80,r:6,v:.5+Math.random(),a:.75});
+ for(const s of hsm){s.y-=s.v;s.r+=.35;s.a-=.006;cx.fillStyle=`rgba(80,80,80,${s.a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()}
+ hsm=hsm.filter(s=>s.a>0);cx=k}
+function fin(label){$("fmClose").textContent=label;$("fmClose").classList.remove("hide");ui()}
+$("plug").onclick=()=>{if(!drive.pin){drive.pin=true;objs=objs.filter(o=>o!==plat);snack("Platter pushed back in")}
+ done=true;ui();const willSmoke=Math.random()<(.05+.75*damage/100)*(buff.surge?.5:1),at=.3+Math.random()*.6;buff.surge=0;smoking=false;hsm=[];let p=0;
+ $("screen").innerHTML='<h2>This PC</h2><p>Detecting new drive (D:)…</p><div class="prog"><i id="pg"></i></div>';
+ $("fmClose").classList.add("hide");$("fm").classList.remove("hide");
+ const t=setInterval(()=>{p+=.02;$("pg").style.width=Math.min(p,1)*100+"%";
+  if(willSmoke&&p>=at){clearInterval(t);smoking=true;
+   $("screen").innerHTML='<h2 style="color:#c62828">Drive not detected</h2><p>The drive stopped responding and started smoking. No files this time.</p>';fin("Close")}
+  else if(p>=1){clearInterval(t);const n=Math.round(damage/6),mul=buff.dbl?2:1;buff.dbl=0;const earned=n*10*mul;points+=earned;
+   const picks=Array.from({length:n},()=>pickFile(damage)),tot=picks.reduce((a,f)=>a+f.size,0);
+   $("screen").innerHTML=`<h2>File Explorer — Drive (D:)</h2><p style="margin:0;color:#616161">${n} new file${n>1?"s":""} · ${fmtSize(tot)} · +${earned} points</p><div class="files">`+
+    picks.map(f=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>📄 ${f.name.replace(/</g,"&lt;")}</span><span style="color:#616161">${fmtSize(f.size)}</span></div>`).join("")+"</div>";if(!n)$("screen").innerHTML='<h2>File Explorer — Drive (D:)</h2><p>The drive works, but nothing new showed up on it. Try doing more damage next time.</p>';fin(n?"Collect points":"Next drive")}},60)};
+$("fmClose").onclick=()=>{$("fm").classList.add("hide");smoking=false;hsm=[];driveNo++;newDrive();snack("Here’s a fresh drive to wreck")};
+$("next").onclick=()=>{driveNo++;$("next").classList.add("hide");newDrive()};
+$("ok").onclick=()=>{$("warn").classList.add("hide");seenWarn=true;save()};
+if(seenWarn)$("warn").classList.add("hide");
+$("reset").onclick=()=>{if(!confirm("Reset all points, tools and power-ups?"))return;try{localStorage.removeItem(SAVE)}catch(e){}
+ points=0;driveNo=1;for(const k in owned)if(k!="hand"&&k!="screw")delete owned[k];buff.surge=buff.dbl=0;tool="hand";newDrive();snack("Progress reset")};
+addEventListener("resize",resize);resize();newDrive();
+(function loop(){step();draw();if(!$("fm").classList.contains("hide"))drawHD();requestAnimationFrame(loop)})();
+</script></body></html>
