@@ -442,7 +442,15 @@ const DEFAULT_APPS = [
     iconUrl: './clock/index.png',
     resolution: 100
   },
-
+{
+    id: 'app-mpcsimban',
+    name: 'MPCMore - The extras that cannot be directly shown',
+    url: './more/index.html',
+    icon: 'gamepad',
+    cat: 'Games',
+    iconUrl: '',
+    resolution: 100
+  },
   /* ── Games: existing standalone apps ── */
   {
     id: 'app-mc112',
@@ -1138,11 +1146,11 @@ const DEFAULT_APPS = [
   },
   {
     id: 'app-gus',
-    name: 'Gun Spin',
-    url: './dm/index.html#/class/gun-spin',
+    name: 'Dune',
+    url: './dm/index.html#/class/dune',
     icon: 'gamepad',
     cat: 'Games',
-    iconUrl: './gus/index.jpg',
+    iconUrl: 'https://duckmath.com/lessons/img/dune.jpg',
     resolution: 100
   },
   {
@@ -1161,15 +1169,6 @@ const DEFAULT_APPS = [
     icon: 'gamepad',
     cat: 'Games',
     iconUrl: './sr3d/index.webp',
-    resolution: 100
-  },
-  {
-    id: 'app-lsgeneric',
-    name: 'Life Simulator',
-    url: './dm/index.html#/class/life-simulator',
-    icon: 'gamepad',
-    cat: 'Games',
-    iconUrl: './bit/index.webp',
     resolution: 100
   },
   {
